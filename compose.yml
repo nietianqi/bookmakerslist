@@ -1,0 +1,23 @@
+# 正式部署：先把 .env.example 复制为 .env 并填写密码
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment: { MYSQL_USER: bookmakerslist, MYSQL_DATABASE: bookmakerslist, MYSQL_PASSWORD: "${DB_PASSWORD:?请在 .env 里设置}", MYSQL_RANDOM_ROOT_PASSWORD: "yes" }
+    volumes: ["db:/var/lib/mysql"]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"], interval: 5s, retries: 30 }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    # 只对本机开放，由 nginx 之类的反向代理提供 HTTPS
+    ports: ["127.0.0.1:${APP_PORT:-8080}:8080"]
+    environment:
+      DB_URL: jdbc:mysql://db:3306/bookmakerslist
+      DB_PASSWORD: "${DB_PASSWORD}"
+      BASE_URL: "${BASE_URL:-}"
+      IP_HEADER: X-Real-IP
+      GEO_HEADER: "${GEO_HEADER:-}"
+      GEO_CSV: "${GEO_CSV:+/geo.csv}"
+    volumes: ["${GEO_CSV:-/dev/null}:/geo.csv:ro"]
+volumes: { db: {} }

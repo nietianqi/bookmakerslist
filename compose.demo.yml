@@ -1,0 +1,6 @@
+# 本地演示用的数据库，只监听本机
+services:
+  db:
+    image: mysql:8.4
+    environment: { MYSQL_USER: demo, MYSQL_PASSWORD: demo, MYSQL_DATABASE: demo, MYSQL_RANDOM_ROOT_PASSWORD: "yes" }
+    ports: ["127.0.0.1:${DB_PORT:-53306}:3306"]

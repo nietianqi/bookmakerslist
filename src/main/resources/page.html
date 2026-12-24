@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{head}}
+<meta name="theme-color" content="#0b4a34">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={{v}}">
+<script src="/i18n.js?v={{v}}" defer></script>
+<script src="/seo.js?v={{v}}" defer></script>
+<script src="/app.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="demo" id="demo">{{demo}}</div>
+<header id="top">{{top}}</header>
+<main id="main" tabindex="-1">{{main}}</main>
+<footer id="foot">{{foot}}</footer>
+<nav class="tabbar" id="tabs">{{tabs}}</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

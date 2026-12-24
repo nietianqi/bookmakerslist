@@ -1,0 +1,23 @@
+spring:
+  application.name: bookmakerslist
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/bookmakerslist}
+    username: ${DB_USER:bookmakerslist}
+    password: ${DB_PASSWORD:}
+    hikari.transaction-isolation: TRANSACTION_READ_COMMITTED
+server:
+  address: ${HOST:127.0.0.1}
+  port: ${PORT:8080}
+  shutdown: graceful
+  error.include-stacktrace: never
+  compression: { enabled: true, mime-types: "text/html,text/css,text/javascript,application/javascript,application/json,application/xml,text/plain,image/svg+xml" }
+app:
+  demo: false
+  secure-cookie: true
+  # 正式网址，例如 https://example.com。留空时整站不让搜索引擎收录
+  base-url: ${BASE_URL:}
+  # 由反向代理写入的请求头，留空表示不使用。代理必须覆盖客户端自带的同名请求头。
+  ip-header: ${IP_HEADER:}
+  geo-header: ${GEO_HEADER:}
+  # IP 国家表，每行：起始IP,结束IP,国家代码
+  geo-csv: ${GEO_CSV:}

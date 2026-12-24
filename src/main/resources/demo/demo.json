@@ -1,0 +1,1741 @@
+{
+ "levels": {
+  "GB": 3,
+  "IE": 2,
+  "FR": 2,
+  "MX": 3,
+  "PE": 2,
+  "CO": 2,
+  "BR": 1,
+  "XX": 1,
+  "CN": 0,
+  "JP": 0
+ },
+ "operators": [
+  {
+   "id": "larkfield",
+   "name": "Larkfield",
+   "domain": "larkfield.example",
+   "info": {
+    "ent": "Larkfield Gaming Ltd",
+    "silk": [
+     "hoops",
+     "#e4572e",
+     "#fff3d6",
+     "#17324d"
+    ],
+    "s": {
+     "pay": 92,
+     "comp": 88,
+     "terms": 81,
+     "prot": 95,
+     "trans": 90
+    },
+    "np": 214,
+    "nc": 31,
+    "med": 9,
+    "prom": 24,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2004,
+    "stream": true,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chLic",
+     0
+    ],
+    [
+     "chPay",
+     12,
+     14,
+     9
+    ]
+   ],
+   "listings": [
+    {
+     "code": "GB",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-GB-1042",
+      "prod": [
+       "sports",
+       "casino",
+       "racing"
+      ],
+      "min": 10,
+      "max": 20000,
+      "bonus": [
+       50,
+       10,
+       30,
+       5,
+       250
+      ],
+      "vis": 184000,
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "skrill",
+       "trustly",
+       "bank"
+      ],
+      "langs": [
+       "en",
+       "es"
+      ],
+      "curs": [
+       "GBP"
+      ]
+     },
+     "deal": [
+      0,
+      60,
+      0
+     ]
+    },
+    {
+     "code": "IE",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-IE-0117",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "min": 10,
+      "max": 20000,
+      "vis": 31200,
+      "pays": [
+       "visa",
+       "mastercard",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    46,
+    4.3
+   ]
+  },
+  {
+   "id": "tamberline",
+   "name": "Tamberline",
+   "domain": "tamberline.example",
+   "info": {
+    "ent": "Tamberline Sports plc",
+    "silk": [
+     "chevron",
+     "#1e6fd9",
+     "#ffd23f",
+     "#1e6fd9"
+    ],
+    "s": {
+     "pay": 80,
+     "comp": 70,
+     "terms": 60,
+     "prot": 100,
+     "trans": 50
+    },
+    "np": 168,
+    "nc": 44,
+    "med": 22,
+    "prom": 24,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2011,
+    "stream": true,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chLimit",
+     2,
+     15000,
+     10000
+    ],
+    [
+     "chWager",
+     20,
+     25,
+     30
+    ]
+   ],
+   "listings": [
+    {
+     "code": "GB",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-GB-2210",
+      "prod": [
+       "sports",
+       "casino",
+       "poker"
+      ],
+      "min": 5,
+      "max": 10000,
+      "bonus": [
+       100,
+       30,
+       14,
+       5,
+       500
+      ],
+      "vis": 226000,
+      "pays": [
+       "visa",
+       "paypal",
+       "applepay",
+       "skrill",
+       "trustly",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "GBP",
+       "EUR"
+      ]
+     },
+     "deal": [
+      5,
+      0,
+      30
+     ]
+    },
+    {
+     "code": "IE",
+     "checked": 2,
+     "info": {
+      "lic": "DEMO-IE-0121",
+      "prod": [
+       "sports"
+      ],
+      "min": 5,
+      "max": 10000,
+      "vis": 27800,
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-MX-0308",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "min": 100,
+      "max": 150000,
+      "bonus": [
+       2000,
+       30,
+       14,
+       100,
+       10000
+      ],
+      "vis": 58300,
+      "pays": [
+       "visa",
+       "bank"
+      ],
+      "langs": [
+       "es",
+       "en"
+      ],
+      "curs": [
+       "MXN",
+       "USD"
+      ]
+     },
+     "deal": [
+      0,
+      900,
+      0
+     ]
+    }
+   ],
+   "ratings": [
+    33,
+    3.6
+   ]
+  },
+  {
+   "id": "quillon",
+   "name": "Quillon",
+   "domain": "quillon.example",
+   "info": {
+    "ent": "Quillon Interactive Ltd",
+    "silk": [
+     "spots",
+     "#6c3fb4",
+     "#ffffff",
+     "#6c3fb4"
+    ],
+    "s": {
+     "pay": 86,
+     "comp": 0,
+     "terms": 90,
+     "prot": 88,
+     "trans": 94
+    },
+    "np": 41,
+    "nc": 3,
+    "med": 14,
+    "prom": 48,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2015,
+    "stream": false,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chLic",
+     0
+    ]
+   ],
+   "listings": [
+    {
+     "code": "GB",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-GB-3391",
+      "prod": [
+       "casino",
+       "poker"
+      ],
+      "min": 10,
+      "max": 5000,
+      "bonus": [
+       25,
+       10,
+       7,
+       2,
+       100
+      ],
+      "vis": 61500,
+      "pays": [
+       "visa",
+       "trustly",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    28,
+    4.1
+   ]
+  },
+  {
+   "id": "marlow-nine",
+   "name": "Marlow Nine",
+   "domain": "marlow-nine.example",
+   "info": {
+    "ent": "Marlow Nine Ltd",
+    "silk": [
+     "halves",
+     "#111827",
+     "#f472b6",
+     "#f472b6"
+    ],
+    "s": {
+     "pay": 58,
+     "comp": 49,
+     "terms": 66,
+     "prot": 72,
+     "trans": 70
+    },
+    "np": 97,
+    "nc": 52,
+    "med": 61,
+    "prom": 24,
+    "fee": 0,
+    "tools": "le",
+    "pen": 1,
+    "year": 2019,
+    "stream": true,
+    "app": true,
+    "chat": false
+   },
+   "changes": [
+    [
+     "chSanction",
+     5
+    ],
+    [
+     "chPay",
+     9,
+     38,
+     61
+    ]
+   ],
+   "listings": [
+    {
+     "code": "GB",
+     "checked": 3,
+     "info": {
+      "lic": "DEMO-GB-0876",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "min": 10,
+      "max": 4000,
+      "bonus": [
+       30,
+       35,
+       7,
+       5,
+       100
+      ],
+      "vis": 93800,
+      "pays": [
+       "visa",
+       "mastercard",
+       "applepay",
+       "skrill",
+       "trustly",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "GBP"
+      ]
+     },
+     "deal": [
+      0,
+      85,
+      0
+     ]
+    }
+   ],
+   "ratings": [
+    17,
+    2.6
+   ]
+  },
+  {
+   "id": "ostrel",
+   "name": "Ostrel",
+   "domain": "ostrel.example",
+   "info": {
+    "ent": "Ostrel Betting DAC",
+    "silk": [
+     "sash",
+     "#0e9f8e",
+     "#ffffff",
+     "#ff7a59"
+    ],
+    "s": {
+     "pay": 90,
+     "comp": 80,
+     "terms": 85,
+     "prot": 80,
+     "trans": 80
+    },
+    "np": 12,
+    "nc": 2,
+    "med": 12,
+    "prom": 24,
+    "fee": null,
+    "tools": "lc",
+    "year": 2024,
+    "stream": false,
+    "app": false,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chLic",
+     0
+    ]
+   ],
+   "listings": [
+    {
+     "code": "GB",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-GB-4107",
+      "prod": [
+       "sports"
+      ],
+      "min": 10,
+      "max": 3000,
+      "vis": 4200,
+      "pays": [
+       "visa",
+       "mastercard",
+       "skrill",
+       "trustly",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-IE-0160",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "min": 10,
+      "max": 3000,
+      "vis": 900,
+      "pays": [
+       "visa",
+       "paypal",
+       "bank"
+      ],
+      "langs": [
+       "en"
+      ],
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    6,
+    3.8
+   ]
+  },
+  {
+   "id": "pico-rojo",
+   "name": "Pico Rojo",
+   "domain": "pico-rojo.example",
+   "info": {
+    "ent": "Pico Rojo S.A. de C.V.",
+    "silk": [
+     "chevron",
+     "#c81e3a",
+     "#ffffff",
+     "#c81e3a"
+    ],
+    "s": {
+     "pay": 84,
+     "comp": 76,
+     "terms": 70,
+     "prot": 65,
+     "trans": 78
+    },
+    "np": 133,
+    "nc": 27,
+    "med": 18,
+    "prom": 24,
+    "fee": 0,
+    "tools": "lc",
+    "year": 2016,
+    "stream": true,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chWager",
+     3,
+     20,
+     12
+    ],
+    [
+     "chLic",
+     0
+    ]
+   ],
+   "listings": [
+    {
+     "code": "MX",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-MX-0112",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "min": 50,
+      "max": 200000,
+      "bonus": [
+       1500,
+       12,
+       30,
+       80,
+       8000
+      ],
+      "vis": 143000,
+      "pays": [
+       "visa",
+       "spei",
+       "oxxo",
+       "bank"
+      ],
+      "langs": [
+       "es",
+       "en"
+      ],
+      "curs": [
+       "MXN",
+       "USD"
+      ]
+     },
+     "deal": [
+      40,
+      0,
+      35
+     ]
+    },
+    {
+     "code": "PE",
+     "checked": 2,
+     "info": {
+      "lic": "DEMO-PE-0045",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "min": 10,
+      "max": 15000,
+      "vis": 22100,
+      "pays": [
+       "visa",
+       "yape",
+       "pagoefectivo",
+       "bank"
+      ],
+      "langs": [
+       "es"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    24,
+    3.4
+   ]
+  },
+  {
+   "id": "casa-alondra",
+   "name": "Casa Alondra",
+   "domain": "casa-alondra.example",
+   "info": {
+    "ent": "Alondra Digital S.A.S.",
+    "silk": [
+     "stripes",
+     "#f59e0b",
+     "#14532d",
+     "#14532d"
+    ],
+    "s": {
+     "pay": 74,
+     "comp": 68,
+     "terms": 82,
+     "prot": 78,
+     "trans": 85
+    },
+    "np": 88,
+    "nc": 19,
+    "med": 26,
+    "prom": 48,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2013,
+    "stream": false,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chPay",
+     7,
+     31,
+     26
+    ]
+   ],
+   "listings": [
+    {
+     "code": "CO",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-CO-0231",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "min": 20000,
+      "max": 12000000,
+      "vis": 88700,
+      "pays": [
+       "visa",
+       "pse",
+       "nequi",
+       "bank"
+      ],
+      "langs": [
+       "es"
+      ],
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-PE-0052",
+      "prod": [
+       "sports"
+      ],
+      "min": 10,
+      "max": 10000,
+      "vis": 35600,
+      "pays": [
+       "visa",
+       "pagoefectivo",
+       "bank"
+      ],
+      "langs": [
+       "es"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "checked": 2,
+     "info": {
+      "lic": "DEMO-MX-0277",
+      "prod": [
+       "casino"
+      ],
+      "min": 50,
+      "max": 80000,
+      "vis": 76400,
+      "pays": [
+       "visa",
+       "mastercard",
+       "spei",
+       "bank"
+      ],
+      "langs": [
+       "es",
+       "en"
+      ],
+      "curs": [
+       "MXN",
+       "USD"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    19,
+    3.9
+   ]
+  },
+  {
+   "id": "altomar",
+   "name": "Altomar",
+   "domain": "altomar.example",
+   "info": {
+    "ent": "Altomar Juegos S.A.",
+    "silk": [
+     "hoops",
+     "#0369a1",
+     "#ffffff",
+     "#0369a1"
+    ],
+    "s": {
+     "pay": 66,
+     "comp": 60,
+     "terms": 58,
+     "prot": 60,
+     "trans": 64
+    },
+    "np": 54,
+    "nc": 22,
+    "med": 40,
+    "prom": 24,
+    "fee": null,
+    "tools": "l",
+    "year": 2018,
+    "stream": true,
+    "app": true,
+    "chat": false
+   },
+   "changes": [
+    [
+     "chLimit",
+     6,
+     9000,
+     5000
+    ]
+   ],
+   "listings": [
+    {
+     "code": "CO",
+     "checked": 4,
+     "info": {
+      "lic": "DEMO-CO-0198",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "min": 10000,
+      "max": 6000000,
+      "vis": 64200,
+      "pays": [
+       "visa",
+       "pse",
+       "bank"
+      ],
+      "langs": [
+       "es"
+      ],
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "checked": 4,
+     "info": {
+      "lic": "DEMO-PE-0061",
+      "prod": [
+       "casino"
+      ],
+      "min": 20,
+      "max": 5000,
+      "vis": 18900,
+      "pays": [
+       "visa",
+       "yape",
+       "pagoefectivo",
+       "bank"
+      ],
+      "langs": [
+       "es"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    12,
+    3.2
+   ]
+  },
+  {
+   "id": "cap-verdier",
+   "name": "Cap Verdier",
+   "domain": "cap-verdier.example",
+   "info": {
+    "ent": "Cap Verdier SAS",
+    "silk": [
+     "cross",
+     "#ffffff",
+     "#1d4ed8",
+     "#dc2626"
+    ],
+    "s": {
+     "pay": 91,
+     "comp": 82,
+     "terms": 88,
+     "prot": 96,
+     "trans": 92
+    },
+    "np": 156,
+    "nc": 18,
+    "med": 11,
+    "prom": 24,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2010,
+    "stream": true,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chLic",
+     0
+    ]
+   ],
+   "listings": [
+    {
+     "code": "FR",
+     "checked": 0,
+     "info": {
+      "lic": "DEMO-FR-0012",
+      "prod": [
+       "sports",
+       "poker"
+      ],
+      "min": 10,
+      "max": 10000,
+      "vis": 119000,
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "bank"
+      ],
+      "langs": [
+       "fr",
+       "en"
+      ],
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    31,
+    4.0
+   ]
+  },
+  {
+   "id": "hexaturf",
+   "name": "Hexaturf",
+   "domain": "hexaturf.example",
+   "info": {
+    "ent": "Hexaturf SAS",
+    "silk": [
+     "diamond",
+     "#166534",
+     "#fde047",
+     "#fde047"
+    ],
+    "s": {
+     "pay": 77,
+     "comp": 71,
+     "terms": 79,
+     "prot": 90,
+     "trans": 83
+    },
+    "np": 102,
+    "nc": 14,
+    "med": 20,
+    "prom": 24,
+    "fee": 0,
+    "tools": "lce",
+    "year": 2012,
+    "stream": false,
+    "app": true,
+    "chat": true
+   },
+   "changes": [
+    [
+     "chPay",
+     4,
+     27,
+     20
+    ]
+   ],
+   "listings": [
+    {
+     "code": "FR",
+     "checked": 1,
+     "info": {
+      "lic": "DEMO-FR-0027",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "min": 5,
+      "max": 8000,
+      "vis": 47300,
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "bank"
+      ],
+      "langs": [
+       "fr"
+      ],
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ],
+   "ratings": [
+    15,
+    3.7
+   ]
+  }
+ ],
+ "fakes": [
+  "larkfield-vip.example",
+  "tamberiine.example",
+  "goldspin88.example",
+  "cap-verdier-bonus.example"
+ ],
+ "corrections": [
+  {
+   "days": 3,
+   "code": "GB",
+   "info": {
+    "zh": "修正 Quillon 的最低存款，来源为其条款更新。",
+    "en": "Corrected Quillon’s minimum deposit after its terms were updated.",
+    "es": "Corregido el depósito mínimo de Quillon tras actualizarse sus condiciones.",
+    "fr": "Dépôt minimum de Quillon corrigé après mise à jour de ses conditions."
+   }
+  },
+  {
+   "days": 12,
+   "code": null,
+   "info": {
+    "zh": "撤下一篇过期指南，重写后恢复。",
+    "en": "Withdrew an outdated guide and restored it after a rewrite.",
+    "es": "Retirada una guía desactualizada y restaurada tras reescribirla.",
+    "fr": "Guide obsolète retiré, puis rétabli après réécriture."
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": 102,
+   "op": "tamberline",
+   "code": "GB",
+   "type": "tyDelay",
+   "amount": 1250,
+   "st": 3,
+   "events": [
+    [
+     "evSub",
+     16
+    ],
+    [
+     "evAcc",
+     14
+    ],
+    [
+     "evSent",
+     14
+    ],
+    [
+     "evRep",
+     11
+    ],
+    [
+     "evRes",
+     8
+    ]
+   ]
+  },
+  {
+   "id": 108,
+   "op": "marlow-nine",
+   "code": "GB",
+   "type": "tyKyc",
+   "amount": 640,
+   "st": 5,
+   "events": [
+    [
+     "evSub",
+     21
+    ],
+    [
+     "evAcc",
+     19
+    ],
+    [
+     "evSent",
+     19
+    ],
+    [
+     "evRem",
+     15
+    ],
+    [
+     "evNo",
+     11
+    ]
+   ]
+  },
+  {
+   "id": 115,
+   "op": "marlow-nine",
+   "code": "GB",
+   "type": "tyDelay",
+   "amount": 2100,
+   "st": 1,
+   "events": [
+    [
+     "evSub",
+     4
+    ],
+    [
+     "evAcc",
+     3
+    ],
+    [
+     "evSent",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 117,
+   "op": "larkfield",
+   "code": "GB",
+   "type": "tyTerms",
+   "amount": 80,
+   "st": 4,
+   "events": [
+    [
+     "evSub",
+     18
+    ],
+    [
+     "evAcc",
+     17
+    ],
+    [
+     "evSent",
+     17
+    ],
+    [
+     "evRep",
+     14
+    ],
+    [
+     "evUn",
+     9
+    ]
+   ]
+  },
+  {
+   "id": 109,
+   "op": "pico-rojo",
+   "code": "MX",
+   "type": "tyDelay",
+   "amount": 8400,
+   "st": 3,
+   "events": [
+    [
+     "evSub",
+     13
+    ],
+    [
+     "evAcc",
+     12
+    ],
+    [
+     "evSent",
+     12
+    ],
+    [
+     "evRep",
+     10
+    ],
+    [
+     "evRes",
+     7
+    ]
+   ]
+  },
+  {
+   "id": 121,
+   "op": "casa-alondra",
+   "code": "CO",
+   "type": "tyKyc",
+   "amount": 450000,
+   "st": 2,
+   "events": [
+    [
+     "evSub",
+     6
+    ],
+    [
+     "evAcc",
+     5
+    ],
+    [
+     "evSent",
+     5
+    ],
+    [
+     "evRep",
+     1
+    ]
+   ]
+  },
+  {
+   "id": 124,
+   "op": "hexaturf",
+   "code": "FR",
+   "type": "tyTerms",
+   "amount": 95,
+   "st": 3,
+   "events": [
+    [
+     "evSub",
+     20
+    ],
+    [
+     "evAcc",
+     18
+    ],
+    [
+     "evSent",
+     18
+    ],
+    [
+     "evRep",
+     16
+    ],
+    [
+     "evRes",
+     12
+    ]
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "lang": "zh",
+   "board": "bHelp",
+   "op": null,
+   "title": "有人说能帮我追回损失，先收 10%，可信吗？",
+   "posts": [
+    [
+     "阿柏",
+     "",
+     1,
+     "对方自称律师，在社交软件上联系我，要求先付费。"
+    ],
+    [
+     "编辑部",
+     "rEditor",
+     1,
+     "不要付款。先收费再追款是常见骗局。请保存聊天记录，并向当地警方或消费者机构报告。"
+    ]
+   ]
+  },
+  {
+   "lang": "zh",
+   "board": "bPolicy",
+   "op": null,
+   "title": "换个国家后，页面上的平台为什么变少了？",
+   "posts": [
+    [
+     "Lin",
+     "",
+     4,
+     "出差到巴黎，发现赌场类平台都不见了。"
+    ],
+    [
+     "编辑部",
+     "rEditor",
+     4,
+     "我们按你所在国家的牌照显示。法国的线上牌照只包括体育、赛马和扑克。"
+    ]
+   ]
+  },
+  {
+   "lang": "zh",
+   "board": "bSafe",
+   "op": null,
+   "title": "设了存款限额之后的一个月",
+   "posts": [
+    [
+     "小舟",
+     "",
+     6,
+     "把每周限额降到很低，反而轻松了。最难的是前两周。"
+    ],
+    [
+     "Wen",
+     "rTrust",
+     5,
+     "谢谢分享。我是把支付方式也一起删掉了，挺有用。"
+    ]
+   ]
+  },
+  {
+   "lang": "en",
+   "board": "bRate",
+   "op": "marlow-nine",
+   "title": "Marlow Nine: third week waiting for a payout",
+   "posts": [
+    [
+     "harbour_lane",
+     "",
+     2,
+     "Verified in November, withdrawal still pending. Support keeps saying 24 hours."
+    ],
+    [
+     "Marlow Nine support",
+     "rRep",
+     1,
+     "We are sorry about the delay. Please file a complaint here so we can answer on the record."
+    ]
+   ]
+  },
+  {
+   "lang": "en",
+   "board": "bRate",
+   "op": "tamberline",
+   "title": "Tamberline cut its daily withdrawal limit",
+   "posts": [
+    [
+     "Priya_K",
+     "rTrust",
+     2,
+     "The terms page now says 10,000. It was 15,000 last week."
+    ],
+    [
+     "Editorial team",
+     "rEditor",
+     2,
+     "Confirmed against the archived terms. The record is updated, thank you."
+    ]
+   ]
+  },
+  {
+   "lang": "en",
+   "board": "bPolicy",
+   "op": null,
+   "title": "Does an overseas licence count in my country?",
+   "posts": [
+    [
+     "oldgate",
+     "",
+     5,
+     "A site shows a licence badge from an island I had never heard of."
+    ],
+    [
+     "Editorial team",
+     "rEditor",
+     5,
+     "Only a licence valid where you live counts for our listings. Check the number on your regulator’s own register."
+    ]
+   ]
+  },
+  {
+   "lang": "en",
+   "board": "bSafe",
+   "op": null,
+   "title": "What helped me stick to a time-out",
+   "posts": [
+    [
+     "mosswater",
+     "",
+     7,
+     "Removing saved cards and telling my brother made the difference."
+    ],
+    [
+     "Priya_K",
+     "rTrust",
+     6,
+     "Same here. I also turned off every marketing email first."
+    ]
+   ]
+  },
+  {
+   "lang": "es",
+   "board": "bRate",
+   "op": "pico-rojo",
+   "title": "Pico Rojo bajó el requisito de apuesta",
+   "posts": [
+    [
+     "Maru",
+     "",
+     3,
+     "Pasó de 20 a 12 veces. ¿A alguien más le aparece así?"
+    ],
+    [
+     "Redacción",
+     "rEditor",
+     3,
+     "Sí. Lo comprobamos en las condiciones vigentes y actualizamos la ficha."
+    ]
+   ]
+  },
+  {
+   "lang": "es",
+   "board": "bRate",
+   "op": "casa-alondra",
+   "title": "Casa Alondra: verificación con cédula",
+   "posts": [
+    [
+     "jdr",
+     "",
+     5,
+     "Me pidieron la foto dos veces. El retiro tardó 30 horas."
+    ],
+    [
+     "Caro",
+     "rTrust",
+     4,
+     "A mí me lo resolvieron más rápido haciendo la verificación antes de retirar."
+    ]
+   ]
+  },
+  {
+   "lang": "es",
+   "board": "bHelp",
+   "op": null,
+   "title": "Me cobran una «tasa» para liberar mi retiro",
+   "posts": [
+    [
+     "Toño",
+     "",
+     1,
+     "Dicen que debo pagar impuestos antes de recibir el dinero."
+    ],
+    [
+     "Redacción",
+     "rEditor",
+     1,
+     "No pagues. Pedir un pago previo para liberar fondos es una señal clara de estafa."
+    ]
+   ]
+  },
+  {
+   "lang": "es",
+   "board": "bPolicy",
+   "op": null,
+   "title": "¿Vale la misma licencia en Perú y Colombia?",
+   "posts": [
+    [
+     "Lucía",
+     "",
+     6,
+     "La marca es la misma en los dos países."
+    ],
+    [
+     "Redacción",
+     "rEditor",
+     6,
+     "No. Cada país otorga la suya, por eso la ficha cambia según dónde estés."
+    ]
+   ]
+  },
+  {
+   "lang": "fr",
+   "board": "bRate",
+   "op": "cap-verdier",
+   "title": "Cap Verdier : retrait reçu en une nuit",
+   "posts": [
+    [
+     "Noé",
+     "",
+     2,
+     "Demande à 21 h, virement reçu à 8 h. Compte déjà vérifié."
+    ],
+    [
+     "Margaux",
+     "rTrust",
+     1,
+     "Pareil, 11 heures pour moi en semaine."
+    ]
+   ]
+  },
+  {
+   "lang": "fr",
+   "board": "bPolicy",
+   "op": null,
+   "title": "Pourquoi aucun casino en ligne dans la liste ?",
+   "posts": [
+    [
+     "Bastien",
+     "",
+     4,
+     "Je ne vois que du sport, de l’hippique et du poker."
+    ],
+    [
+     "Rédaction",
+     "rEditor",
+     4,
+     "Ce sont les seuls jeux en ligne ouverts aux opérateurs agréés en France."
+    ]
+   ]
+  },
+  {
+   "lang": "fr",
+   "board": "bHelp",
+   "op": null,
+   "title": "Un « avocat » me propose de récupérer mes pertes",
+   "posts": [
+    [
+     "Inès",
+     "",
+     1,
+     "Il demande 200 € d’avance par messagerie."
+    ],
+    [
+     "Rédaction",
+     "rEditor",
+     1,
+     "Ne payez rien. Conservez les échanges et signalez-les aux autorités."
+    ]
+   ]
+  },
+  {
+   "lang": "fr",
+   "board": "bSafe",
+   "op": null,
+   "title": "Trois mois après mon auto-exclusion",
+   "posts": [
+    [
+     "Théo",
+     "",
+     8,
+     "Le plus utile a été d’en parler à ma sœur dès le premier jour."
+    ],
+    [
+     "Margaux",
+     "rTrust",
+     7,
+     "Merci pour ce témoignage, bon courage pour la suite."
+    ]
+   ]
+  }
+ ],
+ "ads": [
+  [
+   "marlow-nine",
+   "GB",
+   "top",
+   10,
+   30,
+   2400,
+   "GBP",
+   true,
+   "榜首一个月"
+  ],
+  [
+   "quillon",
+   "GB",
+   "mid",
+   5,
+   30,
+   900,
+   "GBP",
+   true,
+   "首次合作"
+  ],
+  [
+   "larkfield",
+   "GB",
+   "home1",
+   12,
+   30,
+   1800,
+   "GBP",
+   true,
+   ""
+  ],
+  [
+   "tamberline",
+   "GB",
+   "home2",
+   3,
+   30,
+   1500,
+   "GBP",
+   true,
+   ""
+  ],
+  [
+   "tamberline",
+   "GB",
+   "top",
+   -21,
+   30,
+   2400,
+   "GBP",
+   false,
+   "等对方付款"
+  ],
+  [
+   "pico-rojo",
+   "MX",
+   "top",
+   8,
+   30,
+   28000,
+   "MXN",
+   true,
+   ""
+  ],
+  [
+   "tamberline",
+   "MX",
+   "home1",
+   8,
+   30,
+   19000,
+   "MXN",
+   true,
+   ""
+  ]
+ ],
+ "reviews": [
+  {
+   "op": "larkfield",
+   "code": "GB",
+   "lang": "en",
+   "by": "Bryony",
+   "stars": 5,
+   "days": 2,
+   "body": "Two withdrawals this month, both in my bank the same evening. Limits are easy to find in the account menu."
+  },
+  {
+   "op": "larkfield",
+   "code": "GB",
+   "lang": "en",
+   "by": "T. Okafor",
+   "stars": 4,
+   "days": 9,
+   "body": "Racing markets are good. Verification took a day longer than I expected."
+  },
+  {
+   "op": "tamberline",
+   "code": "GB",
+   "lang": "en",
+   "by": "Marek",
+   "stars": 3,
+   "days": 4,
+   "body": "Fine for football, but my last payout took two days when they say one."
+  },
+  {
+   "op": "tamberline",
+   "code": "GB",
+   "lang": "en",
+   "by": "Jules",
+   "stars": 4,
+   "days": 16,
+   "body": "Live streaming works well on the phone. Support answered in a few minutes."
+  },
+  {
+   "op": "marlow-nine",
+   "code": "GB",
+   "lang": "en",
+   "by": "Dev",
+   "stars": 2,
+   "days": 6,
+   "body": "Asked for the same document three times before they paid."
+  },
+  {
+   "op": "quillon",
+   "code": "GB",
+   "lang": "en",
+   "by": "Sian",
+   "stars": 5,
+   "days": 11,
+   "body": "Small site, clear terms, no surprises so far."
+  },
+  {
+   "op": "pico-rojo",
+   "code": "MX",
+   "lang": "es",
+   "by": "Lucía",
+   "stars": 4,
+   "days": 3,
+   "body": "Retiré por SPEI y llegó el mismo día. La app a veces se cierra."
+  },
+  {
+   "op": "pico-rojo",
+   "code": "MX",
+   "lang": "es",
+   "by": "Beto",
+   "stars": 2,
+   "days": 13,
+   "body": "El bono tiene muchas condiciones. Mejor léelas antes de aceptarlo."
+  },
+  {
+   "op": "casa-alondra",
+   "code": "CO",
+   "lang": "es",
+   "by": "Andrés",
+   "stars": 4,
+   "days": 7,
+   "body": "Buen soporte por chat y retiros sin comisión."
+  },
+  {
+   "op": "altomar",
+   "code": "CO",
+   "lang": "es",
+   "by": "Paula",
+   "stars": 3,
+   "days": 15,
+   "body": "Cumple, aunque la verificación fue lenta."
+  },
+  {
+   "op": "cap-verdier",
+   "code": "FR",
+   "lang": "fr",
+   "by": "Élodie",
+   "stars": 4,
+   "days": 5,
+   "body": "Retrait reçu en une journée. Les limites de dépôt sont faciles à régler."
+  },
+  {
+   "op": "hexaturf",
+   "code": "FR",
+   "lang": "fr",
+   "by": "Yanis",
+   "stars": 4,
+   "days": 12,
+   "body": "Très bien pour les courses, moins de choix en football."
+  }
+ ]
+}

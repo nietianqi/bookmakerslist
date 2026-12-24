@@ -1,0 +1,9 @@
+# 本地演示：访问国家由页面选择器模拟，正式环境绝不能启用
+spring.datasource:
+  url: jdbc:mysql://localhost:53306/demo
+  username: demo
+  password: demo
+server.port: 8788
+app:
+  demo: true
+  secure-cookie: false

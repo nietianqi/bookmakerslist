@@ -1,0 +1,3544 @@
+{
+ "checked": "2026-12-25",
+ "crux": "2026-11",
+ "operators": [
+  {
+   "id": "10bet",
+   "name": "10bet",
+   "domain": "10bet.co.uk",
+   "info": {
+    "ent": "Blue Star Planet Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "43173",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/43173",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "10bet.co.uk",
+      "ent": "Blue Star Planet Limited",
+      "pop": 10000,
+      "since": "2015-12-17",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0917-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "10bet.co.uk",
+      "ent": "Blue Star Planet Limited",
+      "pop": 50000,
+      "since": "2026-07-06",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "10bet.mx",
+      "ent": "Operadora de Coincidencias Numéricas, S.A. de C.V.",
+      "pop": 50000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "888sport",
+   "name": "888sport",
+   "domain": "888sport.com",
+   "info": {
+    "ent": "888 UK Limited",
+    "year": 2008,
+    "stream": true,
+    "app": true,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39028",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39028",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "888sport.com",
+      "ent": "888 UK Limited",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "trustly",
+       "paysafecard",
+       "bank"
+      ],
+      "min": 10,
+      "paysrc": "https://www.888sport.com/banking/?pid=deposit"
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1090-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "888sport.com",
+      "ent": "888 EIRE LTD",
+      "pop": 50000,
+      "since": "2026-07-31",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "akbets",
+   "name": "AK Bets",
+   "domain": "akbets.bet",
+   "info": {
+    "ent": "Akbo Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "66030",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/66030",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "akbets.bet",
+      "ent": "Akbo Limited",
+      "pop": 50000,
+      "since": "2025-03-27",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bar-one-racing",
+   "name": "Bar One Racing",
+   "domain": "baroneracing.com",
+   "info": {
+    "ent": "Bar-One Racing Limited",
+    "year": 1995
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0498-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "baroneracing.com",
+      "ent": "Bar-One Racing Limited",
+      "pop": 5000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bbonline",
+   "name": "BB Online",
+   "domain": "bbonline.mx",
+   "info": {
+    "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "bbonline.mx",
+      "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bet-uk",
+   "name": "Bet UK",
+   "domain": "betuk.com",
+   "info": {
+    "ent": "LeoVegas Gaming PLC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39198",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betuk.com",
+      "ent": "LeoVegas Gaming PLC",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bet365",
+   "name": "bet365",
+   "domain": "bet365.com",
+   "info": {
+    "ent": "Hillside (UK Sports) ENC",
+    "year": 2000
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "55148, 55149",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/55148",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "bet365.com",
+      "ent": "Hillside (UK Sports) ENC",
+      "pop": 1000,
+      "since": "2019-10-17",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0539-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "bet365.com",
+      "ent": "Hillside (Europe) ENC",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing",
+       "poker"
+      ],
+      "dom": "bet365.fr",
+      "ent": "HILLSIDE (New Media Malta) PLC",
+      "pop": 5000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betano",
+   "name": "Betano",
+   "domain": "betano.co.uk",
+   "info": {
+    "ent": "BV Gaming Limited",
+    "year": 2013
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39576",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betano.co.uk",
+      "ent": "BV Gaming Limited",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2104",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betano.co",
+      "ent": "Kaizen Gaming Colombia S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betclic",
+   "name": "Betclic",
+   "domain": "betclic.fr",
+   "info": {
+    "ent": "Betclic Enterprises Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing",
+       "poker"
+      ],
+      "dom": "betclic.fr",
+      "ent": "Betclic Enterprises Limited",
+      "pop": 5000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betcris",
+   "name": "Betcris",
+   "domain": "betcris.mx",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "betcris.mx",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "pop": 10000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betdaq",
+   "name": "Betdaq",
+   "domain": "betdaq.com",
+   "info": {
+    "ent": "Exchange Platform Solutions Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0313-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betdaq.com",
+      "ent": "Exchange Platform Solutions Limited",
+      "pop": 100000,
+      "since": "2026-07-30",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betfair",
+   "name": "Betfair",
+   "domain": "betfair.com",
+   "info": {
+    "ent": "PPB Counterparty Services Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39439, 39561, 39411",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betfair.com",
+      "ent": "PPB Counterparty Services Limited",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1003-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betfair.com",
+      "ent": "PPB Counterparty Services Limited",
+      "pop": 1000,
+      "since": "2026-08-11",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betfred",
+   "name": "Betfred",
+   "domain": "betfred.com",
+   "info": {
+    "ent": "Petfre (Gibraltar) Limited",
+    "year": 1967
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39544",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39544",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betfred.com",
+      "ent": "Petfre (Gibraltar) Limited",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betgoodwin",
+   "name": "BetGoodwin",
+   "domain": "betgoodwin.co.uk",
+   "info": {
+    "ent": "Goodwin Racing Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "2927",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/2927",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betgoodwin.co.uk",
+      "ent": "Goodwin Racing Limited",
+      "pop": 10000,
+      "since": "2018-02-16",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0678-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betgoodwin.co.uk",
+      "ent": "Goodwin Racing Limited",
+      "pop": 50000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betmaster",
+   "name": "Betmaster",
+   "domain": "betmaster.ie",
+   "info": {
+    "ent": "BM Solutions Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0735-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betmaster.ie",
+      "ent": "BM Solutions Limited",
+      "pop": 5000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betmexico",
+   "name": "BetMéxico",
+   "domain": "betmexico.mx",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "betmexico.mx",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "pop": 1000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betmgm",
+   "name": "BetMGM",
+   "domain": "betmgm.co.uk",
+   "info": {
+    "ent": "LeoVegas Gaming PLC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39198",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betmgm.co.uk",
+      "ent": "LeoVegas Gaming PLC",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betplay",
+   "name": "BetPlay",
+   "domain": "betplay.com.co",
+   "info": {
+    "ent": "Corredor Empresarial S.A.",
+    "year": 2018
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1876",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betplay.com.co",
+      "ent": "Corredor Empresarial S.A.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betsson",
+   "name": "Betsson",
+   "domain": "betsson.fr",
+   "info": {
+    "ent": "BETSSON FRANCE SA",
+    "year": 2001
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "poker"
+      ],
+      "dom": "betsson.fr",
+      "ent": "BETSSON FRANCE SA",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1895-B",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betsson.co",
+      "ent": "Colbet S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "betsson.mx",
+      "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+      "pop": 10000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betvictor",
+   "name": "BetVictor",
+   "domain": "betvictor.com",
+   "info": {
+    "ent": "BV Gaming Limited",
+    "year": 1946
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39576",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betvictor.com",
+      "ent": "BV Gaming Limited",
+      "pop": 5000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0862-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betvictor.com",
+      "ent": "BV Gaming Limited",
+      "pop": 5000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betway",
+   "name": "Betway",
+   "domain": "betway.com",
+   "info": {
+    "ent": "Betway Limited",
+    "year": 2006
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39372",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39372",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "betway.com",
+      "ent": "Betway Limited",
+      "pop": 5000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0524-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "betway.ie",
+      "ent": "Betway Limited",
+      "pop": 5000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "betway.mx",
+      "ent": "Espectáculos Deportivos Frontón México, S.A. DE C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bext",
+   "name": "Bext",
+   "domain": "bext.co",
+   "info": {
+    "ent": "Quartzplay Colombia S.A.S.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "lic": "Contrato C2293",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "bext.co",
+      "ent": "Quartzplay Colombia S.A.S.",
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "boylesports",
+   "name": "BoyleSports",
+   "domain": "boylesports.com",
+   "info": {
+    "ent": "Boylesports Enterprise",
+    "year": 1989
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39469",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39469",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "boylesports.com",
+      "ent": "Boylesports Enterprise",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0852-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "boylesports.com",
+      "ent": "Boylesports (Gibraltar) Limited",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bwin",
+   "name": "bwin",
+   "domain": "bwin.com",
+   "info": {
+    "ent": "ElectraWorks Limited",
+    "year": 1997
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0652-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "bwin.com",
+      "ent": "ElectraWorks Limited",
+      "pop": 10000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "poker"
+      ],
+      "dom": "bwin.fr",
+      "ent": "B.E.S. SAS",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "skrill",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://www.bwin.fr/"
+     }
+    },
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2229",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "bwin.co",
+      "ent": "Bwin Latam S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "bwin.mx",
+      "ent": "Cesta Punta Deportes, S.A. de C.V.",
+      "pop": 100000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "caliente",
+   "name": "Caliente",
+   "domain": "caliente.mx",
+   "info": {
+    "ent": "Impulsora Géminis, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "caliente.mx",
+      "ent": "Impulsora Géminis, S.A. de C.V.",
+      "pop": 1000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calupoh",
+   "name": "Calupoh",
+   "domain": "calupoh.mx",
+   "info": {
+    "ent": "Espectáculos Deportivos de Cancún, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "calupoh.mx",
+      "ent": "Espectáculos Deportivos de Cancún, S.A. de C.V.",
+      "pop": 500000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "capri-casino",
+   "name": "Capri Casino",
+   "domain": "capricasino.mx",
+   "info": {
+    "ent": "Pur Umazal Tov, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "capricasino.mx",
+      "ent": "Pur Umazal Tov, S.A. de C.V.",
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "circus-bet",
+   "name": "Circus Bet",
+   "domain": "circusbet.fr",
+   "info": {
+    "ent": "BCFR2",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "circusbet.fr",
+      "ent": "BCFR2",
+      "pop": 100000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "codere",
+   "name": "Codere",
+   "domain": "codere.com.co",
+   "info": {
+    "ent": "Codere Online Colombia S.A.S.",
+    "year": 1980
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2218",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "codere.com.co",
+      "ent": "Codere Online Colombia S.A.S.",
+      "pop": 5000,
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "codere.mx",
+      "ent": "Libros Foráneos, S.A. de C.V.",
+      "pop": 1000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coolbet",
+   "name": "Coolbet",
+   "domain": "coolbet.mx",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "coolbet.mx",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "domain": "coral.co.uk",
+   "info": {
+    "ent": "LC International Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "54743",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "coral.co.uk",
+      "ent": "LC International Limited",
+      "pop": 1000,
+      "since": "2019-07-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0652-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "coral.co.uk",
+      "ent": "ElectraWorks Limited",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dabble",
+   "name": "Dabble",
+   "domain": "dabble.co.uk",
+   "info": {
+    "ent": "Dabble Sports UK Ltd",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "65677",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/65677",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "dabble.co.uk",
+      "ent": "Dabble Sports UK Ltd",
+      "pop": 500000,
+      "since": "2025-04-03",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dazn-bet",
+   "name": "DAZN Bet",
+   "domain": "daznbet.fr",
+   "info": {
+    "ent": "BCFR4",
+    "year": null,
+    "app": true,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "daznbet.fr",
+      "ent": "BCFR4",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "estadio-gana",
+   "name": "Estadio Gana",
+   "domain": "estadiogana.mx",
+   "info": {
+    "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "estadiogana.mx",
+      "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+      "pop": 50000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "feelingbet",
+   "name": "Feelingbet",
+   "domain": "feelingbet.fr",
+   "info": {
+    "ent": "Feeling Publishing",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "feelingbet.fr",
+      "ent": "Feeling Publishing",
+      "pop": 100000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitzdares",
+   "name": "Fitzdares",
+   "domain": "fitzdares.com",
+   "info": {
+    "ent": "Fitzdares Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "400",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/400",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "fitzdares.com",
+      "ent": "Fitzdares Limited",
+      "pop": 50000,
+      "since": "2009-01-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1193-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "fitzdares.com",
+      "ent": "FITZDARES LIMITED",
+      "pop": 100000,
+      "since": "2026-09-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitzwilliam-sports",
+   "name": "Fitzwilliam Sports",
+   "domain": "fitzwilliam.bet",
+   "info": {
+    "ent": "FWBL Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0729-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "fitzwilliam.bet",
+      "ent": "FWBL Limited",
+      "pop": 50000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "foliatti-casino",
+   "name": "Foliatti Casino",
+   "domain": "foliatticasino.mx",
+   "info": {
+    "ent": "Comercializadora de Entretenimiento de Chihuahua, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "foliatticasino.mx",
+      "ent": "Comercializadora de Entretenimiento de Chihuahua, S.A. de C.V.",
+      "pop": 50000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "genybet",
+   "name": "Genybet",
+   "domain": "genybet.fr",
+   "info": {
+    "ent": "GENYBET",
+    "year": null,
+    "app": true
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "genybet.fr",
+      "ent": "GENYBET",
+      "pop": 1000,
+      "curs": [
+       "EUR"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://www.genybet.fr/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden-bet",
+   "name": "Golden Bet",
+   "domain": "goldenbet.com.mx",
+   "info": {
+    "ent": "El Palacio de los Números, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "goldenbet.com.mx",
+      "ent": "El Palacio de los Números, S.A. de C.V.",
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "highbet",
+   "name": "HighBet",
+   "domain": "highbet.co.uk",
+   "info": {
+    "ent": "SCGO Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "44662",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/44662",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "highbet.co.uk",
+      "ent": "SCGO Limited",
+      "pop": 50000,
+      "since": "2016-07-12",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollywoodbets",
+   "name": "Hollywoodbets",
+   "domain": "hollywoodbets.co.uk",
+   "info": {
+    "ent": "Hollywoodbets International UK Limited",
+    "year": 2000
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "53028",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/53028",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "hollywoodbets.co.uk",
+      "ent": "Hollywoodbets International UK Limited",
+      "pop": 50000,
+      "since": "2019-01-16",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "instabet",
+   "name": "Instabet",
+   "domain": "instabet.mx",
+   "info": {
+    "ent": "El Palacio de los Números, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "instabet.mx",
+      "ent": "El Palacio de los Números, S.A. de C.V.",
+      "pop": 500000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "jubilee",
+   "name": "Jubilee",
+   "domain": "jubilee.mx",
+   "info": {
+    "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "jubilee.mx",
+      "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kwiff",
+   "name": "kwiff",
+   "domain": "kwiff.com",
+   "info": {
+    "ent": "Eaton Gate Gaming Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "44448",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/44448",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "kwiff.com",
+      "ent": "Eaton Gate Gaming Limited",
+      "pop": 5000,
+      "since": "2016-03-08",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1125-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "kwiff.com",
+      "ent": "Kwiff Limited",
+      "pop": 5000,
+      "since": "2026-09-10",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ladbrokes",
+   "name": "Ladbrokes",
+   "domain": "ladbrokes.com",
+   "info": {
+    "ent": "LC International Limited",
+    "year": 1886
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "54743",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "ladbrokes.com",
+      "ent": "LC International Limited",
+      "pop": 1000,
+      "since": "2019-07-01",
+      "curs": [
+       "GBP"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "googlepay",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://help.ladbrokes.com/en/general-information/payments/deposit-methods"
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0622-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "ladbrokes.com",
+      "ent": "LC International Limited",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lasvegas-en-vivo",
+   "name": "Las Vegas en Vivo",
+   "domain": "lasvegasenvivo.com",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "lasvegasenvivo.com",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "pop": 10000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "leovegas",
+   "name": "LeoVegas",
+   "domain": "leovegas.co.uk",
+   "info": {
+    "ent": "LeoVegas Gaming PLC",
+    "year": 2011
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39198",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "leovegas.co.uk",
+      "ent": "LeoVegas Gaming PLC",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "livescore-bet",
+   "name": "LiveScore Bet",
+   "domain": "livescorebet.com",
+   "info": {
+    "ent": "LiveScore Betting and Gaming (Gibraltar) Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "56859",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/56859",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "livescorebet.com",
+      "ent": "LiveScore Betting and Gaming (Gibraltar) Limited",
+      "pop": 1000,
+      "since": "2020-06-19",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0724-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "livescorebet.com",
+      "ent": "LiveScore Betting and Gaming (Gibraltar) Limited",
+      "pop": 5000,
+      "since": "2026-07-30",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "luckia",
+   "name": "Luckia",
+   "domain": "luckia.co",
+   "info": {
+    "ent": "Luckia Colombia S.A.S.",
+    "year": 1980
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1932",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "luckia.co",
+      "ent": "Luckia Colombia S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "matchbook",
+   "name": "Matchbook",
+   "domain": "matchbook.com",
+   "info": {
+    "ent": "Triplebet Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39504",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39504",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "matchbook.com",
+      "ent": "Triplebet Limited",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0955-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "matchbook.com",
+      "ent": "Triplebet Limited",
+      "pop": 10000,
+      "since": "2026-10-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "micasino",
+   "name": "MiCasino",
+   "domain": "micasino.com",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "micasino.com",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "pop": 500000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "midnite",
+   "name": "Midnite",
+   "domain": "midnite.com",
+   "info": {
+    "ent": "Dribble Media Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "42647, 101839",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/42647",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "midnite.com",
+      "ent": "Dribble Media Limited",
+      "pop": 5000,
+      "since": "2015-07-14",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0767-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "midnite.com",
+      "ent": "Midnite Europe Limited",
+      "pop": 5000,
+      "since": "2026-08-24",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mr-yoker",
+   "name": "MrYoker",
+   "domain": "mryoker.co",
+   "info": {
+    "ent": "Global Vitxo S.A.S.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato C2261",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "mryoker.co",
+      "ent": "Global Vitxo S.A.S.",
+      "pop": 50000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "netbet",
+   "name": "NetBet",
+   "domain": "netbet.co.uk",
+   "info": {
+    "ent": "Netbet Enterprises Limited",
+    "year": 2001
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39170",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39170",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "netbet.co.uk",
+      "ent": "Netbet Enterprises Limited",
+      "pop": 10000,
+      "since": "2017-11-08",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1195-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "netbet.ie",
+      "ent": "NetBet Enterprises Limited",
+      "pop": 5000,
+      "since": "2026-08-24",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "netbet.fr",
+      "ent": "Netbet FR SAS",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "novibet",
+   "name": "Novibet",
+   "domain": "novibet.ie",
+   "info": {
+    "ent": "Logflex MT Limited",
+    "year": 2010
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0397-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "novibet.ie",
+      "ent": "Logflex MT Limited",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "novibet.mx",
+      "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
+      "pop": 1000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "olybet",
+   "name": "OlyBet",
+   "domain": "olybet.fr",
+   "info": {
+    "ent": "FP Opérateur",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "olybet.fr",
+      "ent": "FP Opérateur",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "paddy-power",
+   "name": "Paddy Power",
+   "domain": "paddypower.com",
+   "info": {
+    "ent": "PPB Counterparty Services Limited",
+    "year": 1988
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39439, 39411",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "paddypower.com",
+      "ent": "PPB Counterparty Services Limited",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1003-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "paddypower.com",
+      "ent": "PPB Counterparty Services Limited",
+      "pop": 1000,
+      "since": "2026-08-11",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "parimatch",
+   "name": "Parimatch",
+   "domain": "parimatch.co.uk",
+   "info": {
+    "ent": "BV Gaming Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39576",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "parimatch.co.uk",
+      "ent": "BV Gaming Limited",
+      "pop": 50000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pickwin",
+   "name": "Pickwin",
+   "domain": "pickwin.mx",
+   "info": {
+    "ent": "Producciones Móviles, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "pickwin.mx",
+      "ent": "Producciones Móviles, S.A. de C.V.",
+      "pop": 100000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "planet-sport-bet",
+   "name": "Planet Sport Bet",
+   "domain": "planetsportbet.com",
+   "info": {
+    "ent": "Planet Bet Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "65109",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/65109",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "planetsportbet.com",
+      "ent": "Planet Bet Limited",
+      "pop": 50000,
+      "since": "2025-03-11",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "playcity",
+   "name": "PlayCity",
+   "domain": "playcity.com",
+   "info": {
+    "ent": "Apuestas Internacionales, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "playcity.com",
+      "ent": "Apuestas Internacionales, S.A. de C.V.",
+      "pop": 10000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "playdoit",
+   "name": "Playdoit",
+   "domain": "playdoit.mx",
+   "info": {
+    "ent": "Súper Juegos Robín, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "playdoit.mx",
+      "ent": "Súper Juegos Robín, S.A. de C.V.",
+      "pop": 1000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pmu",
+   "name": "PMU",
+   "domain": "pmu.fr",
+   "info": {
+    "ent": "Pari Mutuel Urbain",
+    "year": 1930
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing",
+       "poker"
+      ],
+      "dom": "pmu.fr",
+      "ent": "Pari Mutuel Urbain",
+      "pop": 1000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pokerstars",
+   "name": "PokerStars",
+   "domain": "pokerstars.fr",
+   "info": {
+    "ent": "Reel Malta Limited",
+    "year": 2001
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "poker"
+      ],
+      "dom": "pokerstars.fr",
+      "ent": "Reel Malta Limited",
+      "pop": 50000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pricedup",
+   "name": "PricedUp",
+   "domain": "pricedup.bet",
+   "info": {
+    "ent": "Off Course Bookmakers Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "1776",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/1776",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "pricedup.bet",
+      "ent": "Off Course Bookmakers Limited",
+      "pop": 50000,
+      "since": "2022-09-29",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "quinnbet",
+   "name": "QuinnBet",
+   "domain": "quinnbet.com",
+   "info": {
+    "ent": "QuinnBet (Gibraltar) Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "61011",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/61011",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "quinnbet.com",
+      "ent": "QuinnBet (Gibraltar) Limited",
+      "pop": 10000,
+      "since": "2022-09-21",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0633-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "quinnbet.com",
+      "ent": "QuinnBet (Gibraltar) Limited",
+      "pop": 10000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "red-casino",
+   "name": "Red Casino",
+   "domain": "redcasino.mx",
+   "info": {
+    "ent": "Petolof, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "redcasino.mx",
+      "ent": "Petolof, S.A. de C.V.",
+      "pop": 500000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rivalo",
+   "name": "Rivalo",
+   "domain": "rivalo.co",
+   "info": {
+    "ent": "Teclino S.A.S.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1997",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "rivalo.co",
+      "ent": "Teclino S.A.S.",
+      "pop": 5000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rushbet",
+   "name": "RushBet",
+   "domain": "rushbet.co",
+   "info": {
+    "ent": "Rush Street Interactive Colombia S.A.S.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1972",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "rushbet.co",
+      "ent": "Rush Street Interactive Colombia S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    },
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "rushbet.mx",
+      "ent": "Discos y Producciones Premier, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sky-bet",
+   "name": "Sky Bet",
+   "domain": "skybet.com",
+   "info": {
+    "ent": "SBG Sports Limited",
+    "year": null,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "67370",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/67370",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "skybet.com",
+      "ent": "SBG Sports Limited",
+      "pop": 1000,
+      "since": "2025-10-06",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1069-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "skybet.com",
+      "ent": "SBG Sports Ltd",
+      "pop": 1000,
+      "since": "2026-08-11",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "smarkets",
+   "name": "Smarkets",
+   "domain": "smarkets.com",
+   "info": {
+    "ent": "Smarkets (Malta) Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39173",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39173",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "smarkets.com",
+      "ent": "Smarkets (Malta) Limited",
+      "pop": 10000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0691-RBI-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "smarkets.com",
+      "ent": "Smarkets Malta Limited",
+      "pop": 10000,
+      "since": "2026-08-12",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sportingbet",
+   "name": "Sportingbet",
+   "domain": "sportingbet.com",
+   "info": {
+    "ent": "ElectraWorks Limited",
+    "year": 1997
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0652-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "sportingbet.com",
+      "ent": "ElectraWorks Limited",
+      "pop": 50000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sportium",
+   "name": "Sportium",
+   "domain": "sportium.com.co",
+   "info": {
+    "ent": "Sportium Apuestas Colombia S.A.S.",
+    "year": 2007
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1942",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "sportium.com.co",
+      "ent": "Sportium Apuestas Colombia S.A.S.",
+      "pop": 5000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "spreadex",
+   "name": "Spreadex",
+   "domain": "spreadex.com",
+   "info": {
+    "ent": "Spreadex Limited",
+    "year": 1999,
+    "stream": true,
+    "app": true
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "8835",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/8835",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "spreadex.com",
+      "ent": "Spreadex Limited",
+      "pop": 10000,
+      "since": "2009-01-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1154-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "spreadex.ie",
+      "ent": "Spreadex Ltd",
+      "pop": 50000,
+      "since": "2026-09-25",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "stake",
+   "name": "Stake",
+   "domain": "stake.com.co",
+   "info": {
+    "ent": "Stake Colombia S.A.S.",
+    "year": null,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2226",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "stake.com.co",
+      "ent": "Stake Colombia S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "star-sports",
+   "name": "Star Sports",
+   "domain": "starsports.bet",
+   "info": {
+    "ent": "Star Racing Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "9177",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/9177",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "starsports.bet",
+      "ent": "Star Racing Limited",
+      "pop": 50000,
+      "since": "2010-07-05",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0385-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "starsports.bet",
+      "ent": "Star Racing Limited",
+      "pop": 100000,
+      "since": "2026-07-06",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "strendus",
+   "name": "Strendus",
+   "domain": "strendus.com.mx",
+   "info": {
+    "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "strendus.com.mx",
+      "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "talksport-bet",
+   "name": "talkSPORT BET",
+   "domain": "talksportbet.com",
+   "info": {
+    "ent": "BV Gaming Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39576",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "talksportbet.com",
+      "ent": "BV Gaming Limited",
+      "pop": 10000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0862-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "talksportbet.com",
+      "ent": "BV Gaming Limited",
+      "pop": 50000,
+      "since": "2026-07-01",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tonybet",
+   "name": "Tonybet",
+   "domain": "tonybet.com",
+   "info": {
+    "ent": "Tonybet OU",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0191-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "tonybet.com",
+      "ent": "Tonybet OU",
+      "pop": 5000,
+      "since": "2026-09-16",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tote",
+   "name": "Tote",
+   "domain": "tote.co.uk",
+   "info": {
+    "ent": "TDCO Limited",
+    "year": 1928
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "54779",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54779",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "tote.co.uk",
+      "ent": "TDCO Limited",
+      "pop": 10000,
+      "since": "2019-09-20",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0796-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "tote.ie",
+      "ent": "TDCO Limited",
+      "pop": 100000,
+      "since": "2026-08-26",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "unibet",
+   "name": "Unibet",
+   "domain": "unibet.co.uk",
+   "info": {
+    "ent": "Platinum Gaming Limited",
+    "year": 1997
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "45322",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/45322",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "unibet.co.uk",
+      "ent": "Platinum Gaming Limited",
+      "pop": 1000,
+      "since": "2016-07-12",
+      "curs": [
+       "GBP"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "applepay",
+       "googlepay",
+       "trustly",
+       "bank"
+      ],
+      "paysrc": "https://www.unibet.co.uk/"
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-0890-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "unibet.ie",
+      "ent": "Platinum Gaming Limited",
+      "pop": 5000,
+      "since": "2026-09-11",
+      "curs": [
+       "EUR"
+      ]
+     }
+    },
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing",
+       "poker"
+      ],
+      "dom": "unibet.fr",
+      "ent": "FDJ Online Betting and Gaming France",
+      "pop": 5000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vbet",
+   "name": "VBET",
+   "domain": "vbet.co.uk",
+   "info": {
+    "ent": "SCGO Limited",
+    "year": 2003
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "44662",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/44662",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "vbet.co.uk",
+      "ent": "SCGO Limited",
+      "pop": 500000,
+      "since": "2016-07-12",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "vbet.fr",
+      "ent": "VBET France",
+      "pop": 100000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "versus-bet",
+   "name": "Versus",
+   "domain": "versus-bet.mx",
+   "info": {
+    "ent": "Sabia Corporation, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "versus-bet.mx",
+      "ent": "Sabia Corporation, S.A. de C.V.",
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "virgin-bet",
+   "name": "Virgin Bet",
+   "domain": "virginbet.com",
+   "info": {
+    "ent": "Virgin Bet Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "54310",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54310",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "virginbet.com",
+      "ent": "Virgin Bet Limited",
+      "pop": 1000,
+      "since": "2019-05-21",
+      "curs": [
+       "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vivento",
+   "name": "Vivento",
+   "domain": "vivento.mx",
+   "info": {
+    "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "vivento.mx",
+      "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "william-hill",
+   "name": "William Hill",
+   "domain": "williamhill.com",
+   "info": {
+    "ent": "WHG (International) Limited",
+    "year": 1934
+   },
+   "listings": [
+    {
+     "code": "GB",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "39225",
+      "src": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39225",
+      "prod": [
+       "sports",
+       "racing",
+       "casino"
+      ],
+      "dom": "williamhill.com",
+      "ent": "WHG (International) Limited",
+      "pop": 1000,
+      "since": "2014-11-01",
+      "curs": [
+       "GBP"
+      ]
+     }
+    },
+    {
+     "code": "IE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "GRAI-1096-RB-26-0001",
+      "src": "https://www.grai.ie/register/licence-register",
+      "prod": [
+       "sports",
+       "racing"
+      ],
+      "dom": "williamhill.com",
+      "ent": "WH Ireland Limited",
+      "pop": 1000,
+      "since": "2026-07-15",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "winamax",
+   "name": "Winamax",
+   "domain": "winamax.fr",
+   "info": {
+    "ent": "Winamax",
+    "year": 1999
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "poker"
+      ],
+      "dom": "winamax.fr",
+      "ent": "Winamax",
+      "pop": 1000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "winner",
+   "name": "Winner",
+   "domain": "winner.mx",
+   "info": {
+    "ent": "Impulsora Géminis, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "winner.mx",
+      "ent": "Impulsora Géminis, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "winpot",
+   "name": "Winpot",
+   "domain": "winpot.mx",
+   "info": {
+    "ent": "Pur Umazal Tov, S.A. de C.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "MX",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Autorización DGJS",
+      "src": "https://juegosysorteos.segob.gob.mx/work/Sala-Soteos/PDF/VF_PAGS_WEB_AUTORIZADAS_2026_AGO.pdf",
+      "dom": "winpot.mx",
+      "ent": "Pur Umazal Tov, S.A. de C.V.",
+      "pop": 5000,
+      "curs": [
+       "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "wplay",
+   "name": "Wplay",
+   "domain": "wplay.co",
+   "info": {
+    "ent": "Aquila Global Group S.A.S.",
+    "year": null,
+    "stream": true,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2182",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "wplay.co",
+      "ent": "Aquila Global Group S.A.S.",
+      "pop": 1000,
+      "curs": [
+       "COP"
+      ],
+      "pays": [
+       "visa",
+       "pse",
+       "nequi",
+       "efecty",
+       "astropay",
+       "bancolombia"
+      ],
+      "paysrc": "https://www.wplay.co/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yajuego",
+   "name": "YaJuego",
+   "domain": "yajuego.co",
+   "info": {
+    "ent": "Games and Betting S.A.S.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 2240",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "yajuego.co",
+      "ent": "Games and Betting S.A.S.",
+      "pop": 5000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "yesorno",
+   "name": "YesOrNo",
+   "domain": "yesorno-jeu.fr",
+   "info": {
+    "ent": "La Différenciation Evidente",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports"
+      ],
+      "dom": "yesorno-jeu.fr",
+      "ent": "La Différenciation Evidente",
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "zamba",
+   "name": "Zamba",
+   "domain": "zamba.co",
+   "info": {
+    "ent": "E Total Gaming S.A.S.",
+    "year": null,
+    "app": true,
+    "chat": true
+   },
+   "listings": [
+    {
+     "code": "CO",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Contrato 1894",
+      "src": "https://www.coljuegos.gov.co/publicaciones/301841/juegos-operados-por-internet/",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "zamba.co",
+      "ent": "E Total Gaming S.A.S.",
+      "pop": 5000,
+      "curs": [
+       "COP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "zeturf",
+   "name": "ZEturf",
+   "domain": "zeturf.fr",
+   "info": {
+    "ent": "FDJ Online Betting and Gaming France",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "FR",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "Agrément ANJ",
+      "src": "https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees",
+      "prod": [
+       "sports",
+       "racing",
+       "poker"
+      ],
+      "dom": "zeturf.fr",
+      "ent": "FDJ Online Betting and Gaming France",
+      "pop": 1000,
+      "curs": [
+       "EUR"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
