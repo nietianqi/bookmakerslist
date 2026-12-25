@@ -13,7 +13,7 @@
 | 每个品牌一页评测 | `/en/gb/reviews/bet365` |
 | 投诉和论坛带来长尾内容 | `/en/gb/complaints`、`/en/gb/forum` |
 | 当地是否合法的说明 | `/en/gb/betting-laws` |
-| 新手指南和计算工具 | `/en/intl/guides`、赔率计算器 |
+| 新手指南和计算工具 | `/en/intl/guides`、`/en/intl/betting-calculators`（串关、系统投注、each way、dutching、赔率换算） |
 | 页面固定有更新日期、排名表、评分方法、常见问题、商业披露、18+ | 排行页和专题页都有 |
 
 本站的差别：每条牌照资料都附官方名册链接和核对日期；付费位置不占名次；没有核实的写「未确认」。
@@ -28,7 +28,9 @@
 | 支付 | PayPal / Apple Pay betting sites | casas de apuestas con … | sites de paris avec … | 支付专题页 |
 | 产品和功能 | casino, horse racing, live streaming, betting apps | apuestas deportivas, casino | paris hippiques, poker, application | 产品专题页 |
 | 新站 | new betting sites | casas de apuestas nuevas | nouveaux sites de paris | 新站专题页 |
-| 出问题 | withdrawal problem, complaint | reclamación, retiro | réclamation, retrait | 投诉、指南 |
+| 出问题 | withdrawal pending, account closed, complaint | reclamación, retiro, cuenta bloqueada | réclamation, retrait, compte bloqué | 投诉页、提款和封号指南 |
+| 投注知识 | asian handicap, over/under, cash out | hándicap asiático, ambos marcan | handicap asiatique, over 2,5 | 指南 |
+| 工具 | odds / accumulator / lucky 15 calculator | calculadora de cuotas, parlay | calculateur de cotes, combiné | 计算器 |
 
 标题写「Top」「licensed」而不写「best」，因为排名依据是热度，不是我们判断谁最好。中文版不显示平台评测论坛板块。
 
@@ -40,9 +42,13 @@
 
 - 服务端输出完整 HTML；正确的 200、301、403、404。
 - 每页独立的标题、摘要、规范网址；各语言和国家版本用 hreflang 互指。
-- 结构化数据：Organization、WebSite、BreadcrumbList、ItemList、FAQPage、Article、DiscussionForumPosting。平台有 10 份以上真实用户评分时才输出评分。
+- 结构化数据：Organization、WebSite、BreadcrumbList、ItemList、FAQPage、Article、WebApplication（计算器）、DiscussionForumPosting。平台有 10 份以上真实用户评分时才输出评分。
 - 按语言和国家拆分的站点地图，只列爬虫能打开的页面。
 - 内容太少的专题页（少于 3 家平台，或与总排行相同）、个人页面、搜索和筛选结果不收录。
+- 各国法规问答和官方投诉步骤，每条附官方来源和核对日期（`static/content.js`，日期是 `RULES_AT`）。改内容前先重新核对来源。
+- 投诉页：写有官方投诉步骤的国家（英国、法国、墨西哥、哥伦比亚）可以收录；爱尔兰的官方投诉渠道还没有核实，有公开案例之前不收录。
+- 指南网址跟语言走，例如 `/fr/intl/guides/compte-bloque`；旧网址 301 到新网址。
+- 没有核实到平台的专题页只显示「还没有核实到」，不写问答，也不收录。
 - 压缩、长期缓存的静态文件、一分钟页面缓存。
 
 ## 上线步骤

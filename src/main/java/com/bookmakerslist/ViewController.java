@@ -42,7 +42,7 @@ public class ViewController {
     var countries = new LinkedHashMap<String, Object>();
     for (var c : db.all("SELECT code, lv, info FROM countries ORDER BY pos")) { var i = db.read(c.get("info")); i.put("lv", c.get("lv")); if (x.lv() >= 1) i.put("count", size.getOrDefault(c.get("code"), 0L)); countries.put((String) c.get("code"), i); }
     var guides = new ArrayList<Map<String, Object>>();
-    if (x.lv() >= 1) for (var g : db.all("SELECT id, info FROM guides ORDER BY pos")) { var i = db.read(g.get("info")); i.put("id", g.get("id")); guides.add(i); }
+    if (x.lv() >= 1) for (var g : db.all("SELECT id, info FROM guides ORDER BY pos")) { var i = db.read(g.get("info")); i.replaceAll((k, v) -> v instanceof Map<?, ?> m ? Map.of(x.lang(), m.get(x.lang())) : v); i.put("id", g.get("id")); guides.add(i); }
     var corrections = new ArrayList<Map<String, Object>>();
     for (var c : db.all("SELECT at, info FROM corrections WHERE code IS NULL OR (code=? AND ?>=2) ORDER BY at DESC LIMIT 50", x.page(), x.lv())) corrections.add(Map.of("at", c.get("at"), "t", db.read(c.get("info"))));
 

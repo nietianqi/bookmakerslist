@@ -32,9 +32,10 @@ const n4 = o => { const x = o[S.lang]; return Array.isArray(x) ? x.map(fr) : fr(
 const cn = (c = D.page) => n4(D.countries[c].n);
 const C = () => D.countries[D.page];
 const inC = (c = D.page) => (IN[c] || [cn(c), cn(c), cn(c), cn(c)])[li()];
+const regName = () => { const r = C().reg, s = REG_SHORT[D.page]; return r ? (REG_ART[D.page]?.[li()] || '') + esc(r) + (s ? ` (${s})` : '') : ''; };
 const tidy = x => x.replace(/ {2,}/g, ' ').replace(/ ([?:,.]|$)/g, (m, e) => S.lang === 'fr' && /[?:]/.test(e) ? m : e).trim();
 // 带国家的文案：{in} 是「在某国」，{s} 是标题里的国家名
-const tc = (k, v = {}, c = D.page) => tidy(t(k, { in: inC(c), s: S.lang === 'zh' ? inC(c) : cn(c), y: new Date().getFullYear(), reg: esc(C().reg), ...v }));
+const tc = (k, v = {}, c = D.page) => tidy(t(k, { in: inC(c), s: S.lang === 'zh' ? inC(c) : cn(c), y: new Date().getFullYear(), reg: regName(), rs: REG_SHORT[D.page] || esc(C().reg), ...v }));
 const url = (r, lang = S.lang, c = S.c) => pathOf(r, lang, c, r.startsWith('t-') ? D?.threads.find(x => x.id === r.slice(2))?.t : '');
 const linked = h => h.replace(/href="#([\w-]+)"/g, (_, r) => `href="${url(r)}"`);       // 模板里写 #路由，输出时换成真实网址
 const lv = () => D.lv;
@@ -156,17 +157,27 @@ const openC = () => Object.keys(D.countries).filter(c => D.countries[c].lv >= 2 
 const lands = () => linksTo(t('byCountry'), openC().filter(c => c !== D.page).map(c => [url('operators', S.lang, c), tc('sitesIn', {}, c), t('nLic', { n: num(D.countries[c].count) })]));
 const explore = skip => { const a = topics(skip) + lands(); return a && `<div class="sec"><div class="wrap half">${a}</div></div>`; };
 const lawful = () => lv() >= 2 && D.ops.length > 0 && !!C().reg;
+// 四语问答取当前语言，并填入 {in}、{reg} 等
+const said = (a, x = {}) => tidy(fr(a[li()]).replace(/\{(\w+)\}/g, (_, k) => ({ in: inC(), reg: regName(), ...x })[k] ?? ''));
+const srcLink = u => `<a class="small" href="${esc(u)}" target="_blank" rel="nofollow noopener">${t('srcAt', { d: date(RULES_AT) })}</a>`;
+const asked = (list, x) => list.map(([q, a]) => [said(q, x), said(a, x)]), ruled = list => list.map(r => [said(r.q), `${said(r.a)} ${srcLink(r.src)}`]);
 function faq() {
-  const [v, a] = route(), q = (k, x) => [tc(k + 'Q', x), tc(k + 'A', x)], reg = esc(C().reg), r = ranked();
+  const [v, a] = route(), q = (k, x) => [tc(k + 'Q', x), tc(k + 'A', x)], r = ranked(), rules = RULES[D.page];
+  if (v === 'g') return (D.guides.find(g => g.id === a)?.q?.[S.lang] || []).map(p => p.map(x => fr(esc(x))));
+  if (v === 'odds') return asked(ODDS_Q);
+  if (v === 'calc') return Object.hasOwn(CALC, a) && lv() >= NEED[v] ? c4(CALC[a].q).map(p => p.map(fr)) : [];
   if (lv() < NEED[v] || !C().reg) return [];
   const check = q('fCheck'), age = q('fAge', { a: C().age }), legal = lawful() ? [q('fLegal', { n: num(D.ops.length), d: lastCheck(), names: names(r) })] : [];
-  if (v === 'operators' && lawful()) return [...legal, q('fBest'), check, age];
-  if (v === 'country') return [...legal, age, check];
+  if (v === 'operators' && lawful()) return [...legal.map(([x, y]) => [LICENSED_Q[D.page] ? said(LICENSED_Q[D.page]) : x, y]), q('fBest'), ...asked(LIST_Q), check, age];
+  if (v === 'country') return [...ruled(rules?.law || []), ...legal, age, check];
+  if (v === 'complaints') return rules?.pay ? [...(rules.wait ? ruled([rules.wait]) : []), ...asked(CASE_Q)] : [];
+  if (v === 'best') { const ops = landKeys().includes(a) ? landOps(a) : []; return ops.length ? asked(LAND_Q[landKind(a)] || [], { p: payName(a), names: names(ops, 5) }) : []; }
   const o = v === 'op' && byId(a); if (!o) return [];
   const m = mk(o), x = { o: o.name, e: m.ent || o.ent, lic: m.lic, dom: m.dom || o.domain, d: date(m.chk), p: (m.pays || []).map(payName).join(t('andMore')) };
   return [q('oLegal', x), ...(m.prod?.length ? [[tc('oProdQ', x), prods(m.prod)]] : []), [tc('oPayQ', x), t(m.pays?.length ? 'oPayA' : 'oPayN', x)], check];
 }
-const faqBox = (soft = 'soft') => { const f = faq(); return f.length ? `<div class="sec ${soft}"><div class="wrap stackv"><h2>${t('faq')}</h2><div class="faq">${f.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('')}</div></div></div>` : ''; };
+const faqList = () => { const f = faq(); return f.length ? `<h2>${t('faq')}</h2><div class="faq">${f.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('')}</div>` : ''; };
+const faqBox = (soft = 'soft') => { const f = faqList(); return f && `<div class="sec ${soft}"><div class="wrap stackv">${f}</div></div>`; };
 
 // 赔率换算，纯函数。支持小数、分数、美式写法
 function readOdds(x) {
@@ -179,6 +190,33 @@ function fraction(d) { let best = [1, 1, 9]; for (let b = 1; b <= 100; b++) { co
 const n2 = n => fmt('NumberFormat', { maximumFractionDigits: 2 }).format(n), calc = { v: '2.50', s: '10', m: ['2.10', '3.40', '3.60'] };
 const oddsOut = () => { const d = readOdds(calc.v), k = Math.max(0, +String(calc.s).replace(',', '.') || 0); return d && d > 1 ? facts([[t('oDec'), n2(d)], [t('oFrac'), fraction(d)], [t('oUs'), d >= 2 ? '+' + Math.round((d - 1) * 100) : '−' + Math.round(100 / (d - 1))], [t('oProb'), n2(100 / d) + ' %'], [t('oRet'), n2(d * k)], [t('oWin'), n2((d - 1) * k)]]) : `<p class="note">${t('badOdds')}</p>`; };
 const marginOut = () => { const a = calc.m.filter(x => String(x).trim()).map(readOdds); return a.length > 1 && a.every(Boolean) ? facts([[t('margin'), n2((a.reduce((p, d) => p + 1 / d, 0) - 1) * 100) + ' %']]) : `<p class="note">${t('badOdds')}</p>`; };
+
+// 投注计算器。算法和文案在 calc.js
+const c4 = a => { const x = a[li()]; return typeof x === 'string' ? fr(x) : x; }, CALC_KEYS = Object.keys(CALC), calcName = r => r === 'odds' ? t('odds') : c4(CALC[r.slice(5)].h);
+const readStake = x => { const s = String(x).trim().replace(',', '.'); return /^\d{1,9}(\.\d{1,4})?$/.test(s) && +s > 0 ? +s : null; };
+const sysLegs = () => tool.lucky15.legs.slice(0, SYSTEMS[tool.lucky15.y][1]);
+function calcForm(k) {
+  const s = tool[k], pick = (id, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-tool="${id.slice(3)}">${opts}</select></div>`;
+  const field = (id, label, v) => inp(id, label, v, 'text', `data-tool="${id.slice(3)}" autocomplete="off"`), legs = k === 'lucky15' ? sysLegs() : s.legs;
+  const stake = field('tl-s', t({ acca: 'oddsS', lucky15: 'perBet', eachway: 'ewS', dutch: 'totS' }[k]), s.s);
+  if (k === 'eachway') return field('tl-o', t('oddsV'), s.o) + `<div class="half tight">${stake}${pick('tl-f', t('ewF'), Object.keys(FRACTIONS).map(f => opt(f, f, s.f)).join(''))}</div>`;
+  const sys = k === 'lucky15' ? pick('tl-y', t('sysT'), Object.entries(SYSTEMS).map(([y, [n, l, a, b]]) => opt(y, t('sysN', { n, l, b: systemBet(Array(l).fill([1, 'w']), a, b).lines }), s.y)).join('')) : '';
+  const rows = legs.map(([o, r], i) => k === 'dutch' ? field('tl-o' + i, t('outO', { n: i + 1 }), o) : `<div class="half tight">${field('tl-o' + i, t('legO', { n: i + 1 }), o)}${pick('tl-r' + i, t('legR', { n: i + 1 }), ['w', 'v', 'l'].map(x => opt(x, t('r' + x.toUpperCase()), r)).join(''))}</div>`).join('');
+  const more = MAX_LEGS[k] ? `<p><button class="btn sm" id="tl-add" data-a="leg" data-v="1" ${legs.length >= MAX_LEGS[k] ? 'disabled' : ''}>${t(k === 'dutch' ? 'addOut' : 'addLeg')}</button> <button class="btn sm" id="tl-cut" data-a="leg" data-v="-1" ${legs.length <= 2 ? 'disabled' : ''}>${t(k === 'dutch' ? 'cutOut' : 'cutLeg')}</button></p>` : '';
+  return sys + stake + rows + more;
+}
+function calcOut(k) {
+  const s = tool[k], stake = readStake(s.s), bad = m => `<p class="note">${t(m)}</p>`; if (!stake) return bad('badStake');
+  if (k === 'eachway') {
+    const d = readOdds(s.o); if (!d) return bad('badOdds'); const e = eachWay(d, stake, FRACTIONS[s.f]), line = r => t('ewR', { r: n2(r), w: n2(r - e.stake) });
+    return facts([[t('totS'), n2(e.stake)], [t('ewO'), n2(e.place)], [t('ewW'), line(e.won)], [t('ewP'), line(e.placed)], [t('ewL'), line(0)]]);
+  }
+  const legs = (k === 'lucky15' ? sysLegs() : s.legs).map(([o, r]) => [readOdds(o), r]); if (!legs.every(x => x[0])) return bad('badOdds');
+  if (k === 'acca') { const d = comboOdds(legs), all = comboOdds(legs.map(x => [x[0], x[1] === 'v' ? 'v' : 'w'])); return facts([[t('comboO'), n2(all)], [t('allWin'), n2(100 / all) + ' %'], [t('oRet'), n2(d * stake)], [t('oWin'), n2((d - 1) * stake)]]); }
+  if (k === 'lucky15') { const [, , a, b] = SYSTEMS[s.y], x = systemBet(legs, a, b), cost = x.lines * stake; return facts([[t('lines'), num(x.lines)], [t('totS'), n2(cost)], [t('oRet'), n2(x.ret * stake)], [t('oWin'), n2(x.ret * stake - cost)]]); }
+  const x = dutching(legs.map(l => l[0]), stake);
+  return facts([...x.stakes.map((v, i) => [t('outS', { n: i + 1 }), n2(v)]), [t('book'), n2(x.book * 100) + ' %'], [t('anyR'), n2(x.ret)], [t('oWin'), n2(x.ret - stake)]]) + (x.book > 1 ? `<p class="note">${t('bookBad')}</p>` : '');
+}
 
 // ---------- 页面 ----------
 const V = {
@@ -210,12 +248,21 @@ const V = {
   best(k) {
     if (!landKeys().includes(k)) return blocked(t('notFound'), '');
     const ops = landOps(k);
-    return head(landName(k), `${t(ops.length ? 'landP' : 'landNone', { n: num(ops.length), m: num(D.ops.length) })} ${ops.length ? t('updated', { d: lastCheck(ops) }) : ''}`) + `<div class="sec"><div class="wrap stackv"><p class="note">${fr(LAND_TIP[landKind(k)][li()])}</p>${ops.length ? `${board(ops, 'list')}<p class="small dim">${rankNote()} <a href="#method">${t('method')}</a></p>` : ''}<p><a class="btn" href="#operators">${t('allOps')}</a></p></div></div>${explore(k)}`;
+    return head(landName(k), `${t(ops.length ? 'landP' : 'landNone', { n: num(ops.length), m: num(D.ops.length) })} ${ops.length ? t('updated', { d: lastCheck(ops) }) : ''}`) + `<div class="sec"><div class="wrap stackv"><p class="note">${fr(LAND_TIP[landKind(k)][li()])}</p>${ops.length ? `${board(ops, 'list')}<p class="small dim">${rankNote()} <a href="#method">${t('method')}</a></p>` : ''}<p><a class="btn" href="#operators">${t('allOps')}</a></p></div></div>${faqBox()}${explore(k)}`;
   },
   odds() {
     return head(t('odds'), t('oddsP')) + `<div class="sec"><div class="wrap two"><section class="stackv"><div class="half tight">${inp('od-v', t('oddsV'), calc.v, 'text', 'data-calc="v" autocomplete="off"')}${inp('od-s', t('oddsS'), calc.s, 'text', 'data-calc="s" inputmode="decimal" autocomplete="off"')}</div><div id="odds-out" aria-live="polite">${oddsOut()}</div></section>
       <section class="stackv"><h2>${t('marginT')}</h2><p>${t('marginP')}</p>${[0, 1, 2].map(i => inp('mg-' + i, t('outcome1', { n: i + 1 }), calc.m[i], 'text', `data-calc="${i}" autocomplete="off"`)).join('')}<div id="mg-out" aria-live="polite">${marginOut()}</div></section></div></div>
-    <div class="sec soft"><div class="wrap stackv"><h2>${t('guides')}</h2>${guideList()}</div></div>`;
+    <div class="sec soft"><div class="wrap half">${linksTo(t('calcMore'), CALC_KEYS.map(k => ['#calc-' + k, calcName('calc-' + k)]))}<section class="stackv"><h2>${t('guides')}</h2>${guideList()}</section></div></div>${faqBox('')}`;
+  },
+  calcs() {
+    return head(t('calcs'), t('calcsP')) + `<div class="sec"><div class="wrap stackv"><ul class="list">${['odds', ...CALC_KEYS.map(k => 'calc-' + k)].map(r => `<li><a href="#${r}">${calcName(r)}</a><p class="small dim">${r === 'odds' ? t('oddsP') : c4(CALC[r.slice(5)].p)}</p></li>`).join('')}</ul><p class="note">${t('calcNote')}</p></div></div>`;
+  },
+  calc(k) {
+    if (!Object.hasOwn(CALC, k)) return blocked(t('notFound'), '');
+    const c = CALC[k];
+    return head(c4(c.h), c4(c.p)) + `<div class="sec"><div class="wrap two"><section class="stackv">${calcForm(k)}</section><section class="stackv"><div id="tl-out" class="stackv" aria-live="polite">${calcOut(k)}</div><p class="note">${t('calcNote')}</p></section></div></div>
+    <div class="sec soft"><div class="wrap two"><section class="stackv"><h2>${t('calcHow')}</h2>${c4(c.how).map(x => `<p>${fr(x)}</p>`).join('')}</section>${linksTo(t('calcMore'), ['odds', ...CALC_KEYS.map(x => 'calc-' + x)].filter(r => r !== 'calc-' + k).map(r => ['#' + r, calcName(r)]))}</div></div>${faqBox('')}`;
   },
   op(id) {
     const o = byId(id); if (!o) return blocked(tc('notListedT', { c: cn() }), t('notListedP'));
@@ -253,7 +300,8 @@ const V = {
   },
   complaints() {
     const cs = cases(), done = cs.filter(c => c.st >= 3), clear = done.filter(c => c.st < 5), ok = clear.filter(c => c.st === 3);
-    return head(t('complaints'), t('caseLead'), `<p style="margin-top:18px"><a class="btn main" href="#file">${t('fileCase')}</a></p>`) + `<div class="sec"><div class="wrap stackv"><h2>${t('cmpl')}</h2>${done.length ? `<p>${t('outcome', { n: done.length, k: clear.length, r: ok.length })}</p>` : ''}${cs.length ? `<ul class="list">${cs.map(caseRow).join('')}</ul>` : `<p class="dim">${t('noneYet')}</p>`}</div></div>`;
+    const how = RULES[D.page]?.pay, tips = ['before', 'withdrawals', 'account'].map(i => D.guides.find(g => g.id === i)).filter(Boolean);
+    return head(tc('hCases'), t('caseLead'), `<p style="margin-top:18px"><a class="btn main" href="#file">${t('fileCase')}</a></p>`) + (how ? `<div class="sec soft"><div class="wrap two"><section class="stackv"><h2>${tc('howCase')}</h2><ol class="how">${how.s[li()].map(x => `<li>${fr(x)}</li>`).join('')}</ol><p>${srcLink(how.src)}</p></section>${linksTo(t('guides'), tips.map(g => ['#g-' + g.id, n4(g.t)]))}</div></div>` : '') + `<div class="sec"><div class="wrap stackv"><h2>${t('cmpl')}</h2>${done.length ? `<p>${t('outcome', { n: done.length, k: clear.length, r: ok.length })}</p>` : ''}${cs.length ? `<ul class="list">${cs.map(caseRow).join('')}</ul>` : `<p class="dim">${t('noneYet')}</p>`}</div></div>${faqBox()}`;
   },
   case(id) {
     const c = cases().find(x => x.id.toLowerCase() === id); if (!c) return blocked(t('notFound'), '');
@@ -289,7 +337,7 @@ const V = {
       <div class="field"><label for="p-title">${t('title')}</label><input id="p-title" data-p="title" maxlength="120" value="${esc(d.title || '')}"></div><div class="field"><label for="p-body">${t('body')}</label><textarea id="p-body" data-p="body">${esc(d.body || '')}</textarea><span class="small dim">${t('tryRules')}</span></div>${postErr ? `<p class="err" role="alert">${postErr}</p>` : ''}<p class="small dim">${t(S.lang === 'zh' ? 'pendingZh' : 'pendingNote')}</p><div><button class="btn main" id="ps">${t('post')}</button></div></form></div></div>`;
   },
   guides() { return head(t('guides')) + `<div class="sec"><div class="wrap">${guideList()}</div></div>`; },
-  g(id) { const g = D.guides.find(x => x.id === id); return g ? head(n4(g.t)) + `<div class="sec"><div class="wrap two"><ol class="how">${n4(g.s).map(s => `<li>${s}</li>`).join('')}</ol><section class="stackv"><h2>${t('guides')}</h2>${guideList(id)}</section></div></div>` : blocked(t('notFound'), ''); },
+  g(id) { const g = D.guides.find(x => x.id === id); return g ? head(n4(g.t), g.p ? n4(g.p) : '') + `<div class="sec"><div class="wrap two"><section class="stackv"><ol class="how">${n4(g.s).map(s => `<li>${s}</li>`).join('')}</ol>${faqList()}</section><section class="stackv"><h2>${t('guides')}</h2>${guideList(id)}</section></div></div><div class="sec soft"><div class="wrap">${linksTo(t('calcs'), ['odds', ...CALC_KEYS.map(k => 'calc-' + k)].map(r => ['#' + r, calcName(r)]))}</div></div>` : blocked(t('notFound'), ''); },
   country() { return head(C().reg ? tc('tLaw') : tc('yourCountry', { c: cn() }), C().reg ? tc('dLaw') : '') + `<div class="sec"><div class="wrap two"><section class="stackv">${countryBox(1)}</section><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}</section></div></div>${faqBox()}${explore()}`; },
   protect() {
     return head(t('protLead'), t('protP')) + `<div class="sec"><div class="wrap two"><section class="stackv"><h2>${t('p1')}</h2><ol class="how"><li>${t('p1a')}</li><li>${t('p1b')}</li><li>${t('p1c')}</li></ol></section><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}</section></div></div>`;
@@ -390,12 +438,12 @@ const helpList = () => C().help.length ? `<ul class="list">${C().help.map(([n, u
 const blocked = (h, p, status = 404) => (code = status, 1) && head(h, p) + `<div class="sec"><div class="wrap two"><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}<p><a class="btn" href="#protect">${t('protect')}</a></p></section>${lv() ? `<section class="stackv"><h2>${t('guides')}</h2>${guideList()}</section>` : ''}</div></div>`;
 
 // ---------- 路由与国家权限 ----------
-const NEED = { home: 1, best: 2, odds: 1, country: 1, forum: 1, board: 1, t: 1, new: 1, guides: 1, g: 1, search: 1, mine: 1, signin: 0, signup: 1, operators: 2, op: 2, compare: 2, complaints: 2, case: 2, file: 2, protect: 0, method: 0, admin: 0, biz: 0, edit: 0, sim: 0 };
+const NEED = { home: 1, best: 2, odds: 1, calcs: 1, calc: 1, country: 1, forum: 1, board: 1, t: 1, new: 1, guides: 1, g: 1, search: 1, mine: 1, signin: 0, signup: 1, operators: 2, op: 2, compare: 2, complaints: 2, case: 2, file: 2, protect: 0, method: 0, admin: 0, biz: 0, edit: 0, sim: 0 };
 function route() {
   const i = R.indexOf('-'), full = NEED[R] !== undefined, v = full ? R : R.slice(0, i), arg = full ? undefined : R.slice(i + 1);
   return Object.hasOwn(NEED, v) ? [v, arg] : ['none'];
 }
-const STAFF = ['admin', 'biz', 'edit', 'sim'], PARENT = { op: 'operators', best: 'operators', case: 'complaints', file: 'complaints', t: 'forum', board: 'forum', new: 'forum', g: 'guides' };
+const STAFF = ['admin', 'biz', 'edit', 'sim'], PARENT = { op: 'operators', best: 'operators', case: 'complaints', file: 'complaints', t: 'forum', board: 'forum', new: 'forum', g: 'guides', odds: 'calcs', calc: 'calcs' };
 // 生成整页内容。code 是给搜索引擎的状态码：404 不存在，403 本国未开放
 function page() {
   const [v, arg] = route(); code = 200;
@@ -410,7 +458,7 @@ function page() {
     demo: D.demo || staffOnly() ? `<div class="wrap"><span>${D.demo ? `${t('sample')} ${t('simNote')}` : ''}</span>${staffOnly() ? `<a class="push" href="#admin">${t('console')}</a>` : ''}</div>` : '',
     top: `<div class="wrap"><a class="logo" href="#home" aria-label="BookmakersList"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffd23f"/><path d="M8 17l5.5 6L24 9" fill="none" stroke="#0b4a34" stroke-width="4.5"/></svg><span>BookmakersList</span></a><nav aria-label="Main">${['operators', 'compare', 'complaints', 'forum', 'guides', 'protect', 'mine'].filter(can).map(link).join('')}</nav><div class="pick">${lv() ? `<a href="#search" aria-label="${t('search')}" title="${t('search')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12.8 12.8 18 18" stroke="#fff" stroke-width="2"/></svg></a>` : ''}<label class="vh" for="s-c">${t('visitingFrom')}</label><select id="s-c" title="${t('visitingFrom')}">${Object.keys(D.countries).map(c => opt(c, cn(c), D.page)).join('')}</select><label class="vh" for="s-l">${t('language')}</label><select id="s-l" title="${t('language')}">${LANGS.map(l => opt(l[0], l[1], S.lang)).join('')}</select></div></div>`,
     tabs: (lv() >= 2 ? ['home', 'operators', 'complaints', 'forum', 'mine'] : lv() ? ['home', 'guides', 'forum', 'protect', 'mine'] : ['protect', 'method']).map(link).join(''),
-    foot: `<div class="wrap"><span>${t('foot', { n: C().age })}</span>${['operators', 'country', 'guides', 'odds', 'protect', 'method'].filter(can).map(k => `<a href="#${k}">${k === 'country' ? tc('yourCountry', { c: cn() }) : t(k)}</a>`).join('')}<span class="langs">${LANGS.map(l => `<a href="${pathOf(v === 'none' || v === 't' ? 'home' : R, l[0], S.c)}" hreflang="${l[2]}" lang="${l[2]}">${l[1]}</a>`).join('')}</span></div>`
+    foot: `<div class="wrap"><span>${t('foot', { n: C().age })}</span>${['operators', 'country', 'guides', 'calcs', 'protect', 'method'].filter(can).map(k => `<a href="#${k}">${k === 'country' ? tc('yourCountry', { c: cn() }) : t(k)}</a>`).join('')}<span class="langs">${LANGS.map(l => `<a href="${pathOf(v === 'none' || v === 't' ? 'home' : R, l[0], S.c)}" hreflang="${l[2]}" lang="${l[2]}">${l[1]}</a>`).join('')}</span></div>`
   };
   for (const k in out) out[k] = linked(out[k]);
   return { ...out, h1: h1.replace(/<[^>]*>/g, ''), trail };
@@ -418,7 +466,7 @@ function page() {
 
 // ---------- 搜索引擎信息 ----------
 let BASE = '', OPEN = false;       // 正式网址；未配置或演示环境时整站不收录
-const NEUTRAL = ['guides', 'g', 'method', 'odds', 'forum'];       // 内容与国家无关的页面，只收录国际版，避免各国重复
+const NEUTRAL = ['guides', 'g', 'method', 'odds', 'calcs', 'calc', 'forum'];       // 内容与国家无关的页面，只收录国际版，避免各国重复
 function canonC(r) {
   const i = r.indexOf('-'), v = NEED[r] === undefined ? r.slice(0, i) : r, a = r.slice(i + 1);
   if (NEUTRAL.includes(v) || (v === 'board' && a !== 'bRate') || (v === 'protect' && !C().help.length)) return 'XX';
@@ -429,18 +477,18 @@ function worth(r) {       // 内容够不够让搜索引擎收录
   switch (v) {
     case 'home': return D.page === 'XX' || lawful();
     case 'operators': return lawful(); case 'country': return !!C().reg; case 'best': return landKeys().includes(a) && landGood(a); case 'op': return !!byId(a);
-    case 'complaints': return cases().length > 0; case 'case': return cases().some(c => c.id.toLowerCase() === a && !c.mine);
+    case 'complaints': return cases().length > 0 || !!RULES[D.page]?.pay; case 'case': return cases().some(c => c.id.toLowerCase() === a && !c.mine);
     case 'forum': return threads().length > 0; case 'board': return threads().some(x => x.b === a); case 't': return threads().some(x => x.id === a && x.p[0].st === 'ok');
-    case 'g': return D.guides.some(g => g.id === a); case 'guides': case 'method': case 'odds': case 'protect': return true;
+    case 'g': return D.guides.some(g => g.id === a); case 'guides': case 'method': case 'odds': case 'calcs': case 'protect': return true; case 'calc': return Object.hasOwn(CALC, a);
     default: return false;
   }
 }
 function meta(h1) {
   const [v, a] = route(), n = num(D.ops.length), ok = D.ops.length, o = v === 'op' && byId(a), m = o && mk(o), g = v === 'g' && D.guides.find(x => x.id === a), th = v === 't' && threads().find(x => x.id === a);
-  const x = { n, d: ok ? lastCheck() : '', ...(v === 'board' ? { b: t(a) } : {}), ...(o ? { o: o.name, e: m.ent || o.ent, lic: m.lic, dom: m.dom || o.domain } : {}) }, k = code !== 200 ? '' : v === 'home' ? D.page === 'XX' ? 'tIntl' : 'tHome' : v === 'operators' && ok ? 'tOps' : o ? 'tOp' : v === 'country' && C().reg ? 'tLaw' : { protect: 'tProt', guides: 'tGuides', complaints: 'tCases', board: 'tBoard' }[v] || '';
-  const dk = { home: 'dHome', operators: ok && 'dOps', op: 'dOp', country: 'dLaw', complaints: 'dCases', forum: 'dForum', board: 'dForum', guides: 'dGuides', odds: 'oddsP', protect: 'protP', method: 'methP' }[v];
-  const title = (k ? tc(k, x, v === 'protect' && canonC(R) === 'XX' ? 'XX' : D.page) : h1) || 'BookmakersList', best = v === 'best' && landOps(a), clip = s => s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, '') + '…' : s;
-  const desc = code !== 200 ? '' : g ? clip(n4(g.s).join(' ')) : th ? esc(clip(th.p[0].txt.replace(/\s+/g, ' '))) : best ? tc('dLand', { h: h1, n: num(best.length), d: best.length ? lastCheck(best) : '' }) : dk ? clip(tc(dk, x)) : v === 'case' ? clip(`${h1}. ${tc('dCases', x)}`) : '';
+  const x = { n, d: ok ? lastCheck() : '', ...(v === 'board' ? { b: t(a) } : {}), ...(o ? { o: o.name, e: m.ent || o.ent, lic: m.lic, dom: m.dom || o.domain } : {}) }, k = code !== 200 ? '' : v === 'home' ? D.page === 'XX' ? 'tIntl' : 'tHome' : v === 'operators' && ok ? 'tOps' : o ? 'tOp' : v === 'country' && C().reg ? 'tLaw' : { protect: 'tProt', guides: 'tGuides', calcs: 'tCalcs', odds: 'tOdds', forum: 'tForum', complaints: 'tCases', board: 'tBoard' }[v] || '';
+  const dk = { home: 'dHome', operators: ok && 'dOps', op: 'dOp', country: 'dLaw', complaints: 'dCases', forum: 'dForum', board: 'dForum', guides: 'dGuides', odds: 'oddsP', calcs: 'calcsP', protect: 'protP', method: 'methP' }[v], cal = v === 'calc' && code === 200 && CALC[a];
+  const title = (cal ? c4(cal.t) : g ? n4(g.m || g.t) : v === 'best' && landKeys().includes(a) ? `${h1} ${new Date().getFullYear()}` : k ? tc(k, x, v === 'protect' && canonC(R) === 'XX' ? 'XX' : D.page) : h1) || 'BookmakersList', best = v === 'best' && landOps(a), clip = s => s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, '') + '…' : s;
+  const desc = code !== 200 ? '' : cal ? clip(c4(cal.p)) : g ? clip(g.p ? n4(g.p) : n4(g.s).join(' ')) : th ? esc(clip(th.p[0].txt.replace(/\s+/g, ' '))) : best ? tc('dLand', { h: h1, n: num(best.length), d: best.length ? lastCheck(best) : '' }) : dk ? clip(tc(dk, x)) : v === 'case' ? clip(`${h1}. ${tc('dCases', x)}`) : '';
   return { title: title.length <= 52 ? `${title} | BookmakersList` : title, desc, index: OPEN && code === 200 && worth(R), canon: BASE + url(R, S.lang, code === 200 ? canonC(R) : S.c) };
 }
 const plain = s => String(s).replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[e]));
@@ -455,10 +503,11 @@ function headTags(p) {
   const abs = r => BASE + url(r, S.lang, c), day = ms => new Date(ms).toISOString(), items = v === 'operators' ? ranked() : v === 'best' && code === 200 ? landOps(a) : [], qs = code === 200 ? faq() : [];
   if (p.trail.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: p.trail.map(([l, r], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(l), item: abs(r) })) });
   if (items.length) graph.push({ '@type': 'ItemList', name: plain(p.h1), numberOfItems: items.length, itemListElement: items.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: plain(o.name), url: abs('op-' + o.id) })) });
-  if (qs.length) graph.push({ '@type': 'FAQPage', mainEntity: qs.map(([q, x]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(x) } })) });
+  if (qs.length) graph.push({ '@type': 'FAQPage', mainEntity: qs.map(([q, x]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(x.replace(/ <a [^>]*>.*?<\/a>/g, '')) } })) });
   const o = v === 'op' && byId(a), th = v === 't' && threads().find(x => x.id === a);
   // 只有真实用户评分满 10 份才标注评分
   if (o) graph.push({ '@type': 'Organization', name: plain(o.name), legalName: plain(mk(o).ent || o.ent), url: `https://${mk(o).dom || o.domain}`, ...(o.year ? { foundingDate: String(o.year) } : {}), ...(rated(o) ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(o.r.avg * 10) / 10, ratingCount: o.r.n, bestRating: 5, worstRating: 1 } } : {}) });
+  if ((v === 'odds' || v === 'calc') && code === 200) graph.push({ '@type': 'WebApplication', name: plain(p.h1), url: m.canon, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: tag(), offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, publisher: { '@id': org['@id'] } });
   if (v === 'g' && code === 200) graph.push({ '@type': 'Article', headline: plain(p.h1), inLanguage: tag(), mainEntityOfPage: m.canon, author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } });
   if (th) graph.push({ '@type': 'DiscussionForumPosting', headline: th.t, text: th.p[0].txt, datePublished: day(th.p[0].at), author: { '@type': 'Person', name: th.p[0].by }, url: m.canon, inLanguage: tag(), comment: th.p.slice(1).filter(x => x.st === 'ok').map(x => ({ '@type': 'Comment', text: x.txt, datePublished: day(x.at), author: { '@type': 'Person', name: x.by } })) });
   return `<title>${m.title}</title>
@@ -478,8 +527,8 @@ globalThis.ssrPage = json => {
 };
 // 站点地图：只列出允许收录、且规范网址就是自己的页面
 globalThis.ssrMap = json => {
-  const q = JSON.parse(json); reset(q); const last = r => { const v = r.split('-')[0], id = r.slice(v.length + 1), ops = v === 'op' ? [byId(id)] : v === 'best' ? landOps(id) : v === 'operators' ? D.ops : []; return ops.length ? Math.max(...ops.map(o => mk(o).chk)) : v === 't' ? threads().find(x => x.id === id).p.at(-1).at : v === 'case' ? cases().find(c => c.id.toLowerCase() === id).ev.at(-1)[1] : 0; };
-  return JSON.stringify(['home', 'operators', ...landKeys().map(k => 'best-' + k), ...ranked().map(o => 'op-' + o.id), 'country', 'protect', 'method', 'odds', 'guides', ...D.guides.map(g => 'g-' + g.id), 'complaints', ...cases().map(c => 'case-' + c.id.toLowerCase()), 'forum', ...D.boards.map(b => 'board-' + b), ...threads().map(x => 't-' + x.id)]
+  const q = JSON.parse(json); reset(q); const last = r => { const v = r.split('-')[0], id = r.slice(v.length + 1), ops = v === 'op' ? [byId(id)] : v === 'best' ? landOps(id) : v === 'operators' ? D.ops : []; return ops.length ? Math.max(...ops.map(o => mk(o).chk)) : v === 't' ? threads().find(x => x.id === id).p.at(-1).at : v === 'case' ? cases().find(c => c.id.toLowerCase() === id).ev.at(-1)[1] : (v === 'country' || v === 'complaints') && RULES[D.page] ? RULES_AT : 0; };
+  return JSON.stringify(['home', 'operators', ...landKeys().map(k => 'best-' + k), ...ranked().map(o => 'op-' + o.id), 'country', 'protect', 'method', 'calcs', 'odds', ...CALC_KEYS.map(k => 'calc-' + k), 'guides', ...D.guides.map(g => 'g-' + g.id), 'complaints', ...cases().map(c => 'case-' + c.id.toLowerCase()), 'forum', ...D.boards.map(b => 'board-' + b), ...threads().map(x => 't-' + x.id)]
     .filter(r => OPEN && worth(r) && canonC(r) === D.page).map(r => [BASE + url(r), last(r)]));
 };
 
@@ -551,6 +600,7 @@ const act = {
   cmp(v) { const i = S.cmp.indexOf(v); if (i >= 0) S.cmp.splice(i, 1); else { if (S.cmp.filter(x => byId(x)).length >= 4) return toast(t('cmpFull')); S.cmp.push(v); } save(); render(true); },
   fol(v) { if (!D.me) return void (go('signin')); return put('follow', { op: v }); },
   clear() { Object.assign(F, F0); render(true); },
+  leg(v) { const k = route()[1], a = tool[k].legs; if (v === '1') { if (a.length < MAX_LEGS[k]) a.push(['2.00', 'w']); } else if (a.length > 2) a.pop(); render(true); },
   cat(v) { F.prod = v; render(true); },
   rateok(id) { return put('admin/rate', { id: +id, ok: true }, '已通过'); },
   rateno(id) { return put('admin/rate', { id: +id, ok: false }, '已拒绝'); },
@@ -589,6 +639,7 @@ document.addEventListener('change', async e => {
   if (x.id === 'bm') { if (v) bizMonth = v; await more(); return render(true); }
   if (x.id === 'dl-op') { dealOp = v; return render(true); }
   if (x.dataset.d) { draft[x.dataset.d] = v; return; }
+  if (x.dataset.tool === 'y') { tool.lucky15.y = v; return render(true); }
   if (x.dataset.f) F[x.dataset.f] = v;
   else if (x.dataset.p) { postDraft[x.dataset.p] = v; if (x.id !== 'p-b') return; }
   else if ('add' in x.dataset) { if (v) S.cmp.push(v); save(); }
@@ -598,6 +649,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('input', e => {
   const x = e.target;
   if (x.dataset.calc) { const k = x.dataset.calc; if (k === 'v' || k === 's') { calc[k] = x.value; $('odds-out').innerHTML = oddsOut(); } else { calc.m[k] = x.value; $('mg-out').innerHTML = marginOut(); } }
+  else if (x.dataset.tool && x.dataset.tool !== 'y') { const k = route()[1], [, f, i] = /^([a-z])(\d*)$/.exec(x.dataset.tool); if (i) tool[k].legs[i][f === 'o' ? 0 : 1] = x.value; else tool[k][f] = x.value; $('tl-out').innerHTML = calcOut(k); }
   else if (x.id === 'dep') { dep.v = +x.value; const c = offerCalc(mk(byId(route()[1]))); $('olead').textContent = c.lead; $('ocalc').textContent = c.calc; }
   else if (x.type !== 'checkbox' && x.dataset.d) draft[x.dataset.d] = x.value; else if (x.dataset.r === 'body') rateDraft.body = x.value; else if (x.dataset.p) postDraft[x.dataset.p] = x.value; else if (x.dataset.u) auth[x.dataset.u] = x.value;
 });

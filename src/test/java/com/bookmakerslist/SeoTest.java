@@ -73,6 +73,26 @@ class SeoTest {
     assertTrue(get("GB", "/robots.txt").body().contains("Sitemap: " + SITE + "/sitemap.xml"));
   }
 
+  @Test void 投注计算器页面在服务端就有结果() throws Exception {
+    for (var p : Map.of("/en/intl/betting-calculators/accumulator", "54", "/en/intl/betting-calculators/lucky-15", "69", "/en/intl/betting-calculators/each-way", "Returns 58, profit 48", "/en/intl/betting-calculators/dutching", "138.46",
+        "/es/intl/calculadoras-de-apuestas/combinada", "54", "/fr/intl/calculateurs-de-paris/systeme", "69", "/zh/intl/betting-calculators/each-way", "拿回 58，净赢 48").entrySet()) {
+      var r = get("ZZ", p.getKey()); assertEquals(200, r.statusCode(), p.getKey()); assertTrue(r.body().contains("<dd>" + p.getValue() + "</dd>"), p.getKey()); assertTrue(r.body().contains("FAQPage"), p.getKey());
+    }
+    assertTrue(get("GB", "/en/gb/betting-calculators/lucky-15").body().contains("rel=\"canonical\" href=\"" + SITE + "/en/intl/betting-calculators/lucky-15\""), "计算器只收录国际版");
+    for (var p : List.of("/en/intl/betting-calculators/nope", "/en/intl/betting-calculators/constructor")) assertEquals(404, get("ZZ", p).statusCode(), p);
+    var moved = get("ZZ", "/es/intl/betting-calculators/accumulator"); assertEquals(301, moved.statusCode()); assertTrue(moved.headers().firstValue("Location").orElse("").endsWith("/es/intl/calculadoras-de-apuestas/combinada"));
+    assertTrue(get("ZZ", "/sitemap-en-intl.xml").body().contains("/betting-calculators/lucky-15"));
+  }
+
+  @Test void 指南和法规投诉页有完整内容() throws Exception {
+    for (var p : List.of("/en/intl/guides/account-closed", "/zh/intl/guides/asian-handicap", "/es/intl/guias/ambos-marcan", "/fr/intl/guides/compte-bloque", "/en/intl/guides/licence", "/en/gb/betting-laws", "/es/mx/reclamaciones", "/fr/fr/reclamations", "/en/intl/odds-calculator")) {
+      var r = get("ZZ", p); assertEquals(200, r.statusCode(), p); assertTrue(r.headers().firstValue("X-Robots-Tag").isEmpty(), p); assertTrue(r.body().contains("FAQPage"), p);
+    }
+    assertTrue(get("GB", "/en/gb/complaints").body().contains("gamblingcommission.gov.uk/public-and-players/guide/complain-about-a-gambling-business"), "投诉步骤要附官方来源");
+    for (var p : Map.of("/es/intl/guias/withdrawals", "/es/intl/guias/retiros", "/en/intl/guides/kyc", "/en/intl/guides/identity-checks").entrySet()) { var r = get("ZZ", p.getKey()); assertEquals(301, r.statusCode(), p.getKey()); assertTrue(r.headers().firstValue("Location").orElse("").endsWith(p.getValue()), p.getKey()); }
+    assertEquals(404, get("ZZ", "/en/intl/guides/constructor").statusCode());
+  }
+
   @Test void 网页和接口遵守同样的国家级别() throws Exception {
     var names = db.all("SELECT name FROM operators").stream().map(o -> (String) o.get("name")).toList();
     for (var lang : LANGS) for (var c : List.of("br", "gb", "fr")) for (var geo : List.of("BR", "JP", "CN")) {                   // BR 只看资讯，JP、CN 关闭

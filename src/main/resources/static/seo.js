@@ -14,6 +14,7 @@ const SLUG = {
   protect: ['responsible-gambling', 'responsible-gambling', 'juego-responsable', 'jeu-responsable'],
   method: ['how-we-rate', 'how-we-rate', 'metodologia', 'methodologie'],
   odds: ['odds-calculator', 'odds-calculator', 'calculadora-de-cuotas', 'calculateur-de-cotes'],
+  calcs: ['betting-calculators', 'betting-calculators', 'calculadoras-de-apuestas', 'calculateurs-de-paris'],
   search: ['search', 'search', 'buscar', 'recherche'],
   mine: ['account', 'account', 'cuenta', 'compte'],
   signin: ['sign-in', 'sign-in', 'entrar', 'connexion'],
@@ -23,7 +24,7 @@ const SLUG = {
 };
 // 带编号的页面，网址是「前缀/编号」
 const PREFIX = {
-  op: ['reviews', 'reviews', 'opiniones', 'avis'], best: SLUG.operators, case: SLUG.complaints, board: SLUG.forum, t: SLUG.forum, g: SLUG.guides,
+  op: ['reviews', 'reviews', 'opiniones', 'avis'], best: SLUG.operators, case: SLUG.complaints, board: SLUG.forum, t: SLUG.forum, g: SLUG.guides, calc: SLUG.calcs,
   edit: ['admin/edit', 'admin/edit', 'admin/edit', 'admin/edit'], sim: ['demo-signup', 'demo-signup', 'demo-signup', 'demo-signup']
 };
 const BOARD_SLUG = { bRate: ['reviews', 'reviews', 'opiniones', 'avis'], bHelp: ['help', 'help', 'ayuda', 'aide'], bPolicy: ['laws', 'laws', 'leyes', 'lois'], bSafe: ['safer-gambling', 'safer-gambling', 'juego-seguro', 'jeu-sur'], bSite: ['site', 'site', 'sitio', 'site'] };
@@ -41,7 +42,7 @@ function pathOf(route, lang, c, extra = '') {
   if (route === 'none') return root;
   if (SLUG[route]) return SLUG[route][l] ? `${root}/${SLUG[route][l]}` : root;
   const v = route.slice(0, i), a = route.slice(i + 1);
-  const tail = v === 'best' ? LAND_SLUG[a]?.[l] || a : v === 'board' ? BOARD_SLUG[a]?.[l] || a : v === 't' && ascii(extra) ? `${a}-${ascii(extra)}` : a;
+  const tail = v === 'best' ? LAND_SLUG[a]?.[l] || a : v === 'calc' ? CALC_SLUG[a]?.[l] || a : v === 'g' ? GUIDE_SLUG[a]?.[l] || a : v === 'board' ? BOARD_SLUG[a]?.[l] || a : v === 't' && ascii(extra) ? `${a}-${ascii(extra)}` : a;
   return `${root}/${PREFIX[v][l]}/${tail}`;
 }
 // 返回 { lang, c, route }；认得出其他语言的网址片段，由服务端转到正确地址。不认识的页面 route 为 none
@@ -53,6 +54,8 @@ function parsePath(path) {
   const named = (map, k) => Object.keys(map).find(x => map[x][k] === tail) || Object.keys(map).find(x => map[x].includes(tail));
   for (const k of order) for (const v in PREFIX) if (PREFIX[v][k] === pre) {
     if (v === 'best') return out('best-' + (named(LAND_SLUG, k) || tail));
+    if (v === 'calc') return out('calc-' + (named(CALC_SLUG, k) || tail));
+    if (v === 'g') return out('g-' + (named(GUIDE_SLUG, k) || tail));
     if (pre === SLUG.forum[k]) { const n = /^\d+/.exec(tail), b = named(BOARD_SLUG, k); return out(n ? 't-' + n[0] : b ? 'board-' + b : 'none'); }
     return out(`${v}-${tail}`);
   }
@@ -69,10 +72,10 @@ const LAND = {
   casino: ['{in}持牌线上赌场', 'Licensed online casinos {in}', 'Casinos online con licencia {in}', 'Casinos en ligne agréés {in}'],
   racing: ['{in}赛马投注网站', 'Horse racing betting sites {in}', 'Casas de apuestas hípicas {in}', 'Sites de paris hippiques {in}'],
   poker: ['{in}线上扑克网站', 'Online poker sites {in}', 'Salas de póker online {in}', 'Sites de poker en ligne {in}'],
-  new: ['{in}新博彩网站', 'New betting sites {in}', 'Nuevas casas de apuestas {in}', 'Nouveaux sites de paris {in}'],
-  apps: ['{in}博彩应用', 'Betting apps {in}', 'Apps de apuestas {in}', 'Applications de paris {in}'],
+  new: ['{in}新博彩网站', 'New betting sites {in}', 'Nuevas casas de apuestas {in}', 'Nouveaux sites de paris sportifs {in}'],
+  apps: ['{in}博彩应用', 'Betting apps {in}', 'Apps de apuestas deportivas {in}', 'Applications de paris sportifs {in}'],
   live: ['{in}可看赛事直播的博彩网站', 'Betting sites with live streaming {in}', 'Casas de apuestas con transmisión en vivo {in}', 'Sites de paris avec streaming en direct {in}'],
-  fast: ['{in}出款快的博彩网站', 'Fast withdrawal betting sites {in}', 'Casas de apuestas con retiro rápido {in}', 'Sites de paris à retrait rapide {in}'],
+  fast: ['{in}出款快的博彩网站', 'Fast withdrawal betting sites {in}', 'Casas de apuestas con retiro rápido {in}', 'Sites de paris sportifs à retrait rapide {in}'],
   pay: ['{in}支持 {p} 的博彩网站', '{p} betting sites {in}', 'Casas de apuestas con {p} {in}', 'Sites de paris acceptant {p} {in}']
 };
 const LAND_TIP = {
@@ -107,7 +110,7 @@ Object.assign(STR, {
   fBestQ: ['{in}最好的博彩网站是哪家？', 'What is the best betting site {in}?', '¿Cuál es la mejor casa de apuestas {in}?', 'Quel est le meilleur site de paris {in} ?'],
   fBestA: ['没有一家适合所有人。先确认有本国牌照，再比较支付方式、提现限额和保护工具。', 'No single site suits everyone. Start with a valid local licence, then compare payment methods, withdrawal limits and protection tools.', 'Ninguna es la mejor para todos. Empieza por una licencia local vigente y compara métodos de pago, límites de retiro y herramientas de protección.', 'Aucun ne convient à tous. Partez d’un agrément local valide, puis comparez moyens de paiement, limites de retrait et outils de protection.'],
   fCheckQ: ['怎么自己核对牌照？', 'How do I check a licence myself?', '¿Cómo compruebo una licencia?', 'Comment vérifier un agrément ?'],
-  fCheckA: ['在网站页脚找到公司全称和牌照编号，再自己打开 {reg} 的官网查询。不要点页脚的徽章链接，它可能是假的。', 'Find the company name and licence number in the site footer, then look them up on the {reg} website. Do not trust the badge link in the footer, as it can be faked.', 'Busca la razón social y el número de licencia al pie de la web y consúltalos en el sitio de {reg}. No te fíes del enlace del sello: puede ser falso.', 'Relevez la raison sociale et le numéro en bas du site, puis cherchez-les sur le site de {reg}. Ne vous fiez pas au lien du badge : il peut être faux.'],
+  fCheckA: ['在网站页脚找到公司全称和牌照编号，再自己打开 {reg} 的官网查询。不要点页脚的徽章链接，它可能是假的。', 'Find the company name and licence number in the site footer, then look them up on the website of {reg}. Do not trust the badge link in the footer, as it can be faked.', 'Busca la razón social y el número de licencia al pie de la web y consúltalos en el sitio de {reg}. No te fíes del enlace del sello: puede ser falso.', 'Relevez la raison sociale et le numéro en bas du site, puis cherchez-les sur le site de {reg}. Ne vous fiez pas au lien du badge : il peut être faux.'],
   fAgeQ: ['在{in}多大年龄可以投注？', 'How old do you have to be to bet {in}?', '¿Qué edad hay que tener para apostar {in}?', 'Quel âge faut-il avoir pour parier {in} ?'],
   fAgeA: ['至少 {a} 岁。开户时要做好提交身份证明的准备。', 'At least {a}. Expect an identity check when you open an account.', 'Al menos {a} años. Te pedirán verificar tu identidad al abrir la cuenta.', 'Au moins {a} ans. Attendez-vous à une vérification d’identité à l’ouverture du compte.'],
   oLegalQ: ['{o} 在{in}合法吗？', 'Is {o} legal {in}?', '¿Es legal {o} {in}?', '{o} est-il légal {in} ?'],
@@ -140,18 +143,18 @@ Object.assign(STR, {
   dHome: ['查{s}博彩网站的牌照、主体、支付方式和用户评价，提交投诉，和其他玩家交流。每条资料都有来源。', 'Check licences, owners, payment methods and user reviews for betting sites {in}. File a complaint or ask other players. Every fact has a source.', 'Consulta licencias, titulares, métodos de pago y opiniones de las casas de apuestas {in}. Presenta una reclamación o pregunta en el foro. Cada dato tiene fuente.', 'Consultez licences, titulaires, moyens de paiement et avis sur les sites de paris {in}. Déposez une réclamation ou posez vos questions. Chaque donnée a sa source.'],
   tIntl: ['各国持牌博彩网站导航、评测与论坛', 'Licensed Betting Sites by Country: Reviews and Forum', 'Casas de apuestas con licencia por país: opiniones y foro', 'Sites de paris agréés par pays : avis et forum'],
   tOps: ['{s}博彩网站排行 {y}：{n} 家持牌平台', 'Top Betting Sites {in} {y}: {n} Licensed Bookmakers', 'Casas de apuestas {in} {y}: {n} con licencia', 'Sites de paris sportifs {in} {y} : {n} agréés'],
-  dOps: ['比较{s} {n} 家持牌博彩网站的牌照、热度、支付方式和用户评价。{d} 与 {reg} 名册核对。', 'Compare {n} licensed betting sites {in} by popularity, payment methods and user reviews. Checked against the {reg} register on {d}.', 'Compara {n} casas de apuestas con licencia {in}: popularidad, métodos de pago y opiniones. Cotejadas con el registro de {reg} el {d}.', 'Comparez {n} sites de paris agréés {in} : popularité, moyens de paiement et avis. Vérifiés dans le registre de {reg} le {d}.'],
+  dOps: ['比较{s} {n} 家持牌博彩网站的牌照、热度、支付方式和用户评价。{d} 与 {rs} 名册核对。', 'Compare {n} licensed betting sites {in} by popularity, payment methods and user reviews. Checked against the {rs} register on {d}.', 'Compara {n} casas de apuestas con licencia {in}: popularidad, métodos de pago y opiniones. Cotejadas con el registro de {rs} el {d}.', 'Comparez {n} sites de paris agréés {in} : popularité, moyens de paiement et avis. Vérifiés dans le registre de {rs} le {d}.'],
   dLand: ['{h}：{n} 家持牌平台，附牌照、热度和用户评价。{d} 核对。', '{h}: {n} licensed operators with licence details, popularity and user reviews. Checked {d}.', '{h}: {n} operadores con licencia, popularidad y opiniones. Revisado el {d}.', '{h} : {n} opérateurs agréés, avec licence, popularité et avis. Vérifié le {d}.'],
   tOp: ['{o} 评测（{s}）：牌照、支付与投诉', '{o} Review {in}: Licence, Payments, Complaints', '{o} {in}: opiniones, licencia y pagos', 'Avis {o} {in} : agrément, paiements, réclamations'],
   dOp: ['{o} 在{s}是否合法？持牌主体 {e}，许可 {lic}，登记网址 {dom}。查看支付方式、用户评价和投诉。', 'Is {o} legal {in}? Licensed entity {e}, licence {lic}, registered address {dom}. See payment methods, user reviews and complaints.', '¿Es legal {o} {in}? Titular {e}, licencia {lic}, dirección registrada {dom}. Métodos de pago, opiniones y reclamaciones.', '{o} est-il légal {in} ? Titulaire {e}, licence {lic}, adresse enregistrée {dom}. Moyens de paiement, avis et réclamations.'],
   hOp: ['{o} 评测', '{o} review', '{o}: opiniones', 'Avis {o}'],
-  tCases: ['{s}博彩网站投诉与处理结果', 'Betting Site Complaints {in}', 'Reclamaciones a casas de apuestas {in}', 'Réclamations sur les sites de paris {in}'],
+  tCases: ['{s}博彩网站投诉：不给提款怎么办', 'Betting Site Complaints {in}: What to Do', 'Quejas y reclamaciones a casas de apuestas {in}', 'Réclamation contre un site de paris {in}'],
   tBoard: ['{b} - {s}博彩论坛', '{b}: Betting Forum {in}', '{b}: foro de apuestas {in}', '{b} : forum de paris {in}'],
   tProt: ['{s}戒赌求助与负责任博彩', 'Responsible Gambling: Free Help {in}', 'Juego responsable: ayuda gratuita {in}', 'Jeu responsable : aide gratuite {in}'],
   tGuides: ['博彩入门指南', 'Betting Guides for Beginners', 'Guías de apuestas para principiantes', 'Guides de paris pour débutants'],
   tLaw: ['{s}博彩合法吗？监管机构、年龄与持牌品类', 'Is Online Betting Legal {in}? Rules and Regulator', '¿Es legal apostar en línea {in}? Reglas y regulador', 'Les paris en ligne sont-ils légaux {in} ? Règles et régulateur'],
   dLaw: ['{s}的博彩监管机构、最低年龄、持牌线上品类，以及怎么核对牌照。', 'Who regulates betting {in}, the minimum age, which online products are licensed and how to check a licence.', 'Quién regula las apuestas {in}, la edad mínima, qué juegos en línea tienen licencia y cómo comprobarla.', 'Qui régule les paris {in}, l’âge minimum, les jeux en ligne autorisés et comment vérifier un agrément.'],
-  dCases: ['{s}玩家对博彩网站的投诉和处理结果。提现延误、身份验证、条款争议都可以提交。', 'Player complaints about betting sites {in} and how they ended: delayed withdrawals, identity checks and terms disputes.', 'Reclamaciones de jugadores sobre casas de apuestas {in} y su resultado: retiros, verificación y condiciones.', 'Réclamations de joueurs sur les sites de paris {in} et leur issue : retraits, vérification, conditions.'],
+  dCases: ['{s}的博彩网站不给提款或封号怎么办：官方投诉步骤、时限，以及玩家公开的投诉和处理结果。', 'A betting site {in} won’t pay out or closed your account? See the official complaint steps, time limits and public cases.', '¿Una casa de apuestas {in} no paga o cerró tu cuenta? Pasos oficiales para reclamar, plazos y casos públicos.', 'Un site de paris {in} refuse de payer ou bloque votre compte ? Démarches officielles, délais et cas publics.'],
   dForum: ['博彩玩家论坛：求助、各国政策、玩家保护和平台经验。内容经审核，不含推广码。', 'A moderated betting forum: help, national rules, safer gambling and operator experiences. No promo codes.', 'Foro de apuestas moderado: ayuda, normas por país, juego seguro y experiencias. Sin códigos promocionales.', 'Forum de paris modéré : aide, règles par pays, jeu responsable et expériences. Sans codes promo.'],
   dGuides: ['博彩入门指南：核对牌照、读懂奖金条款、提现、身份验证和识别骗局。', 'Plain betting guides: check a licence, read bonus terms, withdraw money, pass identity checks and spot scams.', 'Guías claras de apuestas: comprobar licencias, leer bonos, retirar dinero, verificar identidad y detectar estafas.', 'Guides de paris clairs : vérifier un agrément, lire un bonus, retirer son argent, vérifier son identité, repérer les arnaques.']
 });

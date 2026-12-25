@@ -29,9 +29,9 @@ public class Ssr implements DisposableBean {
   private volatile long edition = 0;
 
   Ssr() throws IOException {
-    shell = text("page.html"); String i18n = text("static/i18n.js"), seo = text("static/seo.js"), app = text("static/app.js");
-    scripts = new Source[] {Source.create("js", i18n), Source.create("js", seo), Source.create("js", app)};
-    version = Rules.sha(i18n + seo + app + text("static/style.css")).substring(0, 10);
+    shell = text("page.html"); String i18n = text("static/i18n.js"), seo = text("static/seo.js"), calc = text("static/calc.js"), content = text("static/content.js"), app = text("static/app.js");
+    scripts = new Source[] {Source.create("js", i18n), Source.create("js", seo), Source.create("js", calc), Source.create("js", content), Source.create("js", app)};
+    version = Rules.sha(i18n + seo + calc + content + app + text("static/style.css")).substring(0, 10);
     int n = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)); pool = new ArrayBlockingQueue<>(n); for (int i = 0; i < n; i++) pool.add(new Context[1]);
   }
   private static String text(String path) throws IOException { try (var in = new ClassPathResource(path).getInputStream()) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); } }
