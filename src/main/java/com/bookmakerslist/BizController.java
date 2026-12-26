@@ -130,6 +130,7 @@ public class BizController {
   public Map<String, Object> biz(Ctx x, @RequestParam(defaultValue = "") String month) {
     x.admin(); var r = month(month); String c = x.page();
     return Map.of(
+        "leads", db.all("SELECT * FROM leads ORDER BY done IS NOT NULL, id DESC LIMIT 100"),
         "ops", db.all("SELECT o.id, o.name, l.valid FROM listings l JOIN operators o ON o.id=l.op WHERE l.code=? ORDER BY o.name", c),
         "ads", db.all("SELECT a.*, o.name FROM ads a JOIN operators o ON o.id=a.op WHERE a.code=? AND a.ends>? ORDER BY a.starts DESC, a.id DESC LIMIT 200", c, r[0]),
         "deals", db.all("SELECT d.*, o.name FROM deals d JOIN operators o ON o.id=d.op WHERE d.code=? ORDER BY o.name", c),

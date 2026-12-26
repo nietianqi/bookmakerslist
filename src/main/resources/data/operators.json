@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "crux": "2026-11",
  "operators": [
   {
@@ -26,6 +26,14 @@
       "ent": "Blue Star Planet Limited",
       "pop": 10000,
       "since": "2015-12-17",
+      "ios": [
+       819159283,
+       "10bet: Sports Betting & Casino",
+       3.6,
+       214,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -45,6 +53,13 @@
       "ent": "Blue Star Planet Limited",
       "pop": 50000,
       "since": "2026-07-06",
+      "ios": [
+       819159283,
+       "10bet: Sports Betting & Casino",
+       null,
+       5,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -59,8 +74,52 @@
       "dom": "10bet.mx",
       "ent": "Operadora de Coincidencias Numéricas, S.A. de C.V.",
       "pop": 50000,
+      "ios": [
+       6633437732,
+       "10bet",
+       2.9,
+       19,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "1xbet",
+   "name": "1xBet",
+   "domain": "1xbet.pe",
+   "info": {
+    "ent": "TERMINUS PLATFORM PERU SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4249-2024, Registro 21002610010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "1xbet.pe",
+      "ent": "TERMINUS PLATFORM PERU SOCIEDAD ANONIMA CERRADA",
+      "pop": 5000,
+      "since": "2024-07-24",
+      "ios": [
+       6741896573,
+       "1xBet ― Apuestas Deportivas PE",
+       2.1,
+       27,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -93,6 +152,42 @@
       "ent": "888 UK Limited",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       1222483597,
+       "888 Sport: Live Sports Betting",
+       4.5,
+       19165,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "299",
+        "d": "2025-11-18",
+        "a": 86843,
+        "w": [
+         "excl"
+        ],
+        "k": "fine"
+       },
+       {
+        "id": "272",
+        "d": "2025-08-07",
+        "a": 33075,
+        "w": [
+         "id"
+        ],
+        "k": "fine"
+       },
+       {
+        "id": "229",
+        "d": "2024-08-19",
+        "a": 23000,
+        "w": [
+         "card"
+        ],
+        "k": "fine"
+       }
+      ],
       "curs": [
        "GBP"
       ],
@@ -123,8 +218,74 @@
       "ent": "888 EIRE LTD",
       "pop": 50000,
       "since": "2026-07-31",
+      "ios": [
+       530469592,
+       "888sport: Live Sports Betting.",
+       4.4,
+       921,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "9r",
+   "name": "9R",
+   "domain": "9r.com",
+   "info": {
+    "ent": "SOLUTIONS COMPANY VICORPCAV S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3390-2024, Registro 21002590010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "9r.com",
+      "ent": "SOLUTIONS COMPANY VICORPCAV S.A.C.",
+      "pop": 5000,
+      "since": "2024-06-24",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "aciertala",
+   "name": "Aciértala",
+   "domain": "pe.aciertala.com",
+   "info": {
+    "ent": "PERUMATIC ENTERTAINMENT S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4702-2024, Registro 21002619010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports"
+      ],
+      "dom": "pe.aciertala.com",
+      "ent": "PERUMATIC ENTERTAINMENT S.A.C.",
+      "pop": 10000,
+      "since": "2024-08-13",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -154,8 +315,91 @@
       "ent": "Akbo Limited",
       "pop": 50000,
       "since": "2025-03-27",
+      "ios": [
+       6445910854,
+       "AK BETS",
+       3,
+       19,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "apuesta-total",
+   "name": "Apuesta Total",
+   "domain": "apuestatotal.com",
+   "info": {
+    "ent": "FREE GAMES S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2656-2024, Registro 21002576010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "apuestatotal.com",
+      "ent": "FREE GAMES S.A.C.",
+      "pop": 1000,
+      "since": "2024-05-24",
+      "ios": [
+       6741536936,
+       "Apuesta Total",
+       2.9,
+       193,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "yape",
+       "plin",
+       "pagoefectivo"
+      ],
+      "paysrc": "https://www.apuestatotal.com/recargas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apuesto",
+   "name": "Apuesto",
+   "domain": "apuesto.com",
+   "info": {
+    "ent": "51 GAMING S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4636-2024, Registro 21002616010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "apuesto.com",
+      "ent": "51 GAMING S.A.C.",
+      "pop": 10000,
+      "since": "2024-08-09",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -215,6 +459,33 @@
    ]
   },
   {
+   "id": "bestamerica",
+   "name": "Bestamerica",
+   "domain": "bestamerica.pe",
+   "info": {
+    "ent": "MULTISERVIS MCC S.A.C",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "lic": "R.D. 2496-2025, Registro 21002634010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports"
+      ],
+      "dom": "bestamerica.pe",
+      "ent": "MULTISERVIS MCC S.A.C",
+      "since": "2025-04-07",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "bet-uk",
    "name": "Bet UK",
    "domain": "betuk.com",
@@ -238,8 +509,43 @@
       "ent": "LeoVegas Gaming PLC",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       1441415694,
+       "BetUK Sports Betting & Casino",
+       4.6,
+       3858,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bet12",
+   "name": "Bet12",
+   "domain": "bet12.pe",
+   "info": {
+    "ent": "MSA INVERSIONES S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "lic": "R.D. 5125-2026, Registro 21002659010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports"
+      ],
+      "dom": "bet12.pe",
+      "ent": "MSA INVERSIONES S.A.C.",
+      "since": "2026-07-17",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -269,9 +575,46 @@
       "ent": "Hillside (UK Sports) ENC",
       "pop": 1000,
       "since": "2019-10-17",
+      "ios": [
+       519684662,
+       "bet365 - Sports Betting",
+       4.7,
+       464891,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "225",
+        "d": "2024-04-04",
+        "a": 239085,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "set"
+       },
+       {
+        "id": "224",
+        "d": "2024-04-04",
+        "a": 343035,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "set"
+       }
+      ],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay"
+      ],
+      "min": 5,
+      "paysrc": "https://help.bet365.com/s/en/payments/deposit-methods"
      }
     },
     {
@@ -288,6 +631,13 @@
       "ent": "Hillside (Europe) ENC",
       "pop": 1000,
       "since": "2026-07-01",
+      "ios": [
+       519684662,
+       "bet365 - Sports Betting",
+       4.7,
+       16312,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -307,8 +657,78 @@
       "dom": "bet365.fr",
       "ent": "HILLSIDE (New Media Malta) PLC",
       "pop": 5000,
+      "ios": [
+       519684662,
+       "bet365 Paris sportifs",
+       4.6,
+       4220,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2790-2024, Registro 21002578010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "bet365.pe",
+      "ent": "Hillside (Gibraltar Sports) LP",
+      "pop": 1000,
+      "since": "2024-05-29",
+      "ios": [
+       1600278975,
+       "bet365 - Apuestas Deportivas",
+       4.8,
+       3663,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bet4",
+   "name": "Bet4",
+   "domain": "bet4.pe",
+   "info": {
+    "ent": "HTECH PERU SOCIEDAD ANONIMA CERRADA-HTECH PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3574-2024, Registro 21002597010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "bet4.pe",
+      "ent": "HTECH PERU SOCIEDAD ANONIMA CERRADA-HTECH PERU S.A.C.",
+      "pop": 1000,
+      "since": "2024-07-03",
+      "ios": [
+       6743187040,
+       "bet4",
+       4.5,
+       61,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -338,6 +758,14 @@
       "ent": "BV Gaming Limited",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       6496247175,
+       "Betano Sports Bets & Casino",
+       4.8,
+       4605,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -356,8 +784,77 @@
       "dom": "betano.co",
       "ent": "Kaizen Gaming Colombia S.A.S.",
       "pop": 1000,
+      "ios": [
+       1105421899,
+       "Betano - Apuestas en Línea",
+       4.8,
+       22771,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 1541-2024, Registro 21002562010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betano.pe",
+      "ent": "KAIZEN GAMING PERU S.A.C.",
+      "pop": 1000,
+      "since": "2024-03-27",
+      "ios": [
+       1105421899,
+       "Betano - Apuestas en Línea",
+       4.8,
+       26892,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ],
+      "pays": [
+       "yape",
+       "plin",
+       "pagoefectivo"
+      ],
+      "paysrc": "https://support.betano.pe/hc/en-us/articles/7410733070493-What-payment-methods-are-available"
+     }
+    }
+   ]
+  },
+  {
+   "id": "betara",
+   "name": "Betara",
+   "domain": "betara.com",
+   "info": {
+    "ent": "INVESTMENT GESTION PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 1560-2024, Registro 21002563010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betara.com",
+      "ent": "INVESTMENT GESTION PERU S.A.C.",
+      "pop": 5000,
+      "since": "2024-04-02",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -386,6 +883,13 @@
       "dom": "betclic.fr",
       "ent": "Betclic Enterprises Limited",
       "pop": 5000,
+      "ios": [
+       441081528,
+       "Betclic Paris Sportifs & Poker",
+       4.7,
+       338406,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -396,12 +900,38 @@
   {
    "id": "betcris",
    "name": "Betcris",
-   "domain": "betcris.mx",
+   "domain": "betcris.pe",
    "info": {
-    "ent": "Producciones Móviles, S.A. de C.V.",
+    "ent": "TV GLOBAL ENTERPRISE LTD S.A.C.",
     "year": null
    },
    "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3839-2024, Registro 21002602010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betcris.pe",
+      "ent": "TV GLOBAL ENTERPRISE LTD S.A.C.",
+      "pop": 5000,
+      "since": "2024-07-10",
+      "ios": [
+       1398218112,
+       "Betcris - apuestas y casino",
+       4.5,
+       363,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    },
     {
      "code": "MX",
      "info": {
@@ -411,6 +941,13 @@
       "dom": "betcris.mx",
       "ent": "Producciones Móviles, S.A. de C.V.",
       "pop": 10000,
+      "ios": [
+       1398218112,
+       "Betcris - apuestas y casino",
+       4.4,
+       1297,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -472,9 +1009,34 @@
       "ent": "PPB Counterparty Services Limited",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       552024276,
+       "Betfair Sports Betting",
+       4.7,
+       112491,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "307",
+        "d": "2025-12-17",
+        "a": 2000000,
+        "w": [
+         "sr"
+        ],
+        "k": "set",
+        "j": 1
+       }
+      ],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "paypal",
+       "applepay",
+       "bank"
+      ],
+      "paysrc": "https://support.betfair.com/app/answers/detail/54-how-do-i-deposit-funds-into-my-account/"
      }
     },
     {
@@ -491,6 +1053,13 @@
       "ent": "PPB Counterparty Services Limited",
       "pop": 1000,
       "since": "2026-08-11",
+      "ios": [
+       552024276,
+       "Betfair Sports Betting",
+       4.6,
+       5248,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -522,8 +1091,80 @@
       "ent": "Petfre (Gibraltar) Limited",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       632113432,
+       "Betfred Sports, Casino & Lotto",
+       4.6,
+       71451,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "330",
+        "d": "2026-06-30",
+        "a": 900000,
+        "w": [
+         "sr"
+        ],
+        "k": "set"
+       },
+       {
+        "id": "286",
+        "d": "2025-05-20",
+        "a": 240000,
+        "w": [
+         "tech"
+        ],
+        "k": "fine"
+       }
+      ],
       "curs": [
        "GBP"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "applepay",
+       "bank"
+      ],
+      "min": 5,
+      "paysrc": "https://insights.betfred.com/education/betfred-deposits-methods/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "betgol",
+   "name": "Betgol",
+   "domain": "betgol.pe",
+   "info": {
+    "ent": "TINCO PERU SAC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3911-2024, Registro 21002605010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betgol.pe",
+      "ent": "TINCO PERU SAC",
+      "pop": 10000,
+      "since": "2024-07-12",
+      "ios": [
+       6741921737,
+       "Betgol",
+       null,
+       6,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -553,6 +1194,14 @@
       "ent": "Goodwin Racing Limited",
       "pop": 10000,
       "since": "2018-02-16",
+      "ios": [
+       1605207962,
+       "BetGoodwin | Sports & Casino",
+       3.0,
+       32,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -572,8 +1221,43 @@
       "ent": "Goodwin Racing Limited",
       "pop": 50000,
       "since": "2026-07-01",
+      "ios": [
+       1605207962,
+       "BetGoodwin | Sports & Casino",
+       null,
+       0,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betkeko",
+   "name": "Betkeko",
+   "domain": "betkeko.pe",
+   "info": {
+    "ent": "JACKPOTS ONLINE S.A.C",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "lic": "R.D. 4708-2024, Registro 21002620010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betkeko.pe",
+      "ent": "JACKPOTS ONLINE S.A.C",
+      "since": "2024-08-13",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -602,8 +1286,41 @@
       "ent": "BM Solutions Limited",
       "pop": 5000,
       "since": "2026-07-01",
+      "ios": [
+       6476201111,
+       "Betmaster Casino Slots",
+       4.5,
+       157,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4654-2026, Registro 21002658010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betmaster.pe",
+      "ent": "SOLUTIONS COMPANY B & M PERU SOCIEDAD ANONIMA CERRADA",
+      "pop": 1000,
+      "since": "2026-07-01",
+      "ios": [
+       6831580886,
+       "Betmaster: Casino Tragamonedas",
+       4.7,
+       26,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -627,6 +1344,13 @@
       "dom": "betmexico.mx",
       "ent": "Producciones Móviles, S.A. de C.V.",
       "pop": 1000,
+      "ios": [
+       6444049676,
+       "betmexico.mx",
+       4.6,
+       5873,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -658,9 +1382,24 @@
       "ent": "LeoVegas Gaming PLC",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       6446248500,
+       "BetMGM Online Casino & Sports",
+       4.6,
+       14824,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "paypal",
+       "applepay",
+       "bank"
+      ],
+      "min": 10,
+      "paysrc": "https://help.betmgm.co.uk/hc/en-gb/articles/12184730187538"
      }
     }
    ]
@@ -687,8 +1426,56 @@
       "dom": "betplay.com.co",
       "ent": "Corredor Empresarial S.A.",
       "pop": 1000,
+      "ios": [
+       1468565715,
+       "BetPlay: Apuestas deportivas",
+       2.8,
+       2593,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
+      ],
+      "pays": [
+       "pse"
+      ],
+      "paysrc": "https://betplay.com.co/faq/apuestas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "betsafe",
+   "name": "Betsafe",
+   "domain": "betsafe.pe",
+   "info": {
+    "ent": "SFTG Limited",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3386-2024, Registro 21002586020000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betsafe.pe",
+      "ent": "SFTG Limited",
+      "pop": 1000,
+      "since": "2024-06-24",
+      "ios": [
+       1497080598,
+       "Betsafe: Juegos de casino real",
+       4.7,
+       76,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -716,6 +1503,13 @@
       "dom": "betsson.fr",
       "ent": "BETSSON FRANCE SA",
       "pop": 50000,
+      "ios": [
+       6463237718,
+       "Betsson Paris Sportifs & Poker",
+       2.9,
+       1024,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -734,9 +1528,61 @@
       "dom": "betsson.co",
       "ent": "Colbet S.A.S.",
       "pop": 1000,
+      "ios": [
+       6499587872,
+       "Betsson: Apuestas y Casino",
+       3.2,
+       130,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
-      ]
+      ],
+      "pays": [
+       "pse",
+       "nequi",
+       "efecty"
+      ],
+      "paysrc": "https://www.betsson.co/blog/sobre-betsson/como-depositar-en-betsson-guia/"
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3220-2024, Registro 21002586010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betsson.pe",
+      "ent": "SFTG Limited",
+      "pop": 1000,
+      "since": "2024-06-17",
+      "ios": [
+       675620909,
+       "Betsson Apuestas y Casino",
+       4.6,
+       4498,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "yape",
+       "plin",
+       "pagoefectivo",
+       "skrill",
+       "neteller",
+       "paysafecard",
+       "bank"
+      ],
+      "min": 15,
+      "paysrc": "https://www.betsson.pe/es?action=login&returnUrl=%2Fdeposito"
      }
     },
     {
@@ -748,9 +1594,22 @@
       "dom": "betsson.mx",
       "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
       "pop": 10000,
+      "ios": [
+       6479015767,
+       "Betsson.mx: Deportes y Casino",
+       3.7,
+       40,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
-      ]
+      ],
+      "pays": [
+       "spei",
+       "oxxo"
+      ],
+      "min": 100,
+      "paysrc": "https://www.betsson.mx/blog/sobre-betsson/metodos-de-pago-betsson/"
      }
     }
    ]
@@ -779,9 +1638,21 @@
       "ent": "BV Gaming Limited",
       "pop": 5000,
       "since": "2014-11-01",
+      "ios": [
+       564194423,
+       "BetVictor Sports Bets & Casino",
+       4.7,
+       58442,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "applepay"
+      ],
+      "paysrc": "https://www.betvictor.com/blog/best-casino-app-real-money-uk/"
      }
     },
     {
@@ -798,8 +1669,45 @@
       "ent": "BV Gaming Limited",
       "pop": 5000,
       "since": "2026-07-01",
+      "ios": [
+       564194423,
+       "BetVictor Sports Bets & Casino",
+       4.7,
+       2261,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "betwarrior",
+   "name": "BetWarrior",
+   "domain": "betwarrior.pe",
+   "info": {
+    "ent": "SOUTHERN CROSS PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2137-2024, Registro 21002570010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "betwarrior.pe",
+      "ent": "SOUTHERN CROSS PERU S.A.C.",
+      "pop": 50000,
+      "since": "2024-04-29",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -829,6 +1737,14 @@
       "ent": "Betway Limited",
       "pop": 5000,
       "since": "2014-11-01",
+      "ios": [
+       538775096,
+       "Betway Sports Betting – Live",
+       4.7,
+       47925,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -848,6 +1764,13 @@
       "ent": "Betway Limited",
       "pop": 5000,
       "since": "2026-07-01",
+      "ios": [
+       538775096,
+       "Betway Sports Betting – Live",
+       4.7,
+       2639,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -862,6 +1785,13 @@
       "dom": "betway.mx",
       "ent": "Espectáculos Deportivos Frontón México, S.A. DE C.V.",
       "pop": 5000,
+      "ios": [
+       538775096,
+       "Betway - Apuestas Deportivas",
+       4.7,
+       5003,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -897,6 +1827,36 @@
    ]
   },
   {
+   "id": "bitelbet",
+   "name": "Bitelbet",
+   "domain": "bitelbet.pe",
+   "info": {
+    "ent": "CIGI S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 6136-2026, Registro 21002663010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "bitelbet.pe",
+      "ent": "CIGI S.A.C.",
+      "pop": 10000,
+      "since": "2026-08-21",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "boylesports",
    "name": "BoyleSports",
    "domain": "boylesports.com",
@@ -920,9 +1880,29 @@
       "ent": "Boylesports Enterprise",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       505521160,
+       "BoyleSports Sports Betting App",
+       3.5,
+       967,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "googlepay",
+       "skrill",
+       "neteller",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://support.boylesports.com/hc/en-us/articles/45775235850897"
      }
     },
     {
@@ -939,9 +1919,28 @@
       "ent": "Boylesports (Gibraltar) Limited",
       "pop": 1000,
       "since": "2026-07-01",
+      "ios": [
+       505521160,
+       "BoyleSports Sports Betting App",
+       4.4,
+       906,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "googlepay",
+       "skrill",
+       "neteller",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://support.boylesports.com/hc/en-us/articles/45775235850897"
      }
     }
    ]
@@ -969,6 +1968,13 @@
       "ent": "ElectraWorks Limited",
       "pop": 10000,
       "since": "2026-07-01",
+      "ios": [
+       393760245,
+       "bwin Sports: Online Betting",
+       4.7,
+       249,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -987,6 +1993,13 @@
       "dom": "bwin.fr",
       "ent": "B.E.S. SAS",
       "pop": 50000,
+      "ios": [
+       958883778,
+       "bwin Paris Sportifs en Ligne",
+       4.4,
+       5693,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ],
@@ -1015,6 +2028,13 @@
       "dom": "bwin.co",
       "ent": "Bwin Latam S.A.S.",
       "pop": 1000,
+      "ios": [
+       1490383578,
+       "bwin Apuestas y Casino",
+       4.8,
+       6572,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
       ]
@@ -1039,12 +2059,38 @@
   {
    "id": "caliente",
    "name": "Caliente",
-   "domain": "caliente.mx",
+   "domain": "caliente.pe",
    "info": {
-    "ent": "Impulsora Géminis, S.A. de C.V.",
+    "ent": "DEPORTES DIGITALES CALI S.A.C.",
     "year": null
    },
    "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3332-2024, Registro 21002589010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "caliente.pe",
+      "ent": "DEPORTES DIGITALES CALI S.A.C.",
+      "pop": 1000,
+      "since": "2024-06-21",
+      "ios": [
+       6762312089,
+       "Caliente: Apuestas Deportivas",
+       1.7,
+       40,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    },
     {
      "code": "MX",
      "info": {
@@ -1054,9 +2100,25 @@
       "dom": "caliente.mx",
       "ent": "Impulsora Géminis, S.A. de C.V.",
       "pop": 1000,
+      "ios": [
+       950876153,
+       "Caliente Deportes",
+       4.8,
+       486508,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "spei",
+       "oxxo",
+       "paysafecard"
+      ],
+      "min": 20,
+      "paysrc": "https://www.caliente.mx/informacion/opciones-de-pago"
      }
     }
    ]
@@ -1110,6 +2172,36 @@
    ]
   },
   {
+   "id": "casino-atlantic-city",
+   "name": "Casino Atlantic City",
+   "domain": "casinoatlanticcity.com",
+   "info": {
+    "ent": "CORPORACION TURISTICA CURACAO B.V.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2846-2024, Registro 21002577010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "casinoatlanticcity.com",
+      "ent": "CORPORACION TURISTICA CURACAO B.V.",
+      "pop": 1000,
+      "since": "2024-05-30",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "circus-bet",
    "name": "Circus Bet",
    "domain": "circusbet.fr",
@@ -1130,6 +2222,13 @@
       "dom": "circusbet.fr",
       "ent": "BCFR2",
       "pop": 100000,
+      "ios": [
+       6636485429,
+       "CircusBet Paris Sportifs",
+       2.6,
+       14,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -1159,9 +2258,21 @@
       "dom": "codere.com.co",
       "ent": "Codere Online Colombia S.A.S.",
       "pop": 5000,
+      "ios": [
+       1313823849,
+       "Codere: Apuestas Deportivas CO",
+       4.6,
+       159,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
-      ]
+      ],
+      "pays": [
+       "pse",
+       "efecty"
+      ],
+      "paysrc": "https://www.codere.com.co/ayuda/deposito-online"
      }
     },
     {
@@ -1173,9 +2284,24 @@
       "dom": "codere.mx",
       "ent": "Libros Foráneos, S.A. de C.V.",
       "pop": 1000,
+      "ios": [
+       1185542560,
+       "Codere: Apuestas Deportivas MX",
+       4.1,
+       1008,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "spei",
+       "oxxo"
+      ],
+      "min": 100,
+      "paysrc": "https://www.codere.mx/ayuda/deposito-online"
      }
     }
    ]
@@ -1183,12 +2309,38 @@
   {
    "id": "coolbet",
    "name": "Coolbet",
-   "domain": "coolbet.mx",
+   "domain": "coolbet.pe",
    "info": {
-    "ent": "Producciones Móviles, S.A. de C.V.",
+    "ent": "JUEGOS A DISTANCIA SOCIEDAD ANONIMA CERRADA",
     "year": null
    },
    "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2968-2024, Registro 21002581010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "coolbet.pe",
+      "ent": "JUEGOS A DISTANCIA SOCIEDAD ANONIMA CERRADA",
+      "pop": 5000,
+      "since": "2024-06-03",
+      "ios": [
+       6670785493,
+       "Coolbet Poker Peru",
+       null,
+       2,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    },
     {
      "code": "MX",
      "info": {
@@ -1227,9 +2379,26 @@
       "ent": "LC International Limited",
       "pop": 1000,
       "since": "2019-07-01",
+      "ios": [
+       553287152,
+       "Coral Sports Betting Online",
+       4.7,
+       70321,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://coral.co.uk/en/games/c/slots"
      }
     },
     {
@@ -1246,6 +2415,13 @@
       "ent": "ElectraWorks Limited",
       "pop": 1000,
       "since": "2026-07-01",
+      "ios": [
+       553287152,
+       "Coral Sports Betting Online",
+       4.7,
+       833,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -1277,6 +2453,14 @@
       "ent": "Dabble Sports UK Ltd",
       "pop": 500000,
       "since": "2025-04-03",
+      "ios": [
+       6737374131,
+       "Dabble:Sports Betting & Casino",
+       4.7,
+       3014,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1307,8 +2491,52 @@
       "dom": "daznbet.fr",
       "ent": "BCFR4",
       "pop": 50000,
+      "ios": [
+       6757076374,
+       "DAZN Bet Sportsbetting",
+       1.7,
+       32,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "doradobet",
+   "name": "DoradoBet",
+   "domain": "doradobet.com",
+   "info": {
+    "ent": "INTERPLAY WORD SAC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 1715-2024, Registro 21002564010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "doradobet.com",
+      "ent": "INTERPLAY WORD SAC",
+      "pop": 1000,
+      "since": "2024-04-09",
+      "ios": [
+       6754995748,
+       "DoradoBet Apuestas Perú",
+       4.5,
+       191,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1360,6 +2588,13 @@
       "dom": "feelingbet.fr",
       "ent": "Feeling Publishing",
       "pop": 100000,
+      "ios": [
+       1101079001,
+       "FeelingBet",
+       2.5,
+       30,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -1391,6 +2626,14 @@
       "ent": "Fitzdares Limited",
       "pop": 50000,
       "since": "2009-01-01",
+      "ios": [
+       968411471,
+       "Fitzdares: Premium Betting",
+       3.6,
+       87,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1410,6 +2653,13 @@
       "ent": "FITZDARES LIMITED",
       "pop": 100000,
       "since": "2026-09-01",
+      "ios": [
+       968411471,
+       "Fitzdares: Premium Betting",
+       null,
+       2,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -1448,6 +2698,36 @@
    ]
   },
   {
+   "id": "fixplay",
+   "name": "Fixplay",
+   "domain": "fixplay.pe",
+   "info": {
+    "ent": "GADOLINIO SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2376-2024, Registro 21002571010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "fixplay.pe",
+      "ent": "GADOLINIO SOCIEDAD ANONIMA CERRADA",
+      "pop": 50000,
+      "since": "2024-05-09",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "foliatti-casino",
    "name": "Foliatti Casino",
    "domain": "foliatticasino.mx",
@@ -1467,6 +2747,36 @@
       "pop": 50000,
       "curs": [
        "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "gana-express",
+   "name": "Gana Express",
+   "domain": "ganaexpress.bet",
+   "info": {
+    "ent": "COMPAÑIA PERUANA DE ENTRETENIMIENTO EN LINEA S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2991-2024, Registro 21002582010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "ganaexpress.bet",
+      "ent": "COMPAÑIA PERUANA DE ENTRETENIMIENTO EN LINEA S.A.C.",
+      "pop": 5000,
+      "since": "2024-06-04",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1495,6 +2805,13 @@
       "dom": "genybet.fr",
       "ent": "GENYBET",
       "pop": 1000,
+      "ios": [
+       586209720,
+       "Genybet Paris Hippiques, Sport",
+       3.4,
+       929,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ],
@@ -1556,6 +2873,7 @@
       "ent": "SCGO Limited",
       "pop": 50000,
       "since": "2016-07-12",
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1587,9 +2905,63 @@
       "ent": "Hollywoodbets International UK Limited",
       "pop": 50000,
       "since": "2019-01-16",
+      "ios": [
+       1665911627,
+       "Hollywoodbets UK",
+       2.3,
+       15,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "inkabet",
+   "name": "Inkabet",
+   "domain": "inkabet.pe",
+   "info": {
+    "ent": "LUCKY TORITO S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3859-2024, Registro 21002603010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "inkabet.pe",
+      "ent": "LUCKY TORITO S.A.C.",
+      "pop": 1000,
+      "since": "2024-07-10",
+      "ios": [
+       6758657157,
+       "Inkabet Apuestas y Casino",
+       2.4,
+       11,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "yape",
+       "plin",
+       "bank"
+      ],
+      "min": 20,
+      "paysrc": "https://support.inkabet.pe/"
      }
     }
    ]
@@ -1620,6 +2992,36 @@
    ]
   },
   {
+   "id": "jokerbet",
+   "name": "Jokerbet",
+   "domain": "jokerbet.pe",
+   "info": {
+    "ent": "WIN SISTEM PERU SOCIEDAD ANONIMA CERRADA - WIN SISTEM PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2411-2024, Registro 21002568010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "jokerbet.pe",
+      "ent": "WIN SISTEM PERU SOCIEDAD ANONIMA CERRADA - WIN SISTEM PERU S.A.C.",
+      "pop": 1000,
+      "since": "2024-05-10",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "jubilee",
    "name": "Jubilee",
    "domain": "jubilee.mx",
@@ -1637,8 +3039,45 @@
       "dom": "jubilee.mx",
       "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       6752783991,
+       "Jubilee Casino Online",
+       3.9,
+       48,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "juega-en-linea",
+   "name": "Juega en Línea",
+   "domain": "juegaenlinea.pe",
+   "info": {
+    "ent": "INGUS BRIDGE PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2794-2024, Registro 21002579010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "juegaenlinea.pe",
+      "ent": "INGUS BRIDGE PERU S.A.C.",
+      "pop": 5000,
+      "since": "2024-05-29",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1668,6 +3107,14 @@
       "ent": "Eaton Gate Gaming Limited",
       "pop": 5000,
       "since": "2016-03-08",
+      "ios": [
+       1116593875,
+       "kwiff: Sports Betting & Casino",
+       4.5,
+       10329,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1687,8 +3134,45 @@
       "ent": "Kwiff Limited",
       "pop": 5000,
       "since": "2026-09-10",
+      "ios": [
+       1116593875,
+       "kwiff: Sports Betting & Casino",
+       3.6,
+       17,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "la-fija",
+   "name": "La Fija",
+   "domain": "lafija.com",
+   "info": {
+    "ent": "VIRTUAL PADLOCK SAC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3467-2024, Registro 21002592010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "lafija.com",
+      "ent": "VIRTUAL PADLOCK SAC",
+      "pop": 1000,
+      "since": "2024-06-26",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1718,6 +3202,14 @@
       "ent": "LC International Limited",
       "pop": 1000,
       "since": "2019-07-01",
+      "ios": [
+       395505438,
+       "Ladbrokes Sports Betting App",
+       4.7,
+       102614,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ],
@@ -1747,6 +3239,13 @@
       "ent": "LC International Limited",
       "pop": 1000,
       "since": "2026-07-01",
+      "ios": [
+       395505438,
+       "Ladbrokes Sports Betting App",
+       4.6,
+       4758,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -1772,6 +3271,13 @@
       "dom": "lasvegasenvivo.com",
       "ent": "Producciones Móviles, S.A. de C.V.",
       "pop": 10000,
+      "ios": [
+       6450719975,
+       "Las Vegas En Vivo: Casino",
+       1.6,
+       124,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -1803,6 +3309,14 @@
       "ent": "LeoVegas Gaming PLC",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       1528595559,
+       "LeoVegas UK Online Casino",
+       4.4,
+       267,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1834,6 +3348,14 @@
       "ent": "LiveScore Betting and Gaming (Gibraltar) Limited",
       "pop": 1000,
       "since": "2020-06-19",
+      "ios": [
+       1519045912,
+       "LiveScore Bet: Sports & Casino",
+       4.7,
+       11835,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1853,8 +3375,44 @@
       "ent": "LiveScore Betting and Gaming (Gibraltar) Limited",
       "pop": 5000,
       "since": "2026-07-30",
+      "ios": [
+       1519045912,
+       "LiveScore Bet: Sports & Casino",
+       4.7,
+       795,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "livesport",
+   "name": "Livesport",
+   "domain": "livesport.pe",
+   "info": {
+    "ent": "LIVESPORT SAC",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3024-2024, Registro 21002583010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports"
+      ],
+      "dom": "livesport.pe",
+      "ent": "LIVESPORT SAC",
+      "pop": 100000,
+      "since": "2024-06-05",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1890,6 +3448,36 @@
    ]
   },
   {
+   "id": "masterbets365",
+   "name": "Masterbets365",
+   "domain": "masterbets365.com",
+   "info": {
+    "ent": "PERUVIAN SOFTWARE SOLUTIONS SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2098-2024, Registro 21002569010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "masterbets365.com",
+      "ent": "PERUVIAN SOFTWARE SOLUTIONS SOCIEDAD ANONIMA CERRADA",
+      "pop": 5000,
+      "since": "2024-04-26",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "matchbook",
    "name": "Matchbook",
    "domain": "matchbook.com",
@@ -1913,6 +3501,14 @@
       "ent": "Triplebet Limited",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       503101282,
+       "Matchbook Betting Exchange",
+       4.7,
+       1620,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -1932,8 +3528,82 @@
       "ent": "Triplebet Limited",
       "pop": 10000,
       "since": "2026-10-01",
+      "ios": [
+       503101282,
+       "Matchbook Betting Exchange",
+       4.6,
+       89,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "megapuesta",
+   "name": "Megapuesta",
+   "domain": "megapuesta.pe",
+   "info": {
+    "ent": "GOLDEN COAST SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4060-2024, Registro 21002609010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "megapuesta.pe",
+      "ent": "GOLDEN COAST SOCIEDAD ANONIMA CERRADA",
+      "pop": 5000,
+      "since": "2024-07-17",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "meridianbet",
+   "name": "Meridianbet",
+   "domain": "meridianbet.pe",
+   "info": {
+    "ent": "MERIDIAN GAMING PERU S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3321-2024, Registro 21002588010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "meridianbet.pe",
+      "ent": "MERIDIAN GAMING PERU S.A.C.",
+      "pop": 1000,
+      "since": "2024-06-21",
+      "ios": [
+       1241358851,
+       "Meridianbet.PE",
+       3.8,
+       77,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -1988,6 +3658,14 @@
       "ent": "Dribble Media Limited",
       "pop": 5000,
       "since": "2015-07-14",
+      "ios": [
+       1432667899,
+       "Midnite: Sports & Casino",
+       4.7,
+       17504,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2007,8 +3685,43 @@
       "ent": "Midnite Europe Limited",
       "pop": 5000,
       "since": "2026-08-24",
+      "ios": [
+       1432667899,
+       "Midnite: Sports & Casino",
+       4.7,
+       263,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "montanabet",
+   "name": "Montanabet",
+   "domain": "montanabetapuestas.com",
+   "info": {
+    "ent": "TOTORA SHIPPING S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "lic": "R.D. 4591-2024, Registro 21002614010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "montanabetapuestas.com",
+      "ent": "TOTORA SHIPPING S.A.C.",
+      "since": "2024-08-08",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2067,6 +3780,25 @@
       "ent": "Netbet Enterprises Limited",
       "pop": 10000,
       "since": "2017-11-08",
+      "ios": [
+       1489500226,
+       "NetBet: Online Casino Games",
+       4.2,
+       311,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "293",
+        "d": "2025-11-05",
+        "a": 650000,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "set"
+       }
+      ],
       "curs": [
        "GBP"
       ]
@@ -2086,6 +3818,13 @@
       "ent": "NetBet Enterprises Limited",
       "pop": 5000,
       "since": "2026-08-24",
+      "ios": [
+       1552035142,
+       "NetBet Sports Betting",
+       null,
+       3,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2103,6 +3842,13 @@
       "dom": "netbet.fr",
       "ent": "Netbet FR SAS",
       "pop": 50000,
+      "ios": [
+       819416901,
+       "NetBet Paris Sportifs En Ligne",
+       2.6,
+       569,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2133,6 +3879,13 @@
       "ent": "Logflex MT Limited",
       "pop": 1000,
       "since": "2026-07-01",
+      "ios": [
+       1568269492,
+       "Novibet - Betting & Casino",
+       4.4,
+       1349,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2147,8 +3900,45 @@
       "dom": "novibet.mx",
       "ent": "Comercial de Juegos de la Frontera, S.A. de C.V.",
       "pop": 1000,
+      "ios": [
+       6444202882,
+       "Novibet - Apuestas & Casino",
+       4.7,
+       12174,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "olimpo-bet",
+   "name": "Olimpo.bet",
+   "domain": "olimpo.bet",
+   "info": {
+    "ent": "LA TINKA S.A.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 000882-2026, Registro 21002567020000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "olimpo.bet",
+      "ent": "LA TINKA S.A.",
+      "pop": 1000,
+      "since": "2026-02-16",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2175,6 +3965,13 @@
       "dom": "olybet.fr",
       "ent": "FP Opérateur",
       "pop": 50000,
+      "ios": [
+       6477542737,
+       "OlyBet: Paris Sportifs",
+       3.9,
+       270,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2206,9 +4003,36 @@
       "ent": "PPB Counterparty Services Limited",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       382030091,
+       "Paddy Power Sports Betting",
+       4.7,
+       269501,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "307",
+        "d": "2025-12-17",
+        "a": 2000000,
+        "w": [
+         "sr"
+        ],
+        "k": "set",
+        "j": 1
+       }
+      ],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "paypal",
+       "applepay",
+       "skrill",
+       "neteller",
+       "bank"
+      ],
+      "paysrc": "https://helpcenter.paddypower.com/app/answers/detail/1894-how-to-deposit/"
      }
     },
     {
@@ -2225,8 +4049,45 @@
       "ent": "PPB Counterparty Services Limited",
       "pop": 1000,
       "since": "2026-08-11",
+      "ios": [
+       382030091,
+       "Paddy Power Sports Betting",
+       4.7,
+       50431,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "palms-bet",
+   "name": "Palms Bet",
+   "domain": "palmsbet.pe",
+   "info": {
+    "ent": "TIB CONSULT SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2638-2024, Registro 21002574010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "palmsbet.pe",
+      "ent": "TIB CONSULT SOCIEDAD ANONIMA CERRADA",
+      "pop": 50000,
+      "since": "2024-05-23",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2256,8 +4117,45 @@
       "ent": "BV Gaming Limited",
       "pop": 50000,
       "since": "2014-11-01",
+      "ios": [
+       1534694205,
+       "Parimatch Sports Bet & Casino",
+       4.8,
+       7228,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pentagol",
+   "name": "Pentagol",
+   "domain": "pentagol.pe",
+   "info": {
+    "ent": "COMPAÑIA T&C S.R.L.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2847-2024, Registro 21002580010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports"
+      ],
+      "dom": "pentagol.pe",
+      "ent": "COMPAÑIA T&C S.R.L.",
+      "pop": 5000,
+      "since": "2024-05-30",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2281,6 +4179,13 @@
       "dom": "pickwin.mx",
       "ent": "Producciones Móviles, S.A. de C.V.",
       "pop": 100000,
+      "ios": [
+       1424544090,
+       "Pickwin",
+       3.6,
+       50,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -2312,6 +4217,14 @@
       "ent": "Planet Bet Limited",
       "pop": 50000,
       "since": "2025-03-11",
+      "ios": [
+       1597953323,
+       "PlanetSportBet",
+       2.6,
+       14,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2337,6 +4250,13 @@
       "dom": "playcity.com",
       "ent": "Apuestas Internacionales, S.A. de C.V.",
       "pop": 10000,
+      "ios": [
+       1395437945,
+       "PlayCity",
+       2.1,
+       92,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -2362,6 +4282,13 @@
       "dom": "playdoit.mx",
       "ent": "Súper Juegos Robín, S.A. de C.V.",
       "pop": 1000,
+      "ios": [
+       1509587539,
+       "Playdoit",
+       4.9,
+       140681,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -2392,9 +4319,22 @@
       "dom": "pmu.fr",
       "ent": "Pari Mutuel Urbain",
       "pop": 1000,
+      "ios": [
+       369344998,
+       "PMU PLAY - Turf, Sport & Poker",
+       4.6,
+       94553,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
-      ]
+      ],
+      "pays": [
+       "paypal",
+       "applepay",
+       "bank"
+      ],
+      "paysrc": "https://communaute-aide.pmu.fr/questions/2981944-gerer-approvisionnements-retraits"
      }
     }
    ]
@@ -2421,6 +4361,13 @@
       "dom": "pokerstars.fr",
       "ent": "Reel Malta Limited",
       "pop": 50000,
+      "ios": [
+       509469724,
+       "PokerStars Poker Pari Sportif",
+       4.4,
+       56265,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2452,6 +4399,14 @@
       "ent": "Off Course Bookmakers Limited",
       "pop": 50000,
       "since": "2022-09-29",
+      "ios": [
+       6587559294,
+       "PricedUp",
+       2.4,
+       15,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2483,6 +4438,25 @@
       "ent": "QuinnBet (Gibraltar) Limited",
       "pop": 10000,
       "since": "2022-09-21",
+      "ios": [
+       1246193763,
+       "QuinnBet: Sports Bets & Casino",
+       3.9,
+       89,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "341",
+        "d": "2026-08-20",
+        "a": 609104,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "set"
+       }
+      ],
       "curs": [
        "GBP"
       ]
@@ -2502,6 +4476,13 @@
       "ent": "QuinnBet (Gibraltar) Limited",
       "pop": 10000,
       "since": "2026-07-01",
+      "ios": [
+       1246193763,
+       "QuinnBet: Sports Bets & Casino",
+       4.3,
+       12,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2535,6 +4516,43 @@
    ]
   },
   {
+   "id": "retabet",
+   "name": "RETAbet",
+   "domain": "retabet.pe",
+   "info": {
+    "ent": "RETABET PERU SOCIEDAD ANONIMA CERRADA - RETABET S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 1767-2024, Registro 21002565010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "retabet.pe",
+      "ent": "RETABET PERU SOCIEDAD ANONIMA CERRADA - RETABET S.A.C.",
+      "pop": 5000,
+      "since": "2024-04-11",
+      "ios": [
+       1576164861,
+       "RETABET - Apuestas y Casino",
+       4.7,
+       648,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "rivalo",
    "name": "Rivalo",
    "domain": "rivalo.co",
@@ -2556,6 +4574,13 @@
       "dom": "rivalo.co",
       "ent": "Teclino S.A.S.",
       "pop": 5000,
+      "ios": [
+       6776030454,
+       "Rivalo: Football Tracker",
+       null,
+       0,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
       ]
@@ -2585,8 +4610,50 @@
       "dom": "rushbet.co",
       "ent": "Rush Street Interactive Colombia S.A.S.",
       "pop": 1000,
+      "ios": [
+       1621702134,
+       "Rushbet",
+       4.8,
+       21486,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "pse",
+       "nequi",
+       "daviplata",
+       "efecty"
+      ],
+      "paysrc": "https://ayuda.rushbet.co/hc/es/articles/360006092713"
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3837-2024, Registro 21002601010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "rushbet.pe",
+      "ent": "RUSH STREET INTERACTIVE PERU S.R.L.",
+      "pop": 1000,
+      "since": "2024-07-09",
+      "ios": [
+       1669692479,
+       "Rushbet Peru",
+       4.5,
+       131,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     },
@@ -2599,6 +4666,13 @@
       "dom": "rushbet.mx",
       "ent": "Discos y Producciones Premier, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       1606883530,
+       "Rushbet Mexico",
+       4.7,
+       4597,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -2630,9 +4704,25 @@
       "ent": "SBG Sports Limited",
       "pop": 1000,
       "since": "2025-10-06",
+      "ios": [
+       428237841,
+       "Sky Bet - Sports Betting",
+       4.7,
+       92531,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "applepay",
+       "bank"
+      ],
+      "min": 5,
+      "paysrc": "https://support.skybet.com/app/answers/detail/deposit-queries"
      }
     },
     {
@@ -2649,6 +4739,13 @@
       "ent": "SBG Sports Ltd",
       "pop": 1000,
       "since": "2026-08-11",
+      "ios": [
+       428237841,
+       "Sky Bet - Sports Betting",
+       4.6,
+       717,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2679,6 +4776,14 @@
       "ent": "Smarkets (Malta) Limited",
       "pop": 10000,
       "since": "2014-11-01",
+      "ios": [
+       1155643579,
+       "Smarkets: Prediction Markets",
+       4.8,
+       4652,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2698,8 +4803,45 @@
       "ent": "Smarkets Malta Limited",
       "pop": 10000,
       "since": "2026-08-12",
+      "ios": [
+       1155643579,
+       "Smarkets: Prediction Markets",
+       4.1,
+       54,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "somos-casino",
+   "name": "Somos Casino",
+   "domain": "somoscasino.com",
+   "info": {
+    "ent": "SC ENTERTAINMENT S.A.C.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 3275-2024, Registro 21002587010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "somoscasino.com",
+      "ent": "SC ENTERTAINMENT S.A.C.",
+      "pop": 1000,
+      "since": "2024-06-19",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2728,6 +4870,13 @@
       "ent": "ElectraWorks Limited",
       "pop": 50000,
       "since": "2026-07-01",
+      "ios": [
+       415613995,
+       "Sportingbet: Sports Betting",
+       4.6,
+       102,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2757,6 +4906,13 @@
       "dom": "sportium.com.co",
       "ent": "Sportium Apuestas Colombia S.A.S.",
       "pop": 5000,
+      "ios": [
+       6478966357,
+       "Sportium Apuestas Colombia",
+       1.3,
+       63,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
       ]
@@ -2789,6 +4945,25 @@
       "ent": "Spreadex Limited",
       "pop": 10000,
       "since": "2009-01-01",
+      "ios": [
+       865351439,
+       "Spreadex Sports Betting App",
+       4.7,
+       1583,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "260",
+        "d": "2025-05-07",
+        "a": 2022000,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "fine"
+       }
+      ],
       "curs": [
        "GBP"
       ]
@@ -2808,6 +4983,13 @@
       "ent": "Spreadex Ltd",
       "pop": 50000,
       "since": "2026-09-25",
+      "ios": [
+       865351439,
+       "Spreadex Sports Betting App",
+       4.3,
+       45,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2838,8 +5020,41 @@
       "dom": "stake.com.co",
       "ent": "Stake Colombia S.A.S.",
       "pop": 1000,
+      "ios": [
+       6467181397,
+       "Stake Colombia",
+       4.7,
+       13272,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
+      ]
+     }
+    },
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4748-2024, Registro 21002621010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "stake.pe",
+      "ent": "STAKE PERÚ S.A.C.",
+      "pop": 1000,
+      "since": "2024-08-14",
+      "ios": [
+       6504171625,
+       "Stake Peru",
+       4.7,
+       2040,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2869,6 +5084,14 @@
       "ent": "Star Racing Limited",
       "pop": 50000,
       "since": "2010-07-05",
+      "ios": [
+       1444845627,
+       "Star Sports - Sports Betting",
+       3.1,
+       32,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2888,6 +5111,13 @@
       "ent": "Star Racing Limited",
       "pop": 100000,
       "since": "2026-07-06",
+      "ios": [
+       1444845627,
+       "Star Sports - Sports Betting",
+       null,
+       1,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -2913,9 +5143,23 @@
       "dom": "strendus.com.mx",
       "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       6458809326,
+       "Strendus casino y sportsbook",
+       4.5,
+       1065,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "spei",
+       "paypal"
+      ],
+      "paysrc": "https://www.strendus.com.mx/terminos-y-condiciones/"
      }
     }
    ]
@@ -2944,6 +5188,14 @@
       "ent": "BV Gaming Limited",
       "pop": 10000,
       "since": "2014-11-01",
+      "ios": [
+       6443924977,
+       "talkSPORT BET: Sports & Casino",
+       4.8,
+       9999,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -2963,8 +5215,119 @@
       "ent": "BV Gaming Limited",
       "pop": 50000,
       "since": "2026-07-01",
+      "ios": [
+       6443924977,
+       "talkSPORT BET: Sports & Casino",
+       4.8,
+       157,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "te-apuesto",
+   "name": "Te Apuesto",
+   "domain": "teapuesto.pe",
+   "info": {
+    "ent": "LA TINKA S.A.",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 2095-2024, Registro 21002567010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "teapuesto.pe",
+      "ent": "LA TINKA S.A.",
+      "pop": 1000,
+      "since": "2024-04-26",
+      "ios": [
+       6741528920,
+       "Te Apuesto - Deportes & Casino",
+       3.2,
+       95,
+       "2026-12-26"
+      ],
+      "curs": [
+       "PEN"
+      ],
+      "pays": [
+       "yape",
+       "plin",
+       "pagoefectivo"
+      ],
+      "min": 5,
+      "paysrc": "https://blog.teapuesto.pe/como-cargar-saldo-metodos-de-pago/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tinbet",
+   "name": "Tinbet",
+   "domain": "tinbet.pe",
+   "info": {
+    "ent": "KING TECH CORPORATION SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4643-2024, Registro 21002617010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "tinbet.pe",
+      "ent": "KING TECH CORPORATION SOCIEDAD ANONIMA CERRADA",
+      "pop": 5000,
+      "since": "2024-08-09",
+      "curs": [
+       "PEN"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tio-rico",
+   "name": "Tío Rico",
+   "domain": "tiorico.bet",
+   "info": {
+    "ent": "INVERSIONES ZANDOR SOCIEDAD ANONIMA CERRADA",
+    "year": null
+   },
+   "listings": [
+    {
+     "code": "PE",
+     "info": {
+      "popAt": "2026-11",
+      "lic": "R.D. 4628-2024, Registro 21002615010000",
+      "src": "https://apuestasdeportivas.mincetur.gob.pe/Titulares_autorizacion.html",
+      "prod": [
+       "sports",
+       "casino"
+      ],
+      "dom": "tiorico.bet",
+      "ent": "INVERSIONES ZANDOR SOCIEDAD ANONIMA CERRADA",
+      "pop": 50000,
+      "since": "2024-08-09",
+      "curs": [
+       "PEN"
       ]
      }
     }
@@ -2993,6 +5356,13 @@
       "ent": "Tonybet OU",
       "pop": 5000,
       "since": "2026-09-16",
+      "ios": [
+       6738415194,
+       "Tonybet: Sports betting Casino",
+       2.6,
+       62,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -3024,6 +5394,14 @@
       "ent": "TDCO Limited",
       "pop": 10000,
       "since": "2019-09-20",
+      "ios": [
+       1516785308,
+       "Tote: Pools Betting",
+       4.6,
+       6385,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -3043,6 +5421,13 @@
       "ent": "TDCO Limited",
       "pop": 100000,
       "since": "2026-08-26",
+      "ios": [
+       1516785308,
+       "Tote: Pools Betting",
+       4.6,
+       287,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -3074,6 +5459,25 @@
       "ent": "Platinum Gaming Limited",
       "pop": 1000,
       "since": "2016-07-12",
+      "ios": [
+       905382680,
+       "Unibet Casino Real Money Slots",
+       4.6,
+       10807,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "291",
+        "d": "2025-09-22",
+        "a": 10000000,
+        "w": [
+         "aml",
+         "sr"
+        ],
+        "k": "fine"
+       }
+      ],
       "curs": [
        "GBP"
       ],
@@ -3102,6 +5506,13 @@
       "ent": "Platinum Gaming Limited",
       "pop": 5000,
       "since": "2026-09-11",
+      "ios": [
+       463335337,
+       "Unibet - Live Sports Betting",
+       3.7,
+       189,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -3121,6 +5532,13 @@
       "dom": "unibet.fr",
       "ent": "FDJ Online Betting and Gaming France",
       "pop": 5000,
+      "ios": [
+       360945239,
+       "Unibet Paris Sportifs & Poker",
+       4.6,
+       75864,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -3152,6 +5570,14 @@
       "ent": "SCGO Limited",
       "pop": 500000,
       "since": "2016-07-12",
+      "ios": [
+       6446907303,
+       "VBET:Casino and Sports Betting",
+       2.5,
+       13,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -3169,6 +5595,13 @@
       "dom": "vbet.fr",
       "ent": "VBET France",
       "pop": 100000,
+      "ios": [
+       1618737531,
+       "Vbet Paris sportifs",
+       2.5,
+       190,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
       ]
@@ -3223,6 +5656,14 @@
       "ent": "Virgin Bet Limited",
       "pop": 1000,
       "since": "2019-05-21",
+      "ios": [
+       1462761835,
+       "Virgin Bet: Sports & Casino",
+       4.7,
+       19474,
+       "2026-12-26"
+      ],
+      "acts": [],
       "curs": [
        "GBP"
       ]
@@ -3248,6 +5689,13 @@
       "dom": "vivento.mx",
       "ent": "Atracciones y Emociones Vallarta, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       6752782607,
+       "Vivento Casino Online",
+       3.9,
+       55,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -3279,9 +5727,35 @@
       "ent": "WHG (International) Limited",
       "pop": 1000,
       "since": "2014-11-01",
+      "ios": [
+       465712788,
+       "William Hill Sports Betting",
+       4.7,
+       202548,
+       "2026-12-26"
+      ],
+      "acts": [
+       {
+        "id": "271",
+        "d": "2025-08-07",
+        "a": 82687,
+        "w": [
+         "id"
+        ],
+        "k": "fine"
+       }
+      ],
       "curs": [
        "GBP"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay"
+      ],
+      "min": 5,
+      "paysrc": "https://help.williamhill.com/hc/en-gb/articles/21812883018653"
      }
     },
     {
@@ -3298,9 +5772,23 @@
       "ent": "WH Ireland Limited",
       "pop": 1000,
       "since": "2026-07-15",
+      "ios": [
+       6470913794,
+       "William Hill: Sports Betting",
+       4.6,
+       1156,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "applepay"
+      ],
+      "min": 5,
+      "paysrc": "https://help.williamhill.com/hc/en-gb/articles/36945435483549"
      }
     }
    ]
@@ -3327,9 +5815,28 @@
       "dom": "winamax.fr",
       "ent": "Winamax",
       "pop": 1000,
+      "ios": [
+       385720307,
+       "Winamax Paris Sportifs & Poker",
+       4.6,
+       219417,
+       "2026-12-26"
+      ],
       "curs": [
        "EUR"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "skrill",
+       "neteller",
+       "paysafecard",
+       "bank"
+      ],
+      "min": 1,
+      "paysrc": "https://www.winamax.fr/winamax-mode-emploi_faq_methodes-de-depot?LICENSE=FR"
      }
     }
    ]
@@ -3352,6 +5859,13 @@
       "dom": "winner.mx",
       "ent": "Impulsora Géminis, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       1453673502,
+       "Winner - Gestor de campeonatos",
+       4.5,
+       275,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
       ]
@@ -3377,9 +5891,25 @@
       "dom": "winpot.mx",
       "ent": "Pur Umazal Tov, S.A. de C.V.",
       "pop": 5000,
+      "ios": [
+       1632635281,
+       "Winpot Casino",
+       4.4,
+       7485,
+       "2026-12-26"
+      ],
       "curs": [
        "MXN"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "spei",
+       "oxxo",
+       "astropay"
+      ],
+      "min": 100,
+      "paysrc": "https://www.winpot.mx/static/html/T%26CWeb"
      }
     }
    ]
@@ -3408,6 +5938,13 @@
       "dom": "wplay.co",
       "ent": "Aquila Global Group S.A.S.",
       "pop": 1000,
+      "ios": [
+       1490941885,
+       "Wplay.co",
+       2.2,
+       1271,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
       ],
@@ -3448,7 +5985,13 @@
       "pop": 5000,
       "curs": [
        "COP"
-      ]
+      ],
+      "pays": [
+       "pse",
+       "efecty",
+       "astropay"
+      ],
+      "paysrc": "https://ayuda.yajuego.co/como-hacer-un-ingreso/"
      }
     }
    ]
@@ -3503,6 +6046,13 @@
       "dom": "zamba.co",
       "ent": "E Total Gaming S.A.S.",
       "pop": 5000,
+      "ios": [
+       6757864913,
+       "Zamba",
+       1.3,
+       13,
+       "2026-12-26"
+      ],
       "curs": [
        "COP"
       ]
@@ -3535,7 +6085,17 @@
       "pop": 1000,
       "curs": [
        "EUR"
-      ]
+      ],
+      "pays": [
+       "visa",
+       "mastercard",
+       "paypal",
+       "applepay",
+       "skrill",
+       "paysafecard",
+       "bank"
+      ],
+      "paysrc": "https://faq.zeturf.fr/hc/fr/articles/24225321647634"
      }
     }
    ]

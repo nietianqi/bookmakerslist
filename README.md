@@ -86,13 +86,24 @@ SEO 的关键词、网址规则和上线步骤见 [docs/seo.md](docs/seo.md)。
 
 程序只记账，不收款也不付款。
 
+**合作来信**
+
+平台从页脚的「广告与合作」提交订位、佣金合作或资料更正。来信显示在「运营后台 → 广告与佣金」，只有管理员能看。同一地址每天最多 5 条，处理完 90 天后自动删除。程序不发邮件提醒，需要自己进后台查看。
+
+## 自动选语言
+
+- 打开首页 `/`：先看访客以前手动选过的语言，再看浏览器语言（通常与系统语言一致），都不支持时用英语。
+- 直接打开带语言的网址（例如从搜索结果进来）不会自动跳走，只提示「这个页面有中文版」。自动跳走会让搜索引擎抓不到其他语言的页面。
+- 手动选择的语言保存一年（cookie `lang`）。
+
 ## 平台资料
 
-`import` 命令写入 95 家真实平台在 5 个国家的 136 条资料（核对日期 2026-12-25）：
+`import` 命令写入 130 家真实平台在 6 个国家的 180 条资料（核对日期 2026-12-26）：
 
 | 国家 | 条数 | 牌照来源 |
 |---|---|---|
 | 英国 | 40 | Gambling Commission 公开名册 |
+| 秘鲁 | 44 | MINCETUR 远程博彩授权名册，只收「有效」的，被暂停的不收 |
 | 爱尔兰 | 34 | Gambling Regulatory Authority of Ireland 牌照名册 |
 | 墨西哥 | 30 | SEGOB 2026 年 8 月授权网站名单，只收「营运中」的 |
 | 法国 | 17 | ANJ 获批运营商名单 |
@@ -100,10 +111,11 @@ SEO 的关键词、网址规则和上线步骤见 [docs/seo.md](docs/seo.md)。
 
 - 热度档位来自 Chrome UX Report 2026 年 11 月数据（经 [crux-top-lists-country](https://github.com/InternetHealthReport/crux-top-lists-country) 取得，CC BY-SA 4.0）。它只有「前 1000、前 5000」这样的档位，同档平台并列，按名称排序。
 - 成立年份来自 Wikidata（CC0）。
-- 没有核实到的内容一律留空，网页显示「未确认」。支付方式、限额、到账时间大多还没有核实，也没有任何预设的评分。
-- 秘鲁的官方名册当时无法读取，所以没有秘鲁平台。
+- iPhone 应用来自各国 App Store 公开接口，只收能对上持牌主体或品牌的。评分标明来源和日期，少于 10 个评分的不显示分数，也不写进结构化数据。
+- 英国处罚记录来自 Gambling Commission 公开记录，从 2024 年 1 月起，按牌照账号对应到平台。12 个月内有处罚的平台，安全分扣 10 分。
+- 没有核实到的内容一律留空，网页显示「未确认」。180 条里有 36 条写了支付方式，限额、到账时间大多还没有核实，也没有任何预设的用户评分。
 - 命令可以反复运行：在后台改过的资料不会被覆盖，名册里消失的平台会下架，不改国家级别。
-- 名册更新后，把各国名册下载到一个目录，运行 `python tools/build_operators.py 目录` 重新生成 `src/main/resources/data/operators.json`，再打包和导入。
+- 名册更新后，把各国名册下载到一个目录，先运行 `python tools/fetch_sources.py 目录 apps` 更新应用资料（接口限速，约需十几分钟），再运行 `python tools/build_operators.py 目录` 重新生成 `src/main/resources/data/operators.json`，再打包和导入。
 
 其余内容在「运营后台 → 录入平台」补充。平台信息全站共用；牌照、限额、优惠、热度按国家分开。
 
@@ -114,7 +126,7 @@ SEO 的关键词、网址规则和上线步骤见 [docs/seo.md](docs/seo.md)。
     java -jar target/app.jar import
     java -jar target/app.jar --server.port=8789
 
-新库所有国家都是 L1，看不到平台。只在这个本机库里可以直接改：`UPDATE countries SET lv=2 WHERE code IN ('GB','IE','FR','MX','CO','XX');`
+新库所有国家都是 L1，看不到平台。只在这个本机库里可以直接改：`UPDATE countries SET lv=2 WHERE code IN ('GB','IE','FR','MX','CO','PE','XX');`
 
 ## 上线前必须知道
 

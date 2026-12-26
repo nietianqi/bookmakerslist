@@ -17,7 +17,7 @@ const WIDE = WEB ? matchMedia('(min-width:901px)') : { matches: false };       /
 if (WEB) WIDE.addEventListener('change', () => { F.open = undefined; if (D && ['operators', 'best'].includes(route()[0])) render(true); });
 const F = { ...F0, sort: 'vis' };       // 目录筛选
 let rateDraft = {}, rateErr = '', aux = { key: '', d: null }, bizMonth = new Date().toISOString().slice(0, 7), dealOp = '';
-let query = '', code = 200, step = 1, draft = {}, postDraft = {}, postErr = '', fileErr = '', dep = null;
+let lead = {}, leadErr = '', leadDone = false, query = '', code = 200, step = 1, draft = {}, postDraft = {}, postErr = '', fileErr = '', dep = null;
 
 // ---------- 工具 ----------
 const $ = id => document.getElementById(id);
@@ -62,13 +62,23 @@ async function api(path, body) {
 const errTxt = e => e[0] === 'r' && e !== 'required' ? t('blocked', { r: t(e) }) : t(e);
 const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3600); };
 
+// 语言：网站首页由服务端按浏览器语言跳转。直接打开某个语言的链接时不强行跳走，只提示有母语版本；手动选过语言后不再提示
+const saved = () => /(?:^|; )lang=(zh|en|es|fr)(?:;|$)/.exec(document.cookie)?.[1];
+const keepLang = l => { document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`; $('hint').hidden = true; };
+function hint() {
+  const own = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => LANGS.some(x => x[0] === l)), v = route()[0], e = $('hint');
+  e.hidden = !own || own === S.lang || !!saved() || v === 't' || v === 'none' || STAFF.includes(v); if (e.hidden) return;
+  const i = LANGS.findIndex(l => l[0] === own); e.lang = LANGS[i][2]; e.setAttribute('role', 'region'); e.setAttribute('aria-label', STR.language[i]);
+  e.innerHTML = `<p>${STR.hintHas[i]}</p><div class="row"><a class="btn sm main" href="${url(R, own)}" data-lang="${own}" hreflang="${LANGS[i][2]}">${STR.hintGo[i]}</a><button class="btn sm" id="hint-no" data-a="stay">${STR.hintNo[i]}</button></div>`;
+}
+
 // 评分：公式与业务文档第 06 章一致
 function score(o) {
   if (!o.s) return { rows: [], few: false, total: null };
   const few = o.nc < 5, keys = Object.keys(WEIGHTS).filter(k => !(few && k === 'comp'));
   const base = keys.reduce((a, k) => a + WEIGHTS[k], 0);
   const rows = keys.map(k => { const w = WEIGHTS[k] * 100 / base; return { k, w, pct: o.s[k], pts: w * o.s[k] / 100 }; });
-  const total = Math.max(0, rows.reduce((a, r) => a + r.pts, 0) - (o.pen ? 10 : 0));
+  const total = Math.max(0, rows.reduce((a, r) => a + r.pts, 0) - (punished(o) ? 10 : 0));
   return { rows, few, total: o.np < 20 ? null : Math.round(total * 10) / 10 };
 }
 const band = v => v >= 80 ? 'high' : v >= 60 ? 'mid' : 'low';
@@ -103,7 +113,7 @@ const cmpBtn = (o, c = 'sm') => `<button class="btn ${c} ${S.cmp.includes(o.id) 
 const findBox = () => `<form class="find" id="find" role="search" action="${url('search')}"><label class="vh" for="q">${t('search')}</label><input id="q" name="q" type="search" autocomplete="off" placeholder="${t('searchPh')}" value="${esc(query)}"><button class="btn main">${t('search')}</button></form>`;
 const opt = (v, label, cur) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${label}</option>`;
 
-const PAYS = { visa: 'Visa', mastercard: 'Mastercard', paypal: 'PayPal', applepay: 'Apple Pay', googlepay: 'Google Pay', skrill: 'Skrill', neteller: 'Neteller', trustly: 'Trustly', paysafecard: 'paysafecard', spei: 'SPEI', oxxo: 'OXXO', yape: 'Yape', pagoefectivo: 'PagoEfectivo', pse: 'PSE', nequi: 'Nequi', efecty: 'Efecty', astropay: 'AstroPay', bancolombia: 'Bancolombia' };
+const PAYS = { visa: 'Visa', mastercard: 'Mastercard', paypal: 'PayPal', applepay: 'Apple Pay', googlepay: 'Google Pay', skrill: 'Skrill', neteller: 'Neteller', trustly: 'Trustly', paysafecard: 'paysafecard', spei: 'SPEI', oxxo: 'OXXO', yape: 'Yape', plin: 'Plin', pagoefectivo: 'PagoEfectivo', pse: 'PSE', nequi: 'Nequi', daviplata: 'DaviPlata', efecty: 'Efecty', astropay: 'AstroPay', bancolombia: 'Bancolombia' };
 const payName = k => k === 'bank' ? t('bankT') : PAYS[k] || k;
 const langName = l => { try { return fmt('DisplayNames', { type: 'language' }).of(l); } catch { return l; } };
 const curName = c => { try { return `${c} · ${fmt('DisplayNames', { type: 'currency' }).of(c)}`; } catch { return c; } };
@@ -116,6 +126,12 @@ const goBtn = (o, src, cls = 'sm', ad) => lv() < 3 ? '' : `<a class="btn main ${
 const vis = o => mk(o).vis || 0, byPop = () => D.ops.some(o => mk(o).pop);       // 有热度分档的国家一律按分档排，不和估算访问量混用
 const heat = o => byPop() ? -(mk(o).pop || 1e9) : vis(o), byHeat = (a, b) => heat(b) - heat(a) || a.name.localeCompare(b.name);
 const heatTxt = o => byPop() ? mk(o).pop ? t('popT', { n: num(mk(o).pop) }) : t('unknown') : vis(o) ? num(vis(o)) : t('unknown'), heatName = () => t(byPop() ? 'popD' : 'visitsD');
+// 应用资料来自 App Store 公开接口，m.ios = [编号, 名称, 评分, 评分数, 日期]。处罚来自英国公开记录，m.acts 为空数组表示查过没有
+const hasApp = o => o.app || !!mk(o).ios, iosTxt = a => a[2] ? t('iosR', { r: num(a[2]), c: num(a[3]) }) : '';
+const iosBox = a => { const n = t('iosA', { n: esc(a[1]) }); return `${lv() < 3 ? n : `<a href="https://apps.apple.com/${D.page.toLowerCase()}/app/id${+a[0]}" target="_blank" rel="nofollow noopener">${n}</a>`} <span class="small dim">${[iosTxt(a), t('iosD', { d: date(Date.parse(a[4])) })].filter(Boolean).join(S.lang === 'zh' ? '，' : ', ')}</span>`; };
+const acts = o => mk(o).acts || [], fresh = x => Date.now() - Date.parse(x.d) < 365 * 864e5, punished = o => o.pen || acts(o).some(fresh), fined = () => D.page === 'GB' && lv() >= 2 ? list().filter(o => acts(o).length).sort((a, b) => a.name.localeCompare(b.name)) : [];
+const actWhy = x => { const s = x.w.map(w => t('w_' + w)).join(t('andMore')); return s[0].toUpperCase() + s.slice(1); }, actLink = x => `<a href="https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/${+x.id}" target="_blank" rel="nofollow noopener">${t('finL')}</a>`;
+const actRow = x => `<li><div class="row"><b>${cash(x.a)}</b><span class="tag">${t(x.k)}</span><span class="push small dim">${date(Date.parse(x.d))}</span></div><p>${actWhy(x)}${x.j ? ` (${t('joint')})` : ''}</p><p class="small">${actLink(x)}</p></li>`;
 const place = (o, ops) => 1 + ops.filter(x => heat(x) > heat(o)).length;       // 同一档名次相同
 const rankNote = () => byPop() ? t('popP', { d: fmt('DateTimeFormat', { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.parse(D.ops.find(o => mk(o).popAt)?.m.popAt + '-01')) }) : t('topP');
 const top = f => (a, b) => (f(b) ?? -1) - (f(a) ?? -1) || byHeat(a, b), scored = () => D.ops.some(o => score(o).total !== null);
@@ -127,7 +143,7 @@ const offerTxt = o => { const b = mk(o).bonus; return b ? t('offerLead', { a: ca
 
 // 榜单：ad 有值时是广告行，不占名次
 const opRow = (o, n, src = 'list', ad) => `<article class="rk ${ad ? 'ad' : ''}" ${ad ? `data-ad="${ad}"` : ''}><span class="no">${ad ? `<span class="tag p">${t('adTag')}</span>` : n || ''}</span><a class="pic" href="#op-${o.id}" tabindex="-1" aria-hidden="true">${silk(o.silk)}</a>
-  <div class="nm"><h3><a href="#op-${o.id}">${o.name}</a></h3><p class="small dim">${prods(mk(o).prod)}</p>${o.com ? `<p class="small rel">${t(paid(o) ? 'partner' : 'partnerElse')}</p>` : ''}</div>
+  <div class="nm"><h3><a href="#op-${o.id}">${o.name}</a></h3><p class="small dim">${prods(mk(o).prod)}</p>${R === 'best-apps' && mk(o).ios && iosTxt(mk(o).ios) ? `<p class="small">${iosTxt(mk(o).ios)}</p>` : ''}${o.com ? `<p class="small rel">${t(paid(o) ? 'partner' : 'partnerElse')}</p>` : ''}</div>
   <div class="c"><i>${heatName()}</i><b class="num ${byPop() ? 'mid' : ''}">${heatTxt(o)}</b></div><div class="c us"><i>${t('uRate')}</i><span>${userBox(o)}</span></div><div class="c">${!scored() ? `<i>${t('licNo')}</i><span class="small lic">${mk(o).lic}</span>` : `<i>${t('sScore')}</i>` + (score(o).total === null ? `<span class="small dim">${t('noScore')}</span>` : `<b class="num">${num(score(o).total)}</b>`)}</div>
   <div class="act">${goBtn(o, ad ? 'ad' : src, 'sm', ad)}<a class="btn sm ${lv() < 3 ? 'main' : ''}" href="#op-${o.id}">${t('review')}</a><button class="btn sm ${S.cmp.includes(o.id) ? 'on' : ''}" id="cmp-${ad || 'r'}-${o.id}" data-a="cmp" data-v="${o.id}" aria-pressed="${S.cmp.includes(o.id)}" aria-label="${t(S.cmp.includes(o.id) ? 'inCmp' : 'addCmp')}: ${o.name}">${t('compare')}</button></div></article>`;
 const board = (ops, src, ads = [], mid = [], tied = true) => { const rows = ops.map((o, i) => opRow(o, tied ? place(o, ops) : i + 1, src)), at = Math.min(5, rows.length); rows.splice(at, 0, ...mid.map(a => opRow(byId(a.op), 0, src, a.id)));
@@ -146,21 +162,21 @@ const pickF = (id, label, os, cur = '') => `<div class="field"><label for="${id}
 
 // 着陆页：按品类、支付方式、需求筛选。不足 3 家或等于全部平台的页面不让搜索引擎收录
 const licensedNew = () => { const Y = 3 * 365 * 864e5, on = o => mk(o).since && Date.now() - Date.parse(mk(o).since) < Y, n = D.ops.filter(on).length; return n * 2 > D.ops.length ? () => false : on; };       // 超过一半都是新牌照，说明是全国换证，不是新平台
-const LAND_FIT = { new: o => licensedNew()(o) || new Date().getFullYear() - o.year <= 3, apps: o => o.app, live: o => o.stream, fast: o => o.np >= 20 && o.med <= 24 };
+const LAND_FIT = { new: o => licensedNew()(o) || new Date().getFullYear() - o.year <= 3, apps: hasApp, live: o => o.stream, fast: o => o.np >= 20 && o.med <= 24 };
 const landOps = k => ranked().filter(['sports', 'casino', 'racing', 'poker'].includes(k) ? o => mk(o).prod?.includes(k) : LAND_FIT[k] || (o => mk(o).pays?.includes(k)));
 const landKind = k => LAND[k] ? k : 'pay', landName = k => tidy(fr(LAND[landKind(k)][li()]).replace('{p}', payName(k)).replace('{in}', inC()));
 const landKeys = () => lv() < 2 ? [] : [...C().prod, 'new', 'apps', 'live', 'fast', ...new Set(D.ops.flatMap(o => mk(o).pays || []))];
 const landGood = k => { const n = landOps(k).length; return n >= 3 && n < D.ops.length; };
 const linksTo = (h, a) => a.length ? `<section class="stackv"><h2>${h}</h2><ul class="links">${a.map(([r, l, n]) => `<li><a href="${r}">${l}</a>${n ? ` <span class="small dim">${n}</span>` : ''}</li>`).join('')}</ul></section>` : '';
-const topics = skip => linksTo(t('byTopic'), landKeys().filter(k => k !== skip && landGood(k)).map(k => ['#best-' + k, landName(k), num(landOps(k).length)]));
+const topics = skip => linksTo(t('byTopic'), landKeys().filter(k => k !== skip && landGood(k)).map(k => ['#best-' + k, landName(k), num(landOps(k).length)]).concat(skip !== 'fines' && fined().length ? [['#fines', t('fines'), num(fined().length)]] : []));
 const openC = () => Object.keys(D.countries).filter(c => D.countries[c].lv >= 2 && D.countries[c].count > 0 && lv());
 const lands = () => linksTo(t('byCountry'), openC().filter(c => c !== D.page).map(c => [url('operators', S.lang, c), tc('sitesIn', {}, c), t('nLic', { n: num(D.countries[c].count) })]));
 const explore = skip => { const a = topics(skip) + lands(); return a && `<div class="sec"><div class="wrap half">${a}</div></div>`; };
 const lawful = () => lv() >= 2 && D.ops.length > 0 && !!C().reg;
 // 四语问答取当前语言，并填入 {in}、{reg} 等
 const said = (a, x = {}) => tidy(fr(a[li()]).replace(/\{(\w+)\}/g, (_, k) => ({ in: inC(), reg: regName(), ...x })[k] ?? ''));
-const srcLink = u => `<a class="small" href="${esc(u)}" target="_blank" rel="nofollow noopener">${t('srcAt', { d: date(RULES_AT) })}</a>`;
-const asked = (list, x) => list.map(([q, a]) => [said(q, x), said(a, x)]), ruled = list => list.map(r => [said(r.q), `${said(r.a)} ${srcLink(r.src)}`]);
+const srcLink = (u, at = RULES_AT) => `<a class="small" href="${esc(u)}" target="_blank" rel="nofollow noopener">${t('srcAt', { d: date(at) })}</a>`;
+const asked = (list, x) => list.map(([q, a]) => [said(q, x), said(a, x)]), ruled = list => list.map(r => [said(r.q), `${said(r.a)} ${srcLink(r.src, r.at)}`]);
 function faq() {
   const [v, a] = route(), q = (k, x) => [tc(k + 'Q', x), tc(k + 'A', x)], r = ranked(), rules = RULES[D.page];
   if (v === 'g') return (D.guides.find(g => g.id === a)?.q?.[S.lang] || []).map(p => p.map(x => fr(esc(x))));
@@ -170,6 +186,7 @@ function faq() {
   const check = q('fCheck'), age = q('fAge', { a: C().age }), legal = lawful() ? [q('fLegal', { n: num(D.ops.length), d: lastCheck(), names: names(r) })] : [];
   if (v === 'operators' && lawful()) return [...legal.map(([x, y]) => [LICENSED_Q[D.page] ? said(LICENSED_Q[D.page]) : x, y]), q('fBest'), ...asked(LIST_Q), check, age];
   if (v === 'country') return [...ruled(rules?.law || []), ...legal, age, check];
+  if (v === 'fines') { const f = fined(), x = f.flatMap(o => acts(o).map(a => ({ o, a }))).sort((p, q) => q.a.a - p.a.a)[0]; return x ? asked(FINE_Q, { n: num(f.length), names: f.map(o => o.name).join(t('andMore')), top: `${cash(x.a.a)} (${x.o.name})`, d: lastCheck(f) }) : []; }
   if (v === 'complaints') return rules?.pay ? [...(rules.wait ? ruled([rules.wait]) : []), ...asked(CASE_Q)] : [];
   if (v === 'best') { const ops = landKeys().includes(a) ? landOps(a) : []; return ops.length ? asked(LAND_Q[landKind(a)] || [], { p: payName(a), names: names(ops, 5) }) : []; }
   const o = v === 'op' && byId(a); if (!o) return [];
@@ -232,7 +249,7 @@ const V = {
     <div class="sec ${open ? '' : 'soft'}"><div class="wrap ${rv.length ? 'half' : ''}">${rv.length ? `<section class="stackv">${changes}</section>` : ''}<section class="stackv"><h2>${t('hot')}</h2><ul class="list">${threads().slice(0, 4).map(thRow).join('')}</ul><p><a class="btn" href="#forum">${t('allThreads')}</a></p></section></div></div>${open ? explore() : ''}`;
   },
   operators() {
-    const fit = o => { const m = mk(o); return (!F.prod || m.prod?.includes(F.prod)) && (!F.pay || m.pays?.includes(F.pay)) && (!F.sup || m.langs?.includes(F.sup)) && (!F.cur || m.curs?.includes(F.cur)) && (!F.min || o.r.avg >= +F.min) && (!F.free || !o.com) && (!F.fast || (o.np >= 20 && o.med <= 24)) && (!F.stream || o.stream) && (!F.app || o.app) && (!F.offer || !!m.bonus); };
+    const fit = o => { const m = mk(o); return (!F.prod || m.prod?.includes(F.prod)) && (!F.pay || m.pays?.includes(F.pay)) && (!F.sup || m.langs?.includes(F.sup)) && (!F.cur || m.curs?.includes(F.cur)) && (!F.min || o.r.avg >= +F.min) && (!F.free || !o.com) && (!F.fast || (o.np >= 20 && o.med <= 24)) && (!F.stream || o.stream) && (!F.app || hasApp(o)) && (!F.offer || !!m.bonus); };
     const ops = list().filter(fit).sort(SORT[F.sort]), ads = p => adsIn(p).filter(a => fit(byId(a.op))), have = k => [...new Set(list().flatMap(o => mk(o)[k] || []))].sort();
     const on = Object.keys(F0).filter(k => k !== 'prod' && F[k]).length, sel = (k, lab, os) => `<div class="field"><label for="f-${k}">${t(lab)}</label><select id="f-${k}" data-f="${k}">${opt('', t('any'), F[k])}${os.map(([v, l]) => opt(v, l, F[k])).join('')}</select></div>`;
     const chk = (k, lab) => `<label class="chk"><input type="checkbox" id="f-${k}" data-f="${k}" ${F[k] ? 'checked' : ''}><span>${t(lab)}</span></label>`;
@@ -269,17 +286,17 @@ const V = {
     const m = mk(o), s = score(o), rc = cases().filter(c => c.op === id), th = threads().filter(x => x.op === id), mx = Math.max(o.prom || 0, o.med || 0) || 1;
     if (dep === null || dep.id !== id + D.page) dep = { id: id + D.page, v: m.bonus ? m.bonus[0] : 0 };
     const rk = ranked(), pos = place(o, rk), known = s.rows.length, ent = m.ent || o.ent, dom = m.dom || o.domain, rv = D.reviews.filter(r => r.op === id), enough = o.np >= 20, wager = m.bonus?.[1];
-    const good = [[enough && o.med <= 24, 'pFast'], [o.tools?.length === 3, 'pTools'], [o.fee === 0, 'pFee'], [o.nc >= 5 && o.s?.comp >= 80, 'pComp'], [o.stream, 'fStream'], [o.app, 'fApp'], [m.pop <= 1000, 'pPop'], [new Date().getFullYear() - o.year >= 20, 'pOld', o.year]], bad = [[enough && o.med > o.prom, 'cSlow'], [o.pen, 'cPen'], [wager >= 5, 'cWager'], [!enough, 'cFew'], [o.tools && o.tools.length < 3, 'cTools'], [o.nc >= 5 && o.s?.comp < 60, 'cComp']];
+    const good = [[enough && o.med <= 24, 'pFast'], [o.tools?.length === 3, 'pTools'], [o.fee === 0, 'pFee'], [o.nc >= 5 && o.s?.comp >= 80, 'pComp'], [o.stream, 'fStream'], [hasApp(o), 'fApp'], [m.pop <= 1000, 'pPop'], [new Date().getFullYear() - o.year >= 20, 'pOld', o.year]], bad = [[enough && o.med > o.prom, 'cSlow'], [punished(o), 'cPen'], [wager >= 5, 'cWager'], [!enough, 'cFew'], [o.tools && o.tools.length < 3, 'cTools'], [o.nc >= 5 && o.s?.comp < 60, 'cComp']];
     const points = (a, c) => `<ul class="pc ${c}">${a.filter(x => x[0]).map(x => `<li>${t(x[1], { n: x[2] || wager })}</li>`).join('')}</ul>`, yn = v => t(v ? 'yes' : v === false ? 'no' : 'unknown');
     return `<div class="pagehead"><div class="wrap ophead">${silk(o.silk)}<div class="stackv"><h1>${tc('hOp', { o: o.name })}</h1><div class="row">${relTag(o)}<span class="tag">${t('licValid')} · ${t('checked', { d: date(m.chk) })}</span></div>
       <div class="row">${goBtn(o, 'op', '')}${cmpBtn(o, '')}<button class="btn ${fol(id) ? 'on' : ''}" id="fol" data-a="fol" data-v="${id}" aria-pressed="${fol(id)}">${t(fol(id) ? 'following' : 'follow')}</button></div>${paid(o) ? `<p class="small">${t('partnerNote')}</p>` : ''}</div>
       <dl class="kpi"><div><dt>${t('rank')}</dt><dd>${pos}<small> / ${rk.length}</small></dd></div><div><dt>${heatName()}</dt><dd>${byPop() ? `<small>${heatTxt(o)}</small>` : heatTxt(o)}</dd></div><div><dt>${t('sScore')}</dt><dd>${s.total === null ? `<small>${t('noScore')}</small>` : num(s.total)}</dd></div></dl></div></div>
     <div class="sec"><div class="wrap two flip"><section class="stackv"><h2>${t('uRate')}</h2>${rated(o) ? `<div class="big"><b>${num(o.r.avg)}</b><span>${stars(o.r.avg)}<br><span class="small dim">${t('nRates', { n: num(o.r.n) })}</span></span></div><div>${[5, 4, 3, 2, 1].map(k => `<div class="bar dist"><span>${k} ★</span><i><u style="width:${o.r['d' + k] / o.r.n * 100}%"></u></i><span class="num">${num(o.r['d' + k])}</span></div>`).join('')}</div>${facts([1, 2, 3, 4, 5].filter(k => o.r['s' + k]).map(k => [t('s_' + k), `${num(o.r['s' + k])} / 5`]))}` : `<p class="note">${t('fewR', { n: o.r.n })}</p>`}</section>
-      <section class="stackv"><h2>${t('prosCons')}</h2><div class="half">${points(good, 'good')}${points(bad, 'bad')}</div><h2 style="margin-top:14px">${t('features')}</h2>${facts([[t('products'), prods(m.prod) || t('unknown')], [t('payW'), (m.pays || []).map(payName).join(' · ') || t('unknown')], [t('curr'), (m.curs || []).join(' · ') || t('unknown')], [t('supLang'), (m.langs || []).map(langName).join(' · ') || t('unknown')], [t('liveS'), yn(o.stream)], [t('appS'), yn(o.app)], [t('support'), yn(o.chat)], [t('founded'), o.year || t('unknown')]])}</section></div></div>
+      <section class="stackv"><h2>${t('prosCons')}</h2><div class="half">${points(good, 'good')}${points(bad, 'bad')}</div><h2 style="margin-top:14px">${t('features')}</h2>${facts([[t('products'), prods(m.prod) || t('unknown')], [t('payW'), (m.pays || []).map(payName).join(' · ') || t('unknown')], [t('curr'), (m.curs || []).join(' · ') || t('unknown')], [t('supLang'), (m.langs || []).map(langName).join(' · ') || t('unknown')], [t('liveS'), yn(o.stream)], [t('appS'), m.ios ? iosBox(m.ios) : yn(o.app)], [t('support'), yn(o.chat)], [t('founded'), o.year || t('unknown')]])}</section></div></div>
     <div class="sec soft"><div class="wrap two"><section class="stackv"><h2>${t('scoreHow')}</h2>
       ${s.total === null ? `<p class="note">${t(known ? 'noScoreP' : 'noData')}</p>` : ''}<div>${s.rows.map(r => `<div class="bar"><span>${t(r.k)}</span><i><u style="width:${r.pct}%"></u></i><span class="num"><b>${num(r.pts)}</b> / ${num(r.w)}</span></div>`).join('')}</div>
-      ${s.few ? `<p class="small dim">${t('redistributed')}</p>` : ''}${o.pen ? `<p class="note bad">${t('penalty')}: <b>−10</b></p>` : ''}<p class="small dim">${t('scoreWarn')} <a href="#method">${t('method')}</a></p></section>
-      <section class="stackv"><h2>${t('licence')}</h2>${facts([[t('regulator'), esc(C().reg)], [t('licNo'), m.lic], [t('entity'), ent], [t('domain'), dom], ...(m.since ? [[t('since'), date(Date.parse(m.since))]] : []), ...(m.src ? [[t('source'), `<a href="${m.src}" target="_blank" rel="nofollow noopener">${t('openSrc')}</a>`]] : [])])}</section></div></div>
+      ${s.few ? `<p class="small dim">${t('redistributed')}</p>` : ''}${punished(o) ? `<p class="note bad">${t('penalty')}: <b>−10</b></p>` : ''}<p class="small dim">${t('scoreWarn')} <a href="#method">${t('method')}</a></p></section>
+      <section class="stackv"><h2>${t('licence')}</h2>${facts([[t('regulator'), esc(C().reg)], [t('licNo'), m.lic], [t('entity'), ent], [t('domain'), dom], ...(m.since ? [[t('since'), date(Date.parse(m.since))]] : []), ...(m.src ? [[t('source'), `<a href="${m.src}" target="_blank" rel="nofollow noopener">${t('openSrc')}</a>`]] : [])])}<p><button class="btn sm" id="fixit" data-a="fix" data-v="${id}">${t('fixIt')}</button></p></section></div></div>${m.acts ? `<div class="sec"><div class="wrap stackv"><h2>${t('record')}</h2>${m.acts.length ? `<ul class="list">${m.acts.map(actRow).join('')}</ul><p><a href="#fines">${t('hFines')}</a></p>` : `<p>${t('recNone')}</p>`}</div></div>` : ''}
     <div class="sec"><div class="wrap two"><section class="stackv"><h2>${t('money')}</h2>
       ${o.prom || enough ? `<div><div class="bar"><span>${t('promised')}</span><i><u style="width:${o.prom / mx * 100}%"></u></i><b>${t('hours', { n: o.prom })}</b></div><div class="bar"><span>${t('reported')}</span><i><u class="${o.med > o.prom ? 'slow' : ''}" style="width:${o.np < 20 ? 0 : o.med / mx * 100}%"></u></i><b>${o.np < 20 ? t('unknown') : t('hours', { n: o.med })}</b></div></div>` : `<p class="note">${t('payUnk')}</p>`}
       <p class="small dim">${t('reports', { n: num(o.np) })}</p>${facts([[t('minDep'), cashQ(m.min)], [t('maxOut'), cashQ(m.max)], [t('fee'), t(o.fee === 0 ? 'none' : 'unknown')], [t('tools'), toolsTxt(o)]])}</section>
@@ -301,7 +318,7 @@ const V = {
   complaints() {
     const cs = cases(), done = cs.filter(c => c.st >= 3), clear = done.filter(c => c.st < 5), ok = clear.filter(c => c.st === 3);
     const how = RULES[D.page]?.pay, tips = ['before', 'withdrawals', 'account'].map(i => D.guides.find(g => g.id === i)).filter(Boolean);
-    return head(tc('hCases'), t('caseLead'), `<p style="margin-top:18px"><a class="btn main" href="#file">${t('fileCase')}</a></p>`) + (how ? `<div class="sec soft"><div class="wrap two"><section class="stackv"><h2>${tc('howCase')}</h2><ol class="how">${how.s[li()].map(x => `<li>${fr(x)}</li>`).join('')}</ol><p>${srcLink(how.src)}</p></section>${linksTo(t('guides'), tips.map(g => ['#g-' + g.id, n4(g.t)]))}</div></div>` : '') + `<div class="sec"><div class="wrap stackv"><h2>${t('cmpl')}</h2>${done.length ? `<p>${t('outcome', { n: done.length, k: clear.length, r: ok.length })}</p>` : ''}${cs.length ? `<ul class="list">${cs.map(caseRow).join('')}</ul>` : `<p class="dim">${t('noneYet')}</p>`}</div></div>${faqBox()}`;
+    return head(tc('hCases'), t('caseLead'), `<p style="margin-top:18px"><a class="btn main" href="#file">${t('fileCase')}</a></p>`) + (how ? `<div class="sec soft"><div class="wrap two"><section class="stackv"><h2>${tc('howCase')}</h2><ol class="how">${how.s[li()].map(x => `<li>${fr(x)}</li>`).join('')}</ol><p>${srcLink(how.src, how.at)}</p>${(how.links || []).map(([u, l]) => `<p><a href="${esc(u)}" target="_blank" rel="nofollow noopener">${l[li()]}</a></p>`).join('')}</section>${linksTo(t('guides'), tips.map(g => ['#g-' + g.id, n4(g.t)]))}</div></div>` : '') + `<div class="sec"><div class="wrap stackv"><h2>${t('cmpl')}</h2>${done.length ? `<p>${t('outcome', { n: done.length, k: clear.length, r: ok.length })}</p>` : ''}${cs.length ? `<ul class="list">${cs.map(caseRow).join('')}</ul>` : `<p class="dim">${t('noneYet')}</p>`}</div></div>${faqBox()}`;
   },
   case(id) {
     const c = cases().find(x => x.id.toLowerCase() === id); if (!c) return blocked(t('notFound'), '');
@@ -341,6 +358,17 @@ const V = {
   country() { return head(C().reg ? tc('tLaw') : tc('yourCountry', { c: cn() }), C().reg ? tc('dLaw') : '') + `<div class="sec"><div class="wrap two"><section class="stackv">${countryBox(1)}</section><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}</section></div></div>${faqBox()}${explore()}`; },
   protect() {
     return head(t('protLead'), t('protP')) + `<div class="sec"><div class="wrap two"><section class="stackv"><h2>${t('p1')}</h2><ol class="how"><li>${t('p1a')}</li><li>${t('p1b')}</li><li>${t('p1c')}</li></ol></section><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}</section></div></div>`;
+  },
+  // 英国监管处罚一览。同一案子涉及两家平台时各列一行，并注明合计
+  fines() {
+    const f = fined(); if (!f.length) return blocked(t('notFound'), '');
+    const rows = f.flatMap(o => acts(o).map(x => [o, x])).sort((a, b) => b[1].d.localeCompare(a[1].d) || a[0].name.localeCompare(b[0].name)), td = (k, h) => `<td data-l="${t(k)}">${h}</td>`;
+    return head(t('hFines'), t('finesP', { d: lastCheck(f) })) + `<div class="sec"><div class="wrap"><table class="stack"><thead><tr>${['opName', 'finD', 'finA', 'finW', 'finL'].map(k => `<th scope="col">${t(k)}</th>`).join('')}</tr></thead><tbody>${rows.map(([o, x]) => `<tr>${td('opName', `<a href="#op-${o.id}">${o.name}</a>`)}${td('finD', date(Date.parse(x.d)))}${td('finA', `<span><b class="num">${cash(x.a)}</b> <span class="small dim">${t(x.k)}${x.j ? `, ${t('joint')}` : ''}</span></span>`)}${td('finW', actWhy(x))}${td('finL', actLink(x))}</tr>`).join('')}</tbody></table></div></div>${faqBox()}${explore('fines')}`;
+  },
+  promo() {
+    const d = lead, f = (id, k, type = 'text', more = '') => `<div class="field"><label for="ld-${id}">${t(k)}</label><input id="ld-${id}" type="${type}" data-w="${id}" value="${esc(d[id] || '')}" ${more}></div>`;
+    return head(t('hPartner'), t('parP')) + `<div class="sec"><div class="wrap two"><section class="stackv"><h2>${t('parT')}</h2><ul class="pc good">${STR.parL[li()].map(x => `<li>${fr(x)}</li>`).join('')}</ul><p class="note">${t('parN')}</p><p><a href="#method">${t('method')}</a></p></section>
+      <section class="stackv"><h2>${t('parF')}</h2>${leadDone ? `<p class="note" role="status">${t('ldDone')}</p>` : `<form id="flead" class="stackv" novalidate><div class="field"><label for="ld-kind">${t('ldKind')}</label><select id="ld-kind" data-w="kind">${['ad', 'aff', 'fix', 'other'].map(k => opt(k, t('ld_' + k), d.kind || 'ad')).join('')}</select></div>${f('company', 'ldCo', 'text', 'maxlength="120" autocomplete="organization"')}${f('site', 'ldSite', 'text', 'maxlength="200" inputmode="url"')}${f('email', 'email', 'email', 'maxlength="200" autocomplete="email"')}<div class="field"><label for="ld-body">${t('ldBody')}</label><textarea id="ld-body" data-w="body" maxlength="3000">${esc(d.body || '')}</textarea></div>${leadErr ? `<p class="err" role="alert">${leadErr}</p>` : ''}<p class="small dim">${t('ldPriv')}</p><div><button class="btn main" id="ld-go">${t('send')}</button></div></form>`}</section></div></div>`;
   },
   method() {
     const mx = Math.max(...Object.values(WEIGHTS));
@@ -383,6 +411,7 @@ const V = {
     return head('广告与佣金', `广告位、合作和流水只看 ${name(D.page)}，用页面顶部切换国家。收入概览和推广效果是全部国家。`, `<div class="row" style="margin-top:14px"><label for="bm">月份</label><input id="bm" type="month" value="${bizMonth}"><a class="btn" href="#admin">返回运营后台</a></div>`) + `
     <div class="sec adm"><div class="wrap stackv">${D.countries[D.page].lv < 3 ? `<p class="note">${name(D.page)}现在是 L${D.countries[D.page].lv}。广告和外链只在 L3 国家显示，可以先录入，升级后自动生效。</p>` : ''}<h2>收入概览</h2>${curs.length ? `<table class="stack"><thead><tr><th>币种</th><th>广告已收</th><th>广告待收</th><th>佣金待确认</th><th>佣金已确认</th><th>佣金已收</th><th>本月已到账</th></tr></thead><tbody>${curs.map(c => `<tr>${td('币种', `<b>${c}</b>`)}${td('广告已收', money(of(B.fees, c, 'paid'), c))}${td('广告待收', money(of(B.fees, c, 'wait'), c))}${td('佣金待确认', money(of(B.sums, c, 'wait'), c))}${td('佣金已确认', money(of(B.sums, c, 'ok'), c))}${td('佣金已收', money(of(B.sums, c, 'paid'), c))}${td('本月已到账', `<b>${money(of(B.fees, c, 'paid') + of(B.sums, c, 'paid'), c)}</b>`)}</tr>`).join('')}</tbody></table>` : '<p class="dim">这个月还没有收入记录。</p>'}
       <p class="small dim">广告费按开始日期计入月份，佣金按入账日期计入。不同币种不合并。</p></div></div>
+    <div class="sec adm" style="padding-top:0"><div class="wrap stackv"><h2>来信</h2>${B.leads.length ? `<ul class="list">${B.leads.map(l => `<li><div class="row"><b>${esc(l.company)}</b><span class="tag ${l.done ? '' : 'p'}">${STR['ld_' + l.kind][0]}${l.done ? ' · 已处理' : ''}</span><span class="push small dim">${name(l.code)} · ${l.lang} · ${new Date(l.at).toLocaleString('zh-CN')}</span></div><p class="small">${esc(l.site || '没有填网址')} · <a href="mailto:${esc(l.email)}">${esc(l.email)}</a></p><p style="overflow-wrap:anywhere;white-space:pre-line">${esc(l.body)}</p><div class="row" style="margin-top:8px">${l.done ? '' : `<button class="btn sm main" id="ld${l.id}" data-a="lead" data-v="${l.id}:done">标记已处理</button>`}<button class="btn sm" id="lx${l.id}" data-a="lead" data-v="${l.id}:del">删除</button></div></li>`).join('')}</ul><p class="small dim">处理完 90 天后自动删除。</p>` : '<p class="dim">还没有来信。访客从页脚的「广告与合作」提交。</p>'}</div></div>
     <div class="sec soft adm"><div class="wrap stackv"><h2>推广效果</h2><p>去重点击：同一访客 24 小时内重复点同一平台只算一次。没有佣金合作的平台也会计数，可以拿来谈合作。</p>${perf.length ? `<div class="scroll"><table class="stack"><thead><tr><th>平台</th><th>国家</th><th>点击</th><th>去重</th><th>注册</th><th>首存</th><th>注册率</th><th>佣金合计</th></tr></thead><tbody>${perf.map(r => `<tr>${td('平台', `<b>${esc(r.name)}</b>${r.deal ? '' : ' <span class="tag">无佣金合作</span>'}`)}${td('国家', name(r.code))}${td('点击', num(r.n))}${td('去重', num(r.u))}${td('注册', num(r.regs))}${td('首存', num(r.ftds))}${td('注册率', r.u ? num(r.regs / r.u * 100) + '%' : '—')}${td('佣金合计', r.s.map(s => money(+s.wait + +s.ok + +s.paid, s.cur)).join('<br>') || '—')}</tr>`).join('')}</tbody></table></div>` : '<p class="dim">这个月还没有点击。</p>'}</div></div>
     <div class="sec adm"><div class="wrap stackv"><h2>广告位：${name(D.page)}</h2><p>确认收款后，到开始日期自动上线，到期自动下线。平台牌照失效或国家降级时也会自动下线。</p>
       ${B.ads.length ? `<div class="scroll"><table class="stack"><thead><tr><th>订单</th><th>位置</th><th>日期</th><th>费用</th><th>状态</th><th>曝光 / 点击</th><th></th></tr></thead><tbody>${B.ads.map(a => { const [s, c] = adSt(a); return `<tr>${td('订单', `<b>A${a.id} ${esc(a.name)}</b>${a.note ? `<br><span class="small dim">${esc(a.note)}</span>` : ''}`)}${td('位置', SL[a.slot])}${td('日期', `${day(a.starts)} 至 ${day(a.ends - 1)}`)}${td('费用', money(a.fee, a.cur))}${td('状态', `<span class="tag ${c}">${s}</span>`)}${td('曝光 / 点击', `${num(a.views)} / ${num(a.clicks)}${a.views ? `<br><span class="small dim">${num(a.clicks / a.views * 100)}%</span>` : ''}`)}<td><div class="row">${a.paid ? '' : `<button class="btn sm main" id="ap${a.id}" data-a="adset" data-v="${a.id}:paid">确认收款</button><button class="btn sm" id="ad${a.id}" data-a="adset" data-v="${a.id}:del">取消</button>`}${a.paid && a.ends > now ? `<button class="btn sm" id="az${a.id}" data-a="adset" data-v="${a.id}:pause">${a.paused ? '恢复' : '暂停'}</button>` : ''}</div></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="dim">还没有广告订单。</p>'}
@@ -438,12 +467,12 @@ const helpList = () => C().help.length ? `<ul class="list">${C().help.map(([n, u
 const blocked = (h, p, status = 404) => (code = status, 1) && head(h, p) + `<div class="sec"><div class="wrap two"><section class="stackv"><h2>${tc('localHelp', { c: cn() })}</h2>${helpList()}<p><a class="btn" href="#protect">${t('protect')}</a></p></section>${lv() ? `<section class="stackv"><h2>${t('guides')}</h2>${guideList()}</section>` : ''}</div></div>`;
 
 // ---------- 路由与国家权限 ----------
-const NEED = { home: 1, best: 2, odds: 1, calcs: 1, calc: 1, country: 1, forum: 1, board: 1, t: 1, new: 1, guides: 1, g: 1, search: 1, mine: 1, signin: 0, signup: 1, operators: 2, op: 2, compare: 2, complaints: 2, case: 2, file: 2, protect: 0, method: 0, admin: 0, biz: 0, edit: 0, sim: 0 };
+const NEED = { home: 1, best: 2, odds: 1, calcs: 1, calc: 1, country: 1, forum: 1, board: 1, t: 1, new: 1, guides: 1, g: 1, search: 1, mine: 1, signin: 0, signup: 1, operators: 2, op: 2, compare: 2, complaints: 2, case: 2, file: 2, protect: 0, method: 0, fines: 2, promo: 1, admin: 0, biz: 0, edit: 0, sim: 0 };
 function route() {
   const i = R.indexOf('-'), full = NEED[R] !== undefined, v = full ? R : R.slice(0, i), arg = full ? undefined : R.slice(i + 1);
   return Object.hasOwn(NEED, v) ? [v, arg] : ['none'];
 }
-const STAFF = ['admin', 'biz', 'edit', 'sim'], PARENT = { op: 'operators', best: 'operators', case: 'complaints', file: 'complaints', t: 'forum', board: 'forum', new: 'forum', g: 'guides', odds: 'calcs', calc: 'calcs' };
+const STAFF = ['admin', 'biz', 'edit', 'sim'], PARENT = { fines: 'operators', op: 'operators', best: 'operators', case: 'complaints', file: 'complaints', t: 'forum', board: 'forum', new: 'forum', g: 'guides', odds: 'calcs', calc: 'calcs' };
 // 生成整页内容。code 是给搜索引擎的状态码：404 不存在，403 本国未开放
 function page() {
   const [v, arg] = route(); code = 200;
@@ -458,7 +487,7 @@ function page() {
     demo: D.demo || staffOnly() ? `<div class="wrap"><span>${D.demo ? `${t('sample')} ${t('simNote')}` : ''}</span>${staffOnly() ? `<a class="push" href="#admin">${t('console')}</a>` : ''}</div>` : '',
     top: `<div class="wrap"><a class="logo" href="#home" aria-label="BookmakersList"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffd23f"/><path d="M8 17l5.5 6L24 9" fill="none" stroke="#0b4a34" stroke-width="4.5"/></svg><span>BookmakersList</span></a><nav aria-label="Main">${['operators', 'compare', 'complaints', 'forum', 'guides', 'protect', 'mine'].filter(can).map(link).join('')}</nav><div class="pick">${lv() ? `<a href="#search" aria-label="${t('search')}" title="${t('search')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12.8 12.8 18 18" stroke="#fff" stroke-width="2"/></svg></a>` : ''}<label class="vh" for="s-c">${t('visitingFrom')}</label><select id="s-c" title="${t('visitingFrom')}">${Object.keys(D.countries).map(c => opt(c, cn(c), D.page)).join('')}</select><label class="vh" for="s-l">${t('language')}</label><select id="s-l" title="${t('language')}">${LANGS.map(l => opt(l[0], l[1], S.lang)).join('')}</select></div></div>`,
     tabs: (lv() >= 2 ? ['home', 'operators', 'complaints', 'forum', 'mine'] : lv() ? ['home', 'guides', 'forum', 'protect', 'mine'] : ['protect', 'method']).map(link).join(''),
-    foot: `<div class="wrap"><span>${t('foot', { n: C().age })}</span>${['operators', 'country', 'guides', 'calcs', 'protect', 'method'].filter(can).map(k => `<a href="#${k}">${k === 'country' ? tc('yourCountry', { c: cn() }) : t(k)}</a>`).join('')}<span class="langs">${LANGS.map(l => `<a href="${pathOf(v === 'none' || v === 't' ? 'home' : R, l[0], S.c)}" hreflang="${l[2]}" lang="${l[2]}">${l[1]}</a>`).join('')}</span></div>`
+    foot: `<div class="wrap"><span>${t('foot', { n: C().age })}</span>${['operators', 'country', 'guides', 'calcs', 'protect', 'method', 'promo'].filter(can).map(k => `<a href="#${k}">${k === 'country' ? tc('yourCountry', { c: cn() }) : t(k)}</a>`).join('')}<span class="langs">${LANGS.map(l => `<a href="${pathOf(v === 'none' || v === 't' ? 'home' : R, l[0], S.c)}" data-lang="${l[0]}" hreflang="${l[2]}" lang="${l[2]}">${l[1]}</a>`).join('')}</span></div>`
   };
   for (const k in out) out[k] = linked(out[k]);
   return { ...out, h1: h1.replace(/<[^>]*>/g, ''), trail };
@@ -466,7 +495,7 @@ function page() {
 
 // ---------- 搜索引擎信息 ----------
 let BASE = '', OPEN = false;       // 正式网址；未配置或演示环境时整站不收录
-const NEUTRAL = ['guides', 'g', 'method', 'odds', 'calcs', 'calc', 'forum'];       // 内容与国家无关的页面，只收录国际版，避免各国重复
+const NEUTRAL = ['promo', 'guides', 'g', 'method', 'odds', 'calcs', 'calc', 'forum'];       // 内容与国家无关的页面，只收录国际版，避免各国重复
 function canonC(r) {
   const i = r.indexOf('-'), v = NEED[r] === undefined ? r.slice(0, i) : r, a = r.slice(i + 1);
   if (NEUTRAL.includes(v) || (v === 'board' && a !== 'bRate') || (v === 'protect' && !C().help.length)) return 'XX';
@@ -479,14 +508,14 @@ function worth(r) {       // 内容够不够让搜索引擎收录
     case 'operators': return lawful(); case 'country': return !!C().reg; case 'best': return landKeys().includes(a) && landGood(a); case 'op': return !!byId(a);
     case 'complaints': return cases().length > 0 || !!RULES[D.page]?.pay; case 'case': return cases().some(c => c.id.toLowerCase() === a && !c.mine);
     case 'forum': return threads().length > 0; case 'board': return threads().some(x => x.b === a); case 't': return threads().some(x => x.id === a && x.p[0].st === 'ok');
-    case 'g': return D.guides.some(g => g.id === a); case 'guides': case 'method': case 'odds': case 'calcs': case 'protect': return true; case 'calc': return Object.hasOwn(CALC, a);
+    case 'g': return D.guides.some(g => g.id === a); case 'fines': return fined().length > 0; case 'promo': case 'guides': case 'method': case 'odds': case 'calcs': case 'protect': return true; case 'calc': return Object.hasOwn(CALC, a);
     default: return false;
   }
 }
 function meta(h1) {
   const [v, a] = route(), n = num(D.ops.length), ok = D.ops.length, o = v === 'op' && byId(a), m = o && mk(o), g = v === 'g' && D.guides.find(x => x.id === a), th = v === 't' && threads().find(x => x.id === a);
-  const x = { n, d: ok ? lastCheck() : '', ...(v === 'board' ? { b: t(a) } : {}), ...(o ? { o: o.name, e: m.ent || o.ent, lic: m.lic, dom: m.dom || o.domain } : {}) }, k = code !== 200 ? '' : v === 'home' ? D.page === 'XX' ? 'tIntl' : 'tHome' : v === 'operators' && ok ? 'tOps' : o ? 'tOp' : v === 'country' && C().reg ? 'tLaw' : { protect: 'tProt', guides: 'tGuides', calcs: 'tCalcs', odds: 'tOdds', forum: 'tForum', complaints: 'tCases', board: 'tBoard' }[v] || '';
-  const dk = { home: 'dHome', operators: ok && 'dOps', op: 'dOp', country: 'dLaw', complaints: 'dCases', forum: 'dForum', board: 'dForum', guides: 'dGuides', odds: 'oddsP', calcs: 'calcsP', protect: 'protP', method: 'methP' }[v], cal = v === 'calc' && code === 200 && CALC[a];
+  const x = { n, d: ok ? lastCheck() : '', ...(v === 'board' ? { b: t(a) } : {}), ...(o ? { o: o.name, e: m.ent || o.ent, lic: m.lic, dom: m.dom || o.domain } : {}) }, k = code !== 200 ? '' : v === 'home' ? D.page === 'XX' ? 'tIntl' : 'tHome' : v === 'operators' && ok ? 'tOps' : o ? 'tOp' : v === 'country' && C().reg ? 'tLaw' : { protect: 'tProt', guides: 'tGuides', calcs: 'tCalcs', odds: 'tOdds', forum: 'tForum', complaints: 'tCases', board: 'tBoard', fines: 'tFines', promo: 'tPartner' }[v] || '';
+  const dk = { home: 'dHome', operators: ok && 'dOps', op: 'dOp', country: 'dLaw', complaints: 'dCases', forum: 'dForum', board: 'dForum', guides: 'dGuides', odds: 'oddsP', calcs: 'calcsP', protect: 'protP', method: 'methP', fines: 'dFines', promo: 'dPartner' }[v], cal = v === 'calc' && code === 200 && CALC[a];
   const title = (cal ? c4(cal.t) : g ? n4(g.m || g.t) : v === 'best' && landKeys().includes(a) ? `${h1} ${new Date().getFullYear()}` : k ? tc(k, x, v === 'protect' && canonC(R) === 'XX' ? 'XX' : D.page) : h1) || 'BookmakersList', best = v === 'best' && landOps(a), clip = s => s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, '') + '…' : s;
   const desc = code !== 200 ? '' : cal ? clip(c4(cal.p)) : g ? clip(g.p ? n4(g.p) : n4(g.s).join(' ')) : th ? esc(clip(th.p[0].txt.replace(/\s+/g, ' '))) : best ? tc('dLand', { h: h1, n: num(best.length), d: best.length ? lastCheck(best) : '' }) : dk ? clip(tc(dk, x)) : v === 'case' ? clip(`${h1}. ${tc('dCases', x)}`) : '';
   return { title: title.length <= 52 ? `${title} | BookmakersList` : title, desc, index: OPEN && code === 200 && worth(R), canon: BASE + url(R, S.lang, code === 200 ? canonC(R) : S.c) };
@@ -527,8 +556,8 @@ globalThis.ssrPage = json => {
 };
 // 站点地图：只列出允许收录、且规范网址就是自己的页面
 globalThis.ssrMap = json => {
-  const q = JSON.parse(json); reset(q); const last = r => { const v = r.split('-')[0], id = r.slice(v.length + 1), ops = v === 'op' ? [byId(id)] : v === 'best' ? landOps(id) : v === 'operators' ? D.ops : []; return ops.length ? Math.max(...ops.map(o => mk(o).chk)) : v === 't' ? threads().find(x => x.id === id).p.at(-1).at : v === 'case' ? cases().find(c => c.id.toLowerCase() === id).ev.at(-1)[1] : (v === 'country' || v === 'complaints') && RULES[D.page] ? RULES_AT : 0; };
-  return JSON.stringify(['home', 'operators', ...landKeys().map(k => 'best-' + k), ...ranked().map(o => 'op-' + o.id), 'country', 'protect', 'method', 'calcs', 'odds', ...CALC_KEYS.map(k => 'calc-' + k), 'guides', ...D.guides.map(g => 'g-' + g.id), 'complaints', ...cases().map(c => 'case-' + c.id.toLowerCase()), 'forum', ...D.boards.map(b => 'board-' + b), ...threads().map(x => 't-' + x.id)]
+  const q = JSON.parse(json); reset(q); const last = r => { const v = r.split('-')[0], id = r.slice(v.length + 1), ops = v === 'op' ? [byId(id)] : v === 'best' ? landOps(id) : v === 'fines' ? fined() : v === 'operators' ? D.ops : []; return ops.length ? Math.max(...ops.map(o => mk(o).chk)) : v === 't' ? threads().find(x => x.id === id).p.at(-1).at : v === 'case' ? cases().find(c => c.id.toLowerCase() === id).ev.at(-1)[1] : (v === 'country' || v === 'complaints') && RULES[D.page] ? RULES_AT : 0; };
+  return JSON.stringify(['home', 'operators', ...landKeys().map(k => 'best-' + k), ...ranked().map(o => 'op-' + o.id), 'fines', 'country', 'protect', 'method', 'promo', 'calcs', 'odds', ...CALC_KEYS.map(k => 'calc-' + k), 'guides', ...D.guides.map(g => 'g-' + g.id), 'complaints', ...cases().map(c => 'case-' + c.id.toLowerCase()), 'forum', ...D.boards.map(b => 'board-' + b), ...threads().map(x => 't-' + x.id)]
     .filter(r => OPEN && worth(r) && canonC(r) === D.page).map(r => [BASE + url(r), last(r)]));
 };
 
@@ -538,7 +567,7 @@ function render(keep) {
   document.documentElement.lang = tag();
   for (const k of ['main', 'demo', 'top', 'tabs', 'foot']) $(k).innerHTML = p[k];
   document.querySelector('title').innerHTML = m.title; document.querySelector('link[rel=canonical]')?.setAttribute('href', m.canon);
-  seen();
+  seen(); hint();
   if (keep) { scrollTo(0, y); if (fid) $(fid)?.focus({ preventScroll: true }); } else { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 // 站内跳转。离开前记下滚动位置，后退时恢复
@@ -547,7 +576,7 @@ function hop(lang, c) { const r = R.startsWith('t-') && lang !== S.lang ? 'forum
 async function moved(keep, y) {
   const p = parsePath(location.pathname) || { lang: S.lang, c: S.c, route: 'none' }, far = p.lang !== S.lang || p.c !== S.c, was = R;
   if (p.c !== S.c) { Object.assign(F, F0); rateDraft = {}; draft.op = ''; step = 1; }
-  S.lang = p.lang; S.c = p.c; R = p.route; postErr = fileErr = authErr = rateErr = ''; if (R !== was && !/^(new$|t-)/.test(R)) postDraft = {};
+  S.lang = p.lang; S.c = p.c; R = p.route; if (R !== was) { leadErr = ''; leadDone = false; } postErr = fileErr = authErr = rateErr = ''; if (R !== was && !/^(new$|t-)/.test(R)) postDraft = {};
   if (far) await load(keep); else { if (D) await more(); render(keep); }
   if (y !== undefined) scrollTo(0, y);
 }
@@ -610,6 +639,9 @@ const act = {
   convs(v) { const [op, to] = v.split(':'); return put('admin/conv', { op, month: bizMonth, to }, '已批量更新'); },
   async sim(ev) { const r = await api('demo/convert', { click: route()[1], event: ev }); toast(t(r.error || (r.new ? 'simOk' : 'simDup'))); await more(true); render(true); },
   async copy(id) { const e = $(id); e.select(); try { await navigator.clipboard.writeText(e.value); toast('已复制'); } catch { toast('已选中，请按 Ctrl+C 复制'); } },
+  fix(id) { const o = byId(id); lead = { ...lead, kind: 'fix', body: lead.body || `${plain(o.name)} (${cn()}): ` }; leadDone = false; return go('promo'); },
+  lead(v) { const [id, d] = v.split(':'); return put('admin/lead', { id: +id, do: d }, d === 'del' ? '已删除' : '已标记处理'); },
+  stay() { keepLang(S.lang); },
   back() { step--; fileErr = ''; render(true); },
   async logout() { await put('logout', {}); go('home'); },
   mycase(v) { const [id, d] = v.split(':'); return put('mycase', { id, do: d }); },
@@ -627,14 +659,15 @@ const once = async fn => { if (busy) return; busy = true; try { await fn(); } fi
 if (WEB) {
 document.addEventListener('click', e => {
   const l = e.target.closest('a[href]');
-  if (l && !l.target && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && l.origin === location.origin && parsePath(l.pathname)) { e.preventDefault(); history.replaceState({ y: scrollY }, ''); if (l.href !== location.href) history.pushState(null, '', l.href); return void moved(); }
+  if (l && !l.target && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && l.origin === location.origin && parsePath(l.pathname)) { e.preventDefault(); if (l.dataset.lang) keepLang(l.dataset.lang); history.replaceState({ y: scrollY }, ''); if (l.href !== location.href) history.pushState(null, '', l.href); return void moved(); }
   const b = e.target.closest('[data-a]'); if (b) once(() => act[b.dataset.a](b.dataset.v)); });
 document.addEventListener('change', async e => {
   const x = e.target, v = x.type === 'checkbox' ? x.checked : x.value;
-  if (x.id === 's-l') return hop(v, S.c);
+  if (x.id === 's-l') { keepLang(v); return hop(v, S.c); }
   if (x.id === 's-c') return hop(S.lang, v);
   if (x.dataset.lv) { const to = +v, was = D.countries[x.dataset.lv].lv; return put('admin/level', { code: x.dataset.lv, lv: to }, to < was ? '已降级并生效' : '已提交，等待另一位管理员批准'); }
   if (x.dataset.u) { auth[x.dataset.u] = v; return; }
+  if (x.dataset.w) { lead[x.dataset.w] = v; return; }
   if (x.dataset.r) { rateDraft[x.dataset.r] = v; return; }
   if (x.id === 'bm') { if (v) bizMonth = v; await more(); return render(true); }
   if (x.id === 'dl-op') { dealOp = v; return render(true); }
@@ -651,7 +684,7 @@ document.addEventListener('input', e => {
   if (x.dataset.calc) { const k = x.dataset.calc; if (k === 'v' || k === 's') { calc[k] = x.value; $('odds-out').innerHTML = oddsOut(); } else { calc.m[k] = x.value; $('mg-out').innerHTML = marginOut(); } }
   else if (x.dataset.tool && x.dataset.tool !== 'y') { const k = route()[1], [, f, i] = /^([a-z])(\d*)$/.exec(x.dataset.tool); if (i) tool[k].legs[i][f === 'o' ? 0 : 1] = x.value; else tool[k][f] = x.value; $('tl-out').innerHTML = calcOut(k); }
   else if (x.id === 'dep') { dep.v = +x.value; const c = offerCalc(mk(byId(route()[1]))); $('olead').textContent = c.lead; $('ocalc').textContent = c.calc; }
-  else if (x.type !== 'checkbox' && x.dataset.d) draft[x.dataset.d] = x.value; else if (x.dataset.r === 'body') rateDraft.body = x.value; else if (x.dataset.p) postDraft[x.dataset.p] = x.value; else if (x.dataset.u) auth[x.dataset.u] = x.value;
+  else if (x.type !== 'checkbox' && x.dataset.d) draft[x.dataset.d] = x.value; else if (x.dataset.w) lead[x.dataset.w] = x.value; else if (x.dataset.r === 'body') rateDraft.body = x.value; else if (x.dataset.p) postDraft[x.dataset.p] = x.value; else if (x.dataset.u) auth[x.dataset.u] = x.value;
 });
 document.addEventListener('submit', e => { e.preventDefault(); once(() => submit(e.target)); });
 document.addEventListener('toggle', e => { if (e.target.id === 'filt') F.open = e.target.open; }, true);
@@ -666,6 +699,10 @@ async function submit(f) {
     const v = f.elements, r = await api(id === 'fin' ? 'login' : 'register', { email: v.email.value, password: v.password.value, ...(id === 'fup' ? { name: v.name.value, country: v.country.value, age: v.age.checked } : {}) });
     if (r.error) { authErr = errTxt(r.error); const age = v.age?.checked; render(true); if (age) $('a-age').checked = true; return; }
     auth = {}; authErr = ''; await load(true); go('mine'); return;
+  }
+  if (id === 'flead') {
+    const miss = [['company', 'ldCo'], ['email', 'email'], ['body', 'ldBody']].find(([k]) => !lead[k]?.trim()), r = miss ? {} : await api('lead', { kind: 'ad', ...lead });
+    leadErr = miss ? `${t(miss[1])}: ${t('required')}` : r.error ? errTxt(r.error) : ''; if (!leadErr) { lead = {}; leadDone = true; } render(true); return leadErr && miss ? $('ld-' + miss[0]).focus() : undefined;
   }
   if (id === 'frate') {
     const d = rateDraft, b = { op: f.dataset.t, stars: +d.stars || 0, body: d.body || '' }; for (let k = 1; k < 6; k++) if (d['s' + k]) b['s' + k] = +d['s' + k];

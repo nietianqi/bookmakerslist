@@ -39,14 +39,16 @@ public class PageController {
   }
 
   @EventListener(ApplicationReadyEvent.class)
-  void warm() { Thread.ofVirtual().start(() -> { try { for (var l : LANGS) for (var c : List.of("XX", "GB")) render("/" + l + "/" + cc(c), access.guest(c, c, l, false)); } catch (RuntimeException e) { LOG.error("页面预热失败", e); } }); }
+  void warm(ApplicationReadyEvent e) { if (e.getArgs().length > 0 && !e.getArgs()[0].startsWith("--")) return;   // 一次性命令不需要预热
+    Thread.ofVirtual().start(() -> { try { for (var l : LANGS) for (var c : List.of("XX", "GB")) render("/" + l + "/" + cc(c), access.guest(c, c, l, false)); } catch (RuntimeException x) { LOG.error("页面预热失败", x); } }); }
 
   private static String cc(String code) { return code.equals("XX") ? "intl" : code.toLowerCase(Locale.ROOT); }
 
-  /** 首页按浏览器语言和访问地转到对应版本。 */
+  /** 首页按访客上次手动选的语言、浏览器语言和访问地转到对应版本。带语言的网址不自动跳转，由前端提示切换，否则搜索引擎抓不到其他语言。 */
   @GetMapping("/")
-  public ResponseEntity<Void> root(HttpServletRequest q) { return ResponseEntity.status(302).header("Vary", "Accept-Language").location(URI.create("/" + lang(q) + "/" + cc(access.context(q).here()))).build(); }
+  public ResponseEntity<Void> root(HttpServletRequest q) { return ResponseEntity.status(302).header("Vary", "Accept-Language, Cookie").header("Cache-Control", "no-store").location(URI.create("/" + lang(q) + "/" + cc(access.context(q).here()))).build(); }
   private static String lang(HttpServletRequest q) {
+    if (q.getCookies() != null) for (var c : q.getCookies()) if (c.getName().equals("lang") && LANGS.contains(c.getValue())) return c.getValue();
     if (q.getHeader("Accept-Language") != null) for (var l : java.util.Collections.list(q.getLocales())) if (LANGS.contains(l.getLanguage())) return l.getLanguage();
     return "en";
   }

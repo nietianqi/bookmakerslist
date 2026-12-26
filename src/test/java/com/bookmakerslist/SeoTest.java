@@ -37,7 +37,7 @@ class SeoTest {
 
   @BeforeEach
   void reset() throws Exception {
-    for (var t : List.of("conversions", "clicks", "ads", "deals", "ratings", "case_events", "cases", "posts", "threads", "follows", "level_requests", "sessions", "users", "corrections", "fakes", "listings", "operators", "audit", "hits")) db.run("DELETE FROM " + t);
+    for (var t : List.of("conversions", "clicks", "ads", "deals", "ratings", "case_events", "cases", "posts", "threads", "follows", "level_requests", "sessions", "users", "corrections", "fakes", "listings", "operators", "audit", "hits", "leads")) db.run("DELETE FROM " + t);
     assertTrue(demo.seed()); db.run("UPDATE countries SET lv=2 WHERE code='XX'"); ssr.clear();
   }
 
@@ -66,6 +66,12 @@ class SeoTest {
   @Test void 状态码与跳转() throws Exception {
     assertEquals("/es/mx", get("MX", "/", "Accept-Language", "es-MX,en;q=0.5").headers().firstValue("Location").orElse("").replaceFirst("^http://[^/]+", ""));
     assertEquals("/en/intl", get("ZZ", "/").headers().firstValue("Location").orElse("").replaceFirst("^http://[^/]+", ""));
+    for (var c : List.of(List.of("fr-CA,fr;q=0.9,en;q=0.5", "", "/fr/intl"), List.of("zh-TW,zh;q=0.9", "", "/zh/intl"), List.of("de-DE,es;q=0.4,en;q=0.3", "", "/es/intl"), List.of("ja", "", "/en/intl"), List.of("en-US", "lang=zh", "/zh/intl"), List.of("es", "lang=xx", "/es/intl"))) {   // 手动选过的语言优先，其次浏览器语言
+      var r = get("ZZ", "/", "Accept-Language", c.get(0), "Cookie", c.get(1).isEmpty() ? "a=b" : c.get(1)); assertEquals(302, r.statusCode()); assertTrue(r.headers().firstValue("Location").orElse("").endsWith(c.get(2)), c.toString());
+      assertEquals("Accept-Language, Cookie", r.headers().firstValue("Vary").orElse("")); assertEquals("no-store", r.headers().firstValue("Cache-Control").orElse(""));
+    }
+    assertEquals(200, get("ZZ", "/es/intl", "Accept-Language", "zh-CN").statusCode(), "带语言的网址不能自动跳走，否则搜索引擎抓不到");
+    assertTrue(get("ZZ", "/en/intl/advertise").headers().firstValue("X-Robots-Tag").isEmpty()); assertTrue(get("GB", "/en/gb/advertise").body().contains("rel=\"canonical\" href=\"" + SITE + "/en/intl/advertise\""));
     for (var p : Map.of("/es/gb/betting-sites", "/es/gb/casas-de-apuestas", "/en/gb/", "/en/gb").entrySet()) { var r = get("GB", p.getKey()); assertEquals(301, r.statusCode(), p.getKey()); assertTrue(r.headers().firstValue("Location").orElse("").endsWith(p.getValue()), p.getKey()); }
     for (var p : List.of("/en/gb/nope", "/en/zz", "/en/xx", "/en/GB", "/en/gb/reviews/nope", "/en/gb/betting-sites/nope", "/en/gb/forum/999999")) { var r = get("GB", p); assertEquals(404, r.statusCode(), p); assertTrue(r.headers().firstValue("X-Robots-Tag").orElse("").startsWith("noindex"), p); }
     var x = get("GB", "/en/gb/%3Cscript%3Ealert(1)%3C/script%3E"); assertEquals(404, x.statusCode()); assertFalse(x.body().contains("<script>alert"));
@@ -115,13 +121,18 @@ class SeoTest {
   @Test void 导入平台资料_可重复_不覆盖后台修改_不改级别() throws Exception {
     for (var t : List.of("conversions", "clicks", "ads", "deals", "ratings", "case_events", "cases", "posts", "threads", "follows", "listings", "operators")) db.run("DELETE FROM " + t);
     var levels = db.all("SELECT code, lv FROM countries ORDER BY code").toString();
-    assertTrue(data.run().contains("新增 136 条，更新 0 条")); assertTrue(data.run().contains("新增 0 条，更新 136 条"));
+    assertTrue(data.run().contains("新增 180 条，更新 0 条")); assertTrue(data.run().contains("新增 0 条，更新 180 条"));
     for (var l : db.all("SELECT op, code, info FROM listings")) { var i = db.read(l.get("info")); String at = l.get("op") + " " + l.get("code"); assertTrue(((String) i.get("src")).startsWith("https://"), at); assertNotNull(i.get("lic"), at); for (var k : List.of("pay", "comp", "terms", "prot", "trans", "med", "vis")) assertNull(i.get(k), at + " 不应有未经核实的 " + k); }
     db.run("UPDATE listings SET info=JSON_SET(JSON_REMOVE(info,'$.auto'),'$.lic','EDITED') WHERE op='bet365' AND code='GB'");
     db.run("INSERT INTO operators VALUES('gone','Gone','gone.example','{\"auto\":true}')"); db.run("INSERT INTO listings VALUES('gone','GB',true,0,'{\"auto\":true}')");
-    var msg = data.run(); assertTrue(msg.contains("更新 135 条，保留后台修改 1 条") && msg.contains("已下架 gone GB"), msg);
+    var msg = data.run(); assertTrue(msg.contains("更新 179 条，保留后台修改 1 条") && msg.contains("已下架 gone GB"), msg);
     assertEquals("EDITED", db.read(db.one("SELECT info FROM listings WHERE op='bet365' AND code='GB'").get("info")).get("lic")); assertEquals(false, db.one("SELECT valid FROM listings WHERE op='gone'").get("valid"));
     assertEquals(levels, db.all("SELECT code, lv FROM countries ORDER BY code").toString()); ssr.clear();
     var h = get("ZZ", "/en/gb/reviews/bet365").body(); assertTrue(h.contains("EDITED")); assertFalse(h.contains("aggregateRating"), "没有真实评分就不能输出评分标记");
+    assertTrue(h.contains("regulatory-action/detail/224"), "处罚记录要附官方链接"); assertFalse(h.contains("apps.apple.com"), "L2 国家不放应用下载链接"); assertTrue(h.contains("App Store"));
+    var fines = get("ZZ", "/en/gb/fines"); assertEquals(200, fines.statusCode()); assertTrue(fines.headers().firstValue("X-Robots-Tag").isEmpty()); assertTrue(fines.body().contains("£10,000,000")); assertTrue(get("ZZ", "/sitemap-en-gb.xml").body().contains("/en/gb/fines"));
+    assertEquals(404, get("ZZ", "/en/ie/fines").statusCode(), "只有英国有处罚记录");
+    db.run("UPDATE countries SET lv=2 WHERE code='PE'"); ssr.clear(); var pe = get("ZZ", "/es/pe/casas-de-apuestas"); assertEquals(200, pe.statusCode()); assertTrue(pe.body().contains("Apuesta Total")); assertFalse(pe.body().contains("bacanbet"), "被暂停授权的平台不收录");
+    assertTrue(get("ZZ", "/es/pe/reclamaciones").body().contains("DS_N005_2023_MINCETUR.pdf")); db.run("UPDATE countries SET lv=1 WHERE code='PE'"); ssr.clear();
   }
 }

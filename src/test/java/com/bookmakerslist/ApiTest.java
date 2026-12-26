@@ -61,13 +61,14 @@ class ApiTest {
   @Autowired Demo demo;
   @Autowired Ticker clock;
   @Autowired CaseController cases;
+  @Autowired LeadController leads;
   @Autowired Environment env;
   String base;
 
   @BeforeEach
   void reset() throws Exception {
     base = "http://127.0.0.1:" + env.getProperty("local.server.port"); clock.shift = 0;
-    for (var t : List.of("conversions", "clicks", "ads", "deals", "ratings", "case_events", "cases", "posts", "threads", "follows", "level_requests", "sessions", "users", "corrections", "fakes", "listings", "operators", "audit", "hits")) db.run("DELETE FROM " + t);
+    for (var t : List.of("conversions", "clicks", "ads", "deals", "ratings", "case_events", "cases", "posts", "threads", "follows", "level_requests", "sessions", "users", "corrections", "fakes", "listings", "operators", "audit", "hits", "leads")) db.run("DELETE FROM " + t);
     assertTrue(demo.seed());
   }
 
@@ -285,6 +286,18 @@ class ApiTest {
     assertEquals("eTx", a.post("admin/op", with(b, "domain", "larkfield.example")).err()); assertEquals("Larkfield", db.one("SELECT name FROM operators WHERE id='larkfield'").get("name"));
     assertEquals("brindle-co", a.post("admin/op", b).body.get("id").asString()); assertEquals("Brindle & Co", op(v, "brindle-co").get("name").asString()); assertNull(op(new Client("IE"), "brindle-co"), "只在录入的国家上架");
     b.put("id", "brindle-co"); assertEquals(200, a.post("admin/op", with(with(b, "max", 3000), "bonus", List.of(20, 5, 7, 5, 100))).code); var o = op(v, "brindle-co"); assertTrue(o.get("ch").toString().contains("chLimit")); assertEquals(20, o.get("m").get("bonus").get(0).asInt());
+  }
+
+  @Test void 合作来信_校验_限流_只有管理员可见() {
+    var v = new Client("GB"); var ok = Map.<String, Object>of("kind", "ad", "company", "Acme <b>", "site", "acme.example", "email", "ads@acme.example", "body", "Top row in October, please.");
+    assertEquals(200, v.post("lead", ok).code);
+    assertEquals("eEmail", v.post("lead", with(ok, "email", "nope")).err()); for (var k : List.of("company", "body", "kind")) assertEquals("required", v.post("lead", with(ok, k, "")).err(), k); assertEquals("required", v.post("lead", with(ok, "kind", "spam")).err());
+    assertEquals("sensitive", v.post("lead", with(ok, "body", "card 4111 1111 1111 1111")).err()); assertEquals(403, new Client("CN").post("lead", ok).code);
+    var adm = new Client("GB").join("lena", "admin"); var list = adm.get("admin/biz?month=2026-01").body.get("leads"); assertEquals(1, list.size()); long id = list.get(0).get("id").asLong();
+    assertEquals(401, v.post("admin/lead", Map.of("id", id, "do", "del")).code); assertEquals(403, new Client("GB").join("mona", "mod").post("admin/lead", Map.of("id", id, "do", "done")).code);
+    assertEquals(200, adm.post("admin/lead", Map.of("id", id, "do", "done")).code); assertEquals("eState", adm.post("admin/lead", Map.of("id", id, "do", "done")).err());
+    clock.shift = 91 * 86_400_000L; leads.purge(); assertEquals(0, db.all("SELECT id FROM leads").size(), "处理完 90 天后自动删除"); clock.shift = 0;
+    for (int i = 0; i < 4; i++) v.post("lead", ok); assertEquals(429, v.post("lead", ok).code);
   }
 
   @Test void 搜索识别仿冒域名() {

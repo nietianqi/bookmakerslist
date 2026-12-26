@@ -13,6 +13,8 @@
 | 每个品牌一页评测 | `/en/gb/reviews/bet365` |
 | 投诉和论坛带来长尾内容 | `/en/gb/complaints`、`/en/gb/forum` |
 | 当地是否合法的说明 | `/en/gb/betting-laws` |
+| 监管处罚和黑名单类页面 | `/en/gb/fines`，只写官方公开记录，不自己定黑名单 |
+| 广告与合作页 | `/en/intl/advertise` |
 | 新手指南和计算工具 | `/en/intl/guides`、`/en/intl/betting-calculators`（串关、系统投注、each way、dutching、赔率换算） |
 | 页面固定有更新日期、排名表、评分方法、常见问题、商业披露、18+ | 排行页和专题页都有 |
 
@@ -29,6 +31,7 @@
 | 产品和功能 | casino, horse racing, live streaming, betting apps | apuestas deportivas, casino | paris hippiques, poker, application | 产品专题页 |
 | 新站 | new betting sites | casas de apuestas nuevas | nouveaux sites de paris | 新站专题页 |
 | 出问题 | withdrawal pending, account closed, complaint | reclamación, retiro, cuenta bloqueada | réclamation, retrait, compte bloqué | 投诉页、提款和封号指南 |
+| 处罚 | betting sites fined, UKGC fines | sanciones | sanctions | 英国处罚页、评测页的处罚记录 |
 | 投注知识 | asian handicap, over/under, cash out | hándicap asiático, ambos marcan | handicap asiatique, over 2,5 | 指南 |
 | 工具 | odds / accumulator / lucky 15 calculator | calculadora de cuotas, parlay | calculateur de cotes, combiné | 计算器 |
 
@@ -36,7 +39,7 @@
 
 ## 网址规则
 
-`/{语言}/{国家}/{页面}`，语言为 zh、en、es、fr，国家为 gb、ie、fr、mx、co 等，不分国家的内容用 intl。网址里的单词跟语言走，用错语言的单词会 301 到正确网址。
+`/{语言}/{国家}/{页面}`，语言为 zh、en、es、fr，国家为 gb、ie、fr、mx、co、pe 等，不分国家的内容用 intl。网址里的单词跟语言走，用错语言的单词会 301 到正确网址。
 
 ## 已经实现
 
@@ -46,9 +49,11 @@
 - 按语言和国家拆分的站点地图，只列爬虫能打开的页面。
 - 内容太少的专题页（少于 3 家平台，或与总排行相同）、个人页面、搜索和筛选结果不收录。
 - 各国法规问答和官方投诉步骤，每条附官方来源和核对日期（`static/content.js`，日期是 `RULES_AT`）。改内容前先重新核对来源。
-- 投诉页：写有官方投诉步骤的国家（英国、法国、墨西哥、哥伦比亚）可以收录；爱尔兰的官方投诉渠道还没有核实，有公开案例之前不收录。
+- 投诉页：写有官方投诉步骤的国家（英国、法国、墨西哥、哥伦比亚、秘鲁）可以收录；爱尔兰的官方投诉渠道还没有核实，有公开案例之前不收录。
 - 指南网址跟语言走，例如 `/fr/intl/guides/compte-bloque`；旧网址 301 到新网址。
 - 没有核实到平台的专题页只显示「还没有核实到」，不写问答，也不收录。
+- 首页 `/` 按浏览器语言跳转，响应带 `Vary: Accept-Language, Cookie`；其他网址不跳转，保证爬虫能抓到每种语言。
+- 秘鲁排行、评测、支付（Yape、Plin 等）、法规和投诉页面。
 - 压缩、长期缓存的静态文件、一分钟页面缓存。
 
 ## 上线步骤
